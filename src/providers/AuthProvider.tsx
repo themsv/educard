@@ -1,5 +1,9 @@
 import React, { createContext, useState } from "react";
-import { createRouter, RouterProvider } from "@tanstack/react-router";
+import {
+  createHashHistory,
+  createRouter,
+  RouterProvider,
+} from "@tanstack/react-router";
 import { QueryClient } from "@tanstack/react-query";
 import { routeTree } from "../routeTree.gen";
 import { initialAuth } from "../utils/useAuth";
@@ -22,6 +26,7 @@ const TanStackRouterDevtools = !isDev
 const router = createRouter({
   routeTree,
   defaultPreload: "intent",
+  history: createHashHistory(),
   context: {
     queryClient,
     auth: undefined!, // This will be set after we wrap the app in an AuthProvider
