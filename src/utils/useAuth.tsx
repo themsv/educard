@@ -1,16 +1,7 @@
-import { useContext } from "react";
-import { AuthContext, IAuthContext } from "../providers/AuthProvider";
+import { createContext, useContext } from "react";
+import { AuthContextType } from "../providers/AuthProvider";
 
-export const initialAuth: IAuthContext = {
-  isAuthenticated: false,
-  secret: {
-    id: "",
-    email: "",
-    iat: 0,
-    exp: 0,
-  },
-  setSecret: () => {},
-};
+export const AuthContext = createContext<AuthContextType | null>(null);
 
 function useAuth() {
   const context = useContext(AuthContext);

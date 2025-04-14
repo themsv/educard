@@ -7,6 +7,8 @@ import "@mantine/notifications/styles.css";
 
 const theme = createTheme({
   /** Theme override here */
+  primaryColor: "cyan",
+  primaryShade: 6,
 });
 
 function StylesProvider({ children }: Readonly<PropsWithChildren>) {

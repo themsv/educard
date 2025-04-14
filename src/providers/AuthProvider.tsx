@@ -1,4 +1,4 @@
-import React, { createContext, useState } from "react";
+import React, { PropsWithChildren, useState } from "react";
 import {
   createHashHistory,
   createRouter,
@@ -6,7 +6,7 @@ import {
 } from "@tanstack/react-router";
 import { QueryClient } from "@tanstack/react-query";
 import { routeTree } from "../routeTree.gen";
-import { initialAuth } from "../utils/useAuth";
+import { AuthContext } from "../utils/useAuth";
 
 const queryClient = new QueryClient();
 export const isDev = import.meta.env.MODE === "development";
@@ -39,33 +39,36 @@ declare module "@tanstack/react-router" {
   }
 }
 
-export interface IAuthContext {
+type AuthState = {
+  token: string;
+  orgId: string;
+  userId: string;
+  role: "ADMIN" | "TEACHER" | "STUDENT" | "SUPER-ADMIN";
+};
+
+export type AuthContextType = {
+  authState: AuthState | null;
   isAuthenticated: boolean;
-  secret: UserToken;
-  setSecret: (val: UserToken | ((prevState: UserToken) => UserToken)) => void;
-}
+  login: (auth: AuthState) => void;
+  logout: () => void;
+};
 
-interface UserToken {
-  id: string;
-  email: string;
-  iat: number;
-  exp: number;
-}
-export const AuthContext = createContext<IAuthContext>(initialAuth);
-
-export function AuthProvider() {
-  const [userInfo, setUserInfo] = useState<UserToken>(initialAuth.secret);
-
-  const auth = {
-    isAuthenticated: userInfo.exp > Date.now() / 1000,
-    secret: userInfo,
-    setSecret: setUserInfo,
+function AuthProvider({ children }: Readonly<PropsWithChildren>) {
+  const [authState, setAuthState] = useState<AuthState | null>(null);
+  const login = (auth: AuthState) => {
+    setAuthState(auth);
   };
+  const logout = () => setAuthState(null);
 
   return (
-    <AuthContext.Provider value={auth}>
-      <RouterProvider router={router} context={{ auth }} />
+    <AuthContext.Provider
+      value={{ authState, login, logout, isAuthenticated: !!authState }}
+    >
+      <RouterProvider router={router} context={{ auth: authState }} />
       <TanStackRouterDevtools router={router} />
+      {children}
     </AuthContext.Provider>
   );
 }
+
+export default AuthProvider;

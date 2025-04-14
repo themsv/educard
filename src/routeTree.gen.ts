@@ -12,8 +12,8 @@
 
 import { Route as rootRoute } from "./routes/__root";
 import { Route as LoginImport } from "./routes/login";
-import { Route as AboutImport } from "./routes/about";
 import { Route as IndexImport } from "./routes/index";
+import { Route as AuthAdminIndexImport } from "./routes/auth/admin/index";
 
 // Create/Update Routes
 
@@ -23,15 +23,15 @@ const LoginRoute = LoginImport.update({
   getParentRoute: () => rootRoute,
 } as any);
 
-const AboutRoute = AboutImport.update({
-  id: "/about",
-  path: "/about",
-  getParentRoute: () => rootRoute,
-} as any);
-
 const IndexRoute = IndexImport.update({
   id: "/",
   path: "/",
+  getParentRoute: () => rootRoute,
+} as any);
+
+const AuthAdminIndexRoute = AuthAdminIndexImport.update({
+  id: "/auth/admin/",
+  path: "/auth/admin/",
   getParentRoute: () => rootRoute,
 } as any);
 
@@ -46,18 +46,18 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof IndexImport;
       parentRoute: typeof rootRoute;
     };
-    "/about": {
-      id: "/about";
-      path: "/about";
-      fullPath: "/about";
-      preLoaderRoute: typeof AboutImport;
-      parentRoute: typeof rootRoute;
-    };
     "/login": {
       id: "/login";
       path: "/login";
       fullPath: "/login";
       preLoaderRoute: typeof LoginImport;
+      parentRoute: typeof rootRoute;
+    };
+    "/auth/admin/": {
+      id: "/auth/admin/";
+      path: "/auth/admin";
+      fullPath: "/auth/admin";
+      preLoaderRoute: typeof AuthAdminIndexImport;
       parentRoute: typeof rootRoute;
     };
   }
@@ -67,42 +67,42 @@ declare module "@tanstack/react-router" {
 
 export interface FileRoutesByFullPath {
   "/": typeof IndexRoute;
-  "/about": typeof AboutRoute;
   "/login": typeof LoginRoute;
+  "/auth/admin": typeof AuthAdminIndexRoute;
 }
 
 export interface FileRoutesByTo {
   "/": typeof IndexRoute;
-  "/about": typeof AboutRoute;
   "/login": typeof LoginRoute;
+  "/auth/admin": typeof AuthAdminIndexRoute;
 }
 
 export interface FileRoutesById {
   __root__: typeof rootRoute;
   "/": typeof IndexRoute;
-  "/about": typeof AboutRoute;
   "/login": typeof LoginRoute;
+  "/auth/admin/": typeof AuthAdminIndexRoute;
 }
 
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath;
-  fullPaths: "/" | "/about" | "/login";
+  fullPaths: "/" | "/login" | "/auth/admin";
   fileRoutesByTo: FileRoutesByTo;
-  to: "/" | "/about" | "/login";
-  id: "__root__" | "/" | "/about" | "/login";
+  to: "/" | "/login" | "/auth/admin";
+  id: "__root__" | "/" | "/login" | "/auth/admin/";
   fileRoutesById: FileRoutesById;
 }
 
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute;
-  AboutRoute: typeof AboutRoute;
   LoginRoute: typeof LoginRoute;
+  AuthAdminIndexRoute: typeof AuthAdminIndexRoute;
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AboutRoute: AboutRoute,
   LoginRoute: LoginRoute,
+  AuthAdminIndexRoute: AuthAdminIndexRoute,
 };
 
 export const routeTree = rootRoute
@@ -116,18 +116,18 @@ export const routeTree = rootRoute
       "filePath": "__root.tsx",
       "children": [
         "/",
-        "/about",
-        "/login"
+        "/login",
+        "/auth/admin/"
       ]
     },
     "/": {
       "filePath": "index.tsx"
     },
-    "/about": {
-      "filePath": "about.tsx"
-    },
     "/login": {
       "filePath": "login.tsx"
+    },
+    "/auth/admin/": {
+      "filePath": "auth/admin/index.tsx"
     }
   }
 }
