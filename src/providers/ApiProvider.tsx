@@ -1,8 +1,6 @@
 import { PropsWithChildren, useEffect } from "react";
-
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
-
 import axios from "axios";
 
 const queryClient = new QueryClient({
@@ -23,11 +21,9 @@ const queryClient = new QueryClient({
 function ApiProvider({ children }: Readonly<PropsWithChildren>) {
   useEffect(() => {
     // Set default headers
-    axios.defaults.headers["Content-Type"] = "application/json";
-    axios.defaults.headers["Accept"] = "application/json";
-    axios.defaults.headers["Cache-Control"] = "no-cache";
-    axios.defaults.headers["timezone-identifier"] =
-      Intl.DateTimeFormat().resolvedOptions().timeZone;
+    // axios.defaults.headers["Content-Type"] = "application/json";
+    // axios.defaults.headers["Accept"] = "application/json";
+    // axios.defaults.headers["Cache-Control"] = "no-cache";
     axios.defaults.baseURL = import.meta.env.VITE_APP_BASE_URL;
   }, []);
   return (

@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createLazyFileRoute, useNavigate } from "@tanstack/react-router";
 import { useForm } from "@mantine/form";
 import {
   Button,
@@ -14,7 +14,7 @@ import * as yup from "yup";
 import { IconLogin } from "@tabler/icons-react";
 import useAuth from "utils/useAuth";
 
-export const Route = createFileRoute("/login")({
+export const Route = createLazyFileRoute("/login")({
   component: Login,
 });
 const schema = yup.object().shape({
@@ -24,17 +24,18 @@ const schema = yup.object().shape({
 
 const initialValues = {
   username: "saivenkat.m@yomail.com",
-  password: "saivenkat.m",
+  password: "saivenkta.m",
 };
 function Login() {
   const [submittedValues, setSubmittedValues] =
     useState<typeof form.values>(initialValues);
 
   const { login, isPending } = useAuth();
+  const navigate = useNavigate();
 
   const handleLogin = useCallback(() => {
-    login(submittedValues);
-  }, [submittedValues, login]);
+    login(submittedValues, () => navigate({ to: "/auth/admin" }));
+  }, [submittedValues, login, navigate]);
 
   const form = useForm({
     mode: "uncontrolled",

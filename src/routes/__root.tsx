@@ -3,6 +3,7 @@ import {
   Link,
   Outlet,
 } from "@tanstack/react-router";
+import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
 import { AppShell, Button, Group } from "@mantine/core";
 import type { QueryClient } from "@tanstack/react-query";
 import { IconLogin, IconLogout, IconBooks } from "@tabler/icons-react";
@@ -24,6 +25,7 @@ function RootLayout() {
       <AppHeader />
       <AppShell.Main>
         <Outlet />
+        <TanStackRouterDevtools />
       </AppShell.Main>
     </AppShell>
   );

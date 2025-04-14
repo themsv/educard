@@ -1,9 +1,5 @@
-import React, { PropsWithChildren, useState } from "react";
-import {
-  createHashHistory,
-  createRouter,
-  RouterProvider,
-} from "@tanstack/react-router";
+import { PropsWithChildren, useState } from "react";
+import { createRouter, RouterProvider } from "@tanstack/react-router";
 import { QueryClient } from "@tanstack/react-query";
 import { useLocalStorage } from "@mantine/hooks";
 import axios from "axios";
@@ -11,27 +7,20 @@ import useLogin from "api/useLogin";
 import { AuthContext } from "utils/useAuth";
 import { Credentials, LoginResponse, USER_ROLE } from "types/login";
 import { EDUCARD_SECRETS } from "const/storage";
+import { UserInfo } from "types/user";
 import { routeTree } from "../routeTree.gen";
 
 const queryClient = new QueryClient();
-export const isDev = import.meta.env.MODE === "development";
-
-const TanStackRouterDevtools = !isDev
-  ? () => null // Render nothing in production
-  : React.lazy(() =>
-      // Lazy load in development
-      import("@tanstack/router-devtools").then((res) => ({
-        default: res.TanStackRouterDevtools,
-        // For Embedded Mode
-        // default: res.TanStackRouterDevtoolsPanel
-      })),
-    );
 
 // Create a new router instance
 const router = createRouter({
   routeTree,
   defaultPreload: "intent",
-  history: createHashHistory(),
+  // Since we're using React Query, we don't want loader calls to ever be stale
+  // This will ensure that the loader is always called when the route is preloaded or visited
+  defaultPreloadStaleTime: 0,
+  scrollRestoration: true,
+
   context: {
     queryClient,
     auth: undefined!, // This will be set after we wrap the app in an AuthProvider
@@ -54,8 +43,9 @@ export type AuthState = {
 export type AuthContextType = {
   authState: AuthState;
   isPending: boolean;
-  login: (credentials: Credentials) => Promise<void>;
+  login: (credentials: Credentials, cb: () => void) => Promise<void>;
   logout: () => void;
+  user: UserInfo | null;
 };
 
 const initialAuthState = {
@@ -67,6 +57,7 @@ const initialAuthState = {
 
 function AuthProvider({ children }: Readonly<PropsWithChildren>) {
   const [authState, setAuthState] = useState<AuthState>(initialAuthState);
+  const [user, setUser] = useState<UserInfo | null>(null);
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [_, setSecret] = useLocalStorage({
     key: EDUCARD_SECRETS,
@@ -77,7 +68,7 @@ function AuthProvider({ children }: Readonly<PropsWithChildren>) {
   });
 
   const { mutateAsync, isPending } = useLogin();
-  const login = async (credentials: Credentials) => {
+  const login = async (credentials: Credentials, cb: () => void) => {
     await mutateAsync(credentials, {
       onSuccess: (data: LoginResponse) => {
         const { access, refresh } = data;
@@ -92,6 +83,8 @@ function AuthProvider({ children }: Readonly<PropsWithChildren>) {
           access,
           refresh,
         });
+        setUser(data.user_data);
+        cb();
       },
     });
   };
@@ -101,6 +94,7 @@ function AuthProvider({ children }: Readonly<PropsWithChildren>) {
       access: initialAuthState.access,
       refresh: initialAuthState.refresh,
     });
+    setUser(null);
     delete axios.defaults.headers.Authorization;
   };
 
@@ -109,12 +103,12 @@ function AuthProvider({ children }: Readonly<PropsWithChildren>) {
     login,
     logout,
     isPending,
+    user,
   };
 
   return (
     <AuthContext.Provider value={value}>
       <RouterProvider router={router} context={{ auth: value.authState }} />
-      <TanStackRouterDevtools router={router} />
       {children}
     </AuthContext.Provider>
   );
