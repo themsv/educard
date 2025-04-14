@@ -1,5 +1,16 @@
 {
   "compilerOptions": {
+    "composite": true,
+    "baseUrl": "./src",
+    "paths": {
+      "api/*": ["api/*"],
+      "components/*": ["components/*"],
+      "providers/*": ["providers/*"],
+      "routes/*": ["routes/*"],
+      "types/*": ["types/*"],
+      "ui-core/*": ["ui-core/*"],
+      "utils/*": ["utils/*"]
+    },
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
     "target": "ES2020",
     "useDefineForClassFields": true,
@@ -22,5 +33,6 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
-  "include": ["src"]
+  "include": ["src/**/*.ts", "src/**/*.tsx"],
+  "exclude": ["node_modules"]
 }
