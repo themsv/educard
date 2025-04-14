@@ -29,7 +29,6 @@ function ApiProvider({ children }: Readonly<PropsWithChildren>) {
     axios.defaults.headers["timezone-identifier"] =
       Intl.DateTimeFormat().resolvedOptions().timeZone;
     axios.defaults.baseURL = import.meta.env.VITE_APP_BASE_URL;
-    axios.defaults.withCredentials = true;
   }, []);
   return (
     <QueryClientProvider client={queryClient}>

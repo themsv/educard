@@ -6,11 +6,11 @@ import {
 import { AppShell, Button, Group } from "@mantine/core";
 import type { QueryClient } from "@tanstack/react-query";
 import { IconLogin, IconLogout, IconBooks } from "@tabler/icons-react";
+import { AuthState } from "providers/AuthProvider";
 import useAuth from "../utils/useAuth";
-import { AuthContextType } from "../providers/AuthProvider";
 
 type MyRootContext = {
-  auth: AuthContextType;
+  auth: AuthState;
   queryClient: QueryClient;
 };
 
@@ -30,7 +30,7 @@ function RootLayout() {
 }
 
 function AppHeader() {
-  const { isAuthenticated, logout } = useAuth();
+  const { authState, logout } = useAuth();
   return (
     <AppShell.Header>
       <Group p="lg" justify="space-between">
@@ -38,7 +38,7 @@ function AppHeader() {
           <IconBooks size={38} />
         </Link>
         <Group>
-          {isAuthenticated ? (
+          {authState.isAuthenticated ? (
             <Link to="/">
               <Button
                 variant="outline"

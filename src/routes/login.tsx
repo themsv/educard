@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useForm } from "@mantine/form";
 import {
@@ -12,24 +12,34 @@ import {
 import { yupResolver } from "mantine-form-yup-resolver";
 import * as yup from "yup";
 import { IconLogin } from "@tabler/icons-react";
+import useAuth from "utils/useAuth";
 
 export const Route = createFileRoute("/login")({
   component: Login,
 });
 const schema = yup.object().shape({
-  email: yup.string().label("Email").required().email(),
+  username: yup.string().label("User Name").required().email(),
   password: yup.string().label("Password").required(),
 });
 
+const initialValues = {
+  username: "saivenkat.m@yomail.com",
+  password: "saivenkat.m",
+};
 function Login() {
-  const [submittedValues, setSubmittedValues] = useState<
-    typeof form.values | null
-  >(null);
-  console.log({ submittedValues });
+  const [submittedValues, setSubmittedValues] =
+    useState<typeof form.values>(initialValues);
+
+  const { login, isPending } = useAuth();
+
+  const handleLogin = useCallback(() => {
+    login(submittedValues);
+  }, [submittedValues, login]);
+
   const form = useForm({
     mode: "uncontrolled",
     validateInputOnBlur: true,
-    initialValues: { email: "", password: "" },
+    initialValues,
     validate: yupResolver(schema),
   });
 
@@ -44,10 +54,10 @@ function Login() {
       <form onSubmit={form.onSubmit(setSubmittedValues)}>
         <Stack align="stretch" justify="center" w={420}>
           <TextInput
-            {...form.getInputProps("email")}
-            key={form.key("email")}
-            label="Email"
-            placeholder="Email"
+            {...form.getInputProps("username")}
+            key={form.key("username")}
+            label="User Name"
+            placeholder="Username"
             required
           />
           <PasswordInput
@@ -57,7 +67,12 @@ function Login() {
             placeholder="Your password"
             required
           />
-          <Button type="submit" rightSection={<IconLogin />}>
+          <Button
+            type="submit"
+            rightSection={<IconLogin />}
+            onClick={handleLogin}
+            loading={isPending}
+          >
             Login
           </Button>
         </Stack>
