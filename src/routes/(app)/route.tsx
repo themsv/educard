@@ -2,12 +2,10 @@ import { Stack, Text, Title } from "@mantine/core";
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import useAuth from "utils/useAuth";
 
-export const Route = createFileRoute("/auth")({
+export const Route = createFileRoute("/(app)")({
   beforeLoad: ({ context, location }) => {
     // If the user is logged out, redirect them to the login page
-    console.log("inside before Load");
     if (!context.auth.isAuthenticated) {
-      console.log("inside beforeLoad if");
       throw redirect({
         to: "/login",
         search: {

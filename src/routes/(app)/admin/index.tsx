@@ -7,7 +7,7 @@ import {
   IconUserCircle,
 } from "@tabler/icons-react";
 
-export const Route = createFileRoute("/auth/admin/")({
+export const Route = createFileRoute("/(app)/admin/")({
   component: AdminConsole,
 });
 

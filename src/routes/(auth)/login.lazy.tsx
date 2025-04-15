@@ -13,10 +13,10 @@ import { yupResolver } from "mantine-form-yup-resolver";
 import * as yup from "yup";
 import { IconLogin } from "@tabler/icons-react";
 import useAuth from "utils/useAuth";
-
-export const Route = createLazyFileRoute("/login")({
+export const Route = createLazyFileRoute("/(auth)/login")({
   component: Login,
 });
+
 const schema = yup.object().shape({
   username: yup.string().label("User Name").required().email(),
   password: yup.string().label("Password").required(),
@@ -34,7 +34,7 @@ function Login() {
   const navigate = useNavigate();
 
   const handleLogin = useCallback(() => {
-    login(submittedValues, () => navigate({ to: "/auth/admin" }));
+    login(submittedValues, () => navigate({ to: "/admin" }));
   }, [submittedValues, login, navigate]);
 
   const form = useForm({
