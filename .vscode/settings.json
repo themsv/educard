@@ -20,7 +20,7 @@
     "typescript",
     "typescriptreact"
   ],
-  "cSpell.words": ["educard", "tabler", "Vidyalaya"],
+  "cSpell.words": ["casl", "educard", "tabler", "Vidyalaya"],
   "search.exclude": {
     "node_modules": true,
     "dist": true,

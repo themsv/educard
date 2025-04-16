@@ -8,145 +8,145 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute } from "@tanstack/react-router";
 
 // Import Routes
 
-import { Route as rootRoute } from './routes/__root'
-import { Route as appRouteImport } from './routes/(app)/route'
-import { Route as IndexImport } from './routes/index'
-import { Route as appAdminIndexImport } from './routes/(app)/admin/index'
-import { Route as appAdminTeacherIndexImport } from './routes/(app)/admin/teacher/index'
-import { Route as appAdminStudentIndexImport } from './routes/(app)/admin/student/index'
-import { Route as appAdminExamIndexImport } from './routes/(app)/admin/exam/index'
-import { Route as appAdminClassIndexImport } from './routes/(app)/admin/class/index'
+import { Route as rootRoute } from "./routes/__root";
+import { Route as appRouteImport } from "./routes/(app)/route";
+import { Route as IndexImport } from "./routes/index";
+import { Route as appAdminIndexImport } from "./routes/(app)/admin/index";
+import { Route as appAdminTeacherIndexImport } from "./routes/(app)/admin/teacher/index";
+import { Route as appAdminStudentIndexImport } from "./routes/(app)/admin/student/index";
+import { Route as appAdminExamIndexImport } from "./routes/(app)/admin/exam/index";
+import { Route as appAdminClassIndexImport } from "./routes/(app)/admin/class/index";
 
 // Create Virtual Routes
 
-const authLoginLazyImport = createFileRoute('/(auth)/login')()
+const authLoginLazyImport = createFileRoute("/(auth)/login")();
 
 // Create/Update Routes
 
 const appRouteRoute = appRouteImport.update({
-  id: '/(app)',
+  id: "/(app)",
   getParentRoute: () => rootRoute,
-} as any)
+} as any);
 
 const IndexRoute = IndexImport.update({
-  id: '/',
-  path: '/',
+  id: "/",
+  path: "/",
   getParentRoute: () => rootRoute,
-} as any)
+} as any);
 
 const authLoginLazyRoute = authLoginLazyImport
   .update({
-    id: '/(auth)/login',
-    path: '/login',
+    id: "/(auth)/login",
+    path: "/login",
     getParentRoute: () => rootRoute,
   } as any)
-  .lazy(() => import('./routes/(auth)/login.lazy').then((d) => d.Route))
+  .lazy(() => import("./routes/(auth)/login.lazy").then((d) => d.Route));
 
 const appAdminIndexRoute = appAdminIndexImport.update({
-  id: '/admin/',
-  path: '/admin/',
+  id: "/admin/",
+  path: "/admin/",
   getParentRoute: () => appRouteRoute,
-} as any)
+} as any);
 
 const appAdminTeacherIndexRoute = appAdminTeacherIndexImport.update({
-  id: '/admin/teacher/',
-  path: '/admin/teacher/',
+  id: "/admin/teacher/",
+  path: "/admin/teacher/",
   getParentRoute: () => appRouteRoute,
-} as any)
+} as any);
 
 const appAdminStudentIndexRoute = appAdminStudentIndexImport.update({
-  id: '/admin/student/',
-  path: '/admin/student/',
+  id: "/admin/student/",
+  path: "/admin/student/",
   getParentRoute: () => appRouteRoute,
-} as any)
+} as any);
 
 const appAdminExamIndexRoute = appAdminExamIndexImport.update({
-  id: '/admin/exam/',
-  path: '/admin/exam/',
+  id: "/admin/exam/",
+  path: "/admin/exam/",
   getParentRoute: () => appRouteRoute,
-} as any)
+} as any);
 
 const appAdminClassIndexRoute = appAdminClassIndexImport.update({
-  id: '/admin/class/',
-  path: '/admin/class/',
+  id: "/admin/class/",
+  path: "/admin/class/",
   getParentRoute: () => appRouteRoute,
-} as any)
+} as any);
 
 // Populate the FileRoutesByPath interface
 
-declare module '@tanstack/react-router' {
+declare module "@tanstack/react-router" {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexImport
-      parentRoute: typeof rootRoute
-    }
-    '/(app)': {
-      id: '/(app)'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof appRouteImport
-      parentRoute: typeof rootRoute
-    }
-    '/(auth)/login': {
-      id: '/(auth)/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof authLoginLazyImport
-      parentRoute: typeof rootRoute
-    }
-    '/(app)/admin/': {
-      id: '/(app)/admin/'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof appAdminIndexImport
-      parentRoute: typeof appRouteImport
-    }
-    '/(app)/admin/class/': {
-      id: '/(app)/admin/class/'
-      path: '/admin/class'
-      fullPath: '/admin/class'
-      preLoaderRoute: typeof appAdminClassIndexImport
-      parentRoute: typeof appRouteImport
-    }
-    '/(app)/admin/exam/': {
-      id: '/(app)/admin/exam/'
-      path: '/admin/exam'
-      fullPath: '/admin/exam'
-      preLoaderRoute: typeof appAdminExamIndexImport
-      parentRoute: typeof appRouteImport
-    }
-    '/(app)/admin/student/': {
-      id: '/(app)/admin/student/'
-      path: '/admin/student'
-      fullPath: '/admin/student'
-      preLoaderRoute: typeof appAdminStudentIndexImport
-      parentRoute: typeof appRouteImport
-    }
-    '/(app)/admin/teacher/': {
-      id: '/(app)/admin/teacher/'
-      path: '/admin/teacher'
-      fullPath: '/admin/teacher'
-      preLoaderRoute: typeof appAdminTeacherIndexImport
-      parentRoute: typeof appRouteImport
-    }
+    "/": {
+      id: "/";
+      path: "/";
+      fullPath: "/";
+      preLoaderRoute: typeof IndexImport;
+      parentRoute: typeof rootRoute;
+    };
+    "/(app)": {
+      id: "/(app)";
+      path: "/";
+      fullPath: "/";
+      preLoaderRoute: typeof appRouteImport;
+      parentRoute: typeof rootRoute;
+    };
+    "/(auth)/login": {
+      id: "/(auth)/login";
+      path: "/login";
+      fullPath: "/login";
+      preLoaderRoute: typeof authLoginLazyImport;
+      parentRoute: typeof rootRoute;
+    };
+    "/(app)/admin/": {
+      id: "/(app)/admin/";
+      path: "/admin";
+      fullPath: "/admin";
+      preLoaderRoute: typeof appAdminIndexImport;
+      parentRoute: typeof appRouteImport;
+    };
+    "/(app)/admin/class/": {
+      id: "/(app)/admin/class/";
+      path: "/admin/class";
+      fullPath: "/admin/class";
+      preLoaderRoute: typeof appAdminClassIndexImport;
+      parentRoute: typeof appRouteImport;
+    };
+    "/(app)/admin/exam/": {
+      id: "/(app)/admin/exam/";
+      path: "/admin/exam";
+      fullPath: "/admin/exam";
+      preLoaderRoute: typeof appAdminExamIndexImport;
+      parentRoute: typeof appRouteImport;
+    };
+    "/(app)/admin/student/": {
+      id: "/(app)/admin/student/";
+      path: "/admin/student";
+      fullPath: "/admin/student";
+      preLoaderRoute: typeof appAdminStudentIndexImport;
+      parentRoute: typeof appRouteImport;
+    };
+    "/(app)/admin/teacher/": {
+      id: "/(app)/admin/teacher/";
+      path: "/admin/teacher";
+      fullPath: "/admin/teacher";
+      preLoaderRoute: typeof appAdminTeacherIndexImport;
+      parentRoute: typeof appRouteImport;
+    };
   }
 }
 
 // Create and export the route tree
 
 interface appRouteRouteChildren {
-  appAdminIndexRoute: typeof appAdminIndexRoute
-  appAdminClassIndexRoute: typeof appAdminClassIndexRoute
-  appAdminExamIndexRoute: typeof appAdminExamIndexRoute
-  appAdminStudentIndexRoute: typeof appAdminStudentIndexRoute
-  appAdminTeacherIndexRoute: typeof appAdminTeacherIndexRoute
+  appAdminIndexRoute: typeof appAdminIndexRoute;
+  appAdminClassIndexRoute: typeof appAdminClassIndexRoute;
+  appAdminExamIndexRoute: typeof appAdminExamIndexRoute;
+  appAdminStudentIndexRoute: typeof appAdminStudentIndexRoute;
+  appAdminTeacherIndexRoute: typeof appAdminTeacherIndexRoute;
 }
 
 const appRouteRouteChildren: appRouteRouteChildren = {
@@ -155,91 +155,91 @@ const appRouteRouteChildren: appRouteRouteChildren = {
   appAdminExamIndexRoute: appAdminExamIndexRoute,
   appAdminStudentIndexRoute: appAdminStudentIndexRoute,
   appAdminTeacherIndexRoute: appAdminTeacherIndexRoute,
-}
+};
 
 const appRouteRouteWithChildren = appRouteRoute._addFileChildren(
   appRouteRouteChildren,
-)
+);
 
 export interface FileRoutesByFullPath {
-  '/': typeof appRouteRouteWithChildren
-  '/login': typeof authLoginLazyRoute
-  '/admin': typeof appAdminIndexRoute
-  '/admin/class': typeof appAdminClassIndexRoute
-  '/admin/exam': typeof appAdminExamIndexRoute
-  '/admin/student': typeof appAdminStudentIndexRoute
-  '/admin/teacher': typeof appAdminTeacherIndexRoute
+  "/": typeof appRouteRouteWithChildren;
+  "/login": typeof authLoginLazyRoute;
+  "/admin": typeof appAdminIndexRoute;
+  "/admin/class": typeof appAdminClassIndexRoute;
+  "/admin/exam": typeof appAdminExamIndexRoute;
+  "/admin/student": typeof appAdminStudentIndexRoute;
+  "/admin/teacher": typeof appAdminTeacherIndexRoute;
 }
 
 export interface FileRoutesByTo {
-  '/': typeof appRouteRouteWithChildren
-  '/login': typeof authLoginLazyRoute
-  '/admin': typeof appAdminIndexRoute
-  '/admin/class': typeof appAdminClassIndexRoute
-  '/admin/exam': typeof appAdminExamIndexRoute
-  '/admin/student': typeof appAdminStudentIndexRoute
-  '/admin/teacher': typeof appAdminTeacherIndexRoute
+  "/": typeof appRouteRouteWithChildren;
+  "/login": typeof authLoginLazyRoute;
+  "/admin": typeof appAdminIndexRoute;
+  "/admin/class": typeof appAdminClassIndexRoute;
+  "/admin/exam": typeof appAdminExamIndexRoute;
+  "/admin/student": typeof appAdminStudentIndexRoute;
+  "/admin/teacher": typeof appAdminTeacherIndexRoute;
 }
 
 export interface FileRoutesById {
-  __root__: typeof rootRoute
-  '/': typeof IndexRoute
-  '/(app)': typeof appRouteRouteWithChildren
-  '/(auth)/login': typeof authLoginLazyRoute
-  '/(app)/admin/': typeof appAdminIndexRoute
-  '/(app)/admin/class/': typeof appAdminClassIndexRoute
-  '/(app)/admin/exam/': typeof appAdminExamIndexRoute
-  '/(app)/admin/student/': typeof appAdminStudentIndexRoute
-  '/(app)/admin/teacher/': typeof appAdminTeacherIndexRoute
+  __root__: typeof rootRoute;
+  "/": typeof IndexRoute;
+  "/(app)": typeof appRouteRouteWithChildren;
+  "/(auth)/login": typeof authLoginLazyRoute;
+  "/(app)/admin/": typeof appAdminIndexRoute;
+  "/(app)/admin/class/": typeof appAdminClassIndexRoute;
+  "/(app)/admin/exam/": typeof appAdminExamIndexRoute;
+  "/(app)/admin/student/": typeof appAdminStudentIndexRoute;
+  "/(app)/admin/teacher/": typeof appAdminTeacherIndexRoute;
 }
 
 export interface FileRouteTypes {
-  fileRoutesByFullPath: FileRoutesByFullPath
+  fileRoutesByFullPath: FileRoutesByFullPath;
   fullPaths:
-    | '/'
-    | '/login'
-    | '/admin'
-    | '/admin/class'
-    | '/admin/exam'
-    | '/admin/student'
-    | '/admin/teacher'
-  fileRoutesByTo: FileRoutesByTo
+    | "/"
+    | "/login"
+    | "/admin"
+    | "/admin/class"
+    | "/admin/exam"
+    | "/admin/student"
+    | "/admin/teacher";
+  fileRoutesByTo: FileRoutesByTo;
   to:
-    | '/'
-    | '/login'
-    | '/admin'
-    | '/admin/class'
-    | '/admin/exam'
-    | '/admin/student'
-    | '/admin/teacher'
+    | "/"
+    | "/login"
+    | "/admin"
+    | "/admin/class"
+    | "/admin/exam"
+    | "/admin/student"
+    | "/admin/teacher";
   id:
-    | '__root__'
-    | '/'
-    | '/(app)'
-    | '/(auth)/login'
-    | '/(app)/admin/'
-    | '/(app)/admin/class/'
-    | '/(app)/admin/exam/'
-    | '/(app)/admin/student/'
-    | '/(app)/admin/teacher/'
-  fileRoutesById: FileRoutesById
+    | "__root__"
+    | "/"
+    | "/(app)"
+    | "/(auth)/login"
+    | "/(app)/admin/"
+    | "/(app)/admin/class/"
+    | "/(app)/admin/exam/"
+    | "/(app)/admin/student/"
+    | "/(app)/admin/teacher/";
+  fileRoutesById: FileRoutesById;
 }
 
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  appRouteRoute: typeof appRouteRouteWithChildren
-  authLoginLazyRoute: typeof authLoginLazyRoute
+  IndexRoute: typeof IndexRoute;
+  appRouteRoute: typeof appRouteRouteWithChildren;
+  authLoginLazyRoute: typeof authLoginLazyRoute;
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   appRouteRoute: appRouteRouteWithChildren,
   authLoginLazyRoute: authLoginLazyRoute,
-}
+};
 
 export const routeTree = rootRoute
   ._addFileChildren(rootRouteChildren)
-  ._addFileTypes<FileRouteTypes>()
+  ._addFileTypes<FileRouteTypes>();
 
 /* ROUTE_MANIFEST_START
 {
