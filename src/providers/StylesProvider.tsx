@@ -29,6 +29,23 @@ const theme = createTheme({
   },
   primaryColor: "armygreen",
   primaryShade: 7,
+  defaultGradient: {
+    to: "#bed541",
+    from: "#7e901d",
+  },
+  components: {
+    Loader: {
+      defaultProps: {
+        type: "dots", // This affects <Loader />, <Button loading />, etc.
+      },
+    },
+    Divider: {
+      defaultProps: {
+        size: "md",
+        color: "armygreen",
+      },
+    },
+  },
 });
 
 function StylesProvider({ children }: Readonly<PropsWithChildren>) {

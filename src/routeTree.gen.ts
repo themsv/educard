@@ -15,7 +15,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Route as rootRoute } from "./routes/__root";
 import { Route as appRouteImport } from "./routes/(app)/route";
 import { Route as IndexImport } from "./routes/index";
+import { Route as authRegisterImport } from "./routes/(auth)/register";
+import { Route as authAuthLayoutImport } from "./routes/(auth)/_authLayout";
 import { Route as appAdminIndexImport } from "./routes/(app)/admin/index";
+import { Route as authAuthLayoutResetImport } from "./routes/(auth)/_authLayout.reset";
+import { Route as authAuthLayoutLoginImport } from "./routes/(auth)/_authLayout.login";
 import { Route as appAdminTeacherIndexImport } from "./routes/(app)/admin/teacher/index";
 import { Route as appAdminStudentIndexImport } from "./routes/(app)/admin/student/index";
 import { Route as appAdminExamIndexImport } from "./routes/(app)/admin/exam/index";
@@ -24,9 +28,14 @@ import { Route as appAdminTeacherTeacherIdImport } from "./routes/(app)/admin/te
 
 // Create Virtual Routes
 
-const authLoginLazyImport = createFileRoute("/(auth)/login")();
+const authImport = createFileRoute("/(auth)")();
 
 // Create/Update Routes
+
+const authRoute = authImport.update({
+  id: "/(auth)",
+  getParentRoute: () => rootRoute,
+} as any);
 
 const appRouteRoute = appRouteImport.update({
   id: "/(app)",
@@ -39,18 +48,33 @@ const IndexRoute = IndexImport.update({
   getParentRoute: () => rootRoute,
 } as any);
 
-const authLoginLazyRoute = authLoginLazyImport
-  .update({
-    id: "/(auth)/login",
-    path: "/login",
-    getParentRoute: () => rootRoute,
-  } as any)
-  .lazy(() => import("./routes/(auth)/login.lazy").then((d) => d.Route));
+const authRegisterRoute = authRegisterImport.update({
+  id: "/register",
+  path: "/register",
+  getParentRoute: () => authRoute,
+} as any);
+
+const authAuthLayoutRoute = authAuthLayoutImport.update({
+  id: "/_authLayout",
+  getParentRoute: () => authRoute,
+} as any);
 
 const appAdminIndexRoute = appAdminIndexImport.update({
   id: "/admin/",
   path: "/admin/",
   getParentRoute: () => appRouteRoute,
+} as any);
+
+const authAuthLayoutResetRoute = authAuthLayoutResetImport.update({
+  id: "/reset",
+  path: "/reset",
+  getParentRoute: () => authAuthLayoutRoute,
+} as any);
+
+const authAuthLayoutLoginRoute = authAuthLayoutLoginImport.update({
+  id: "/login",
+  path: "/login",
+  getParentRoute: () => authAuthLayoutRoute,
 } as any);
 
 const appAdminTeacherIndexRoute = appAdminTeacherIndexImport.update({
@@ -101,12 +125,40 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof appRouteImport;
       parentRoute: typeof rootRoute;
     };
-    "/(auth)/login": {
-      id: "/(auth)/login";
+    "/(auth)": {
+      id: "/(auth)";
+      path: "/";
+      fullPath: "/";
+      preLoaderRoute: typeof authImport;
+      parentRoute: typeof rootRoute;
+    };
+    "/(auth)/_authLayout": {
+      id: "/(auth)/_authLayout";
+      path: "/";
+      fullPath: "/";
+      preLoaderRoute: typeof authAuthLayoutImport;
+      parentRoute: typeof authRoute;
+    };
+    "/(auth)/register": {
+      id: "/(auth)/register";
+      path: "/register";
+      fullPath: "/register";
+      preLoaderRoute: typeof authRegisterImport;
+      parentRoute: typeof authImport;
+    };
+    "/(auth)/_authLayout/login": {
+      id: "/(auth)/_authLayout/login";
       path: "/login";
       fullPath: "/login";
-      preLoaderRoute: typeof authLoginLazyImport;
-      parentRoute: typeof rootRoute;
+      preLoaderRoute: typeof authAuthLayoutLoginImport;
+      parentRoute: typeof authAuthLayoutImport;
+    };
+    "/(auth)/_authLayout/reset": {
+      id: "/(auth)/_authLayout/reset";
+      path: "/reset";
+      fullPath: "/reset";
+      preLoaderRoute: typeof authAuthLayoutResetImport;
+      parentRoute: typeof authAuthLayoutImport;
     };
     "/(app)/admin/": {
       id: "/(app)/admin/";
@@ -177,9 +229,37 @@ const appRouteRouteWithChildren = appRouteRoute._addFileChildren(
   appRouteRouteChildren,
 );
 
+interface authAuthLayoutRouteChildren {
+  authAuthLayoutLoginRoute: typeof authAuthLayoutLoginRoute;
+  authAuthLayoutResetRoute: typeof authAuthLayoutResetRoute;
+}
+
+const authAuthLayoutRouteChildren: authAuthLayoutRouteChildren = {
+  authAuthLayoutLoginRoute: authAuthLayoutLoginRoute,
+  authAuthLayoutResetRoute: authAuthLayoutResetRoute,
+};
+
+const authAuthLayoutRouteWithChildren = authAuthLayoutRoute._addFileChildren(
+  authAuthLayoutRouteChildren,
+);
+
+interface authRouteChildren {
+  authAuthLayoutRoute: typeof authAuthLayoutRouteWithChildren;
+  authRegisterRoute: typeof authRegisterRoute;
+}
+
+const authRouteChildren: authRouteChildren = {
+  authAuthLayoutRoute: authAuthLayoutRouteWithChildren,
+  authRegisterRoute: authRegisterRoute,
+};
+
+const authRouteWithChildren = authRoute._addFileChildren(authRouteChildren);
+
 export interface FileRoutesByFullPath {
-  "/": typeof appRouteRouteWithChildren;
-  "/login": typeof authLoginLazyRoute;
+  "/": typeof authAuthLayoutRouteWithChildren;
+  "/register": typeof authRegisterRoute;
+  "/login": typeof authAuthLayoutLoginRoute;
+  "/reset": typeof authAuthLayoutResetRoute;
   "/admin": typeof appAdminIndexRoute;
   "/admin/teacher/$teacherId": typeof appAdminTeacherTeacherIdRoute;
   "/admin/class": typeof appAdminClassIndexRoute;
@@ -189,8 +269,10 @@ export interface FileRoutesByFullPath {
 }
 
 export interface FileRoutesByTo {
-  "/": typeof appRouteRouteWithChildren;
-  "/login": typeof authLoginLazyRoute;
+  "/": typeof authAuthLayoutRouteWithChildren;
+  "/register": typeof authRegisterRoute;
+  "/login": typeof authAuthLayoutLoginRoute;
+  "/reset": typeof authAuthLayoutResetRoute;
   "/admin": typeof appAdminIndexRoute;
   "/admin/teacher/$teacherId": typeof appAdminTeacherTeacherIdRoute;
   "/admin/class": typeof appAdminClassIndexRoute;
@@ -203,7 +285,11 @@ export interface FileRoutesById {
   __root__: typeof rootRoute;
   "/": typeof IndexRoute;
   "/(app)": typeof appRouteRouteWithChildren;
-  "/(auth)/login": typeof authLoginLazyRoute;
+  "/(auth)": typeof authRouteWithChildren;
+  "/(auth)/_authLayout": typeof authAuthLayoutRouteWithChildren;
+  "/(auth)/register": typeof authRegisterRoute;
+  "/(auth)/_authLayout/login": typeof authAuthLayoutLoginRoute;
+  "/(auth)/_authLayout/reset": typeof authAuthLayoutResetRoute;
   "/(app)/admin/": typeof appAdminIndexRoute;
   "/(app)/admin/teacher/$teacherId": typeof appAdminTeacherTeacherIdRoute;
   "/(app)/admin/class/": typeof appAdminClassIndexRoute;
@@ -216,7 +302,9 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath;
   fullPaths:
     | "/"
+    | "/register"
     | "/login"
+    | "/reset"
     | "/admin"
     | "/admin/teacher/$teacherId"
     | "/admin/class"
@@ -226,7 +314,9 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo;
   to:
     | "/"
+    | "/register"
     | "/login"
+    | "/reset"
     | "/admin"
     | "/admin/teacher/$teacherId"
     | "/admin/class"
@@ -237,7 +327,11 @@ export interface FileRouteTypes {
     | "__root__"
     | "/"
     | "/(app)"
-    | "/(auth)/login"
+    | "/(auth)"
+    | "/(auth)/_authLayout"
+    | "/(auth)/register"
+    | "/(auth)/_authLayout/login"
+    | "/(auth)/_authLayout/reset"
     | "/(app)/admin/"
     | "/(app)/admin/teacher/$teacherId"
     | "/(app)/admin/class/"
@@ -250,13 +344,13 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute;
   appRouteRoute: typeof appRouteRouteWithChildren;
-  authLoginLazyRoute: typeof authLoginLazyRoute;
+  authRoute: typeof authRouteWithChildren;
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   appRouteRoute: appRouteRouteWithChildren,
-  authLoginLazyRoute: authLoginLazyRoute,
+  authRoute: authRouteWithChildren,
 };
 
 export const routeTree = rootRoute
@@ -271,7 +365,7 @@ export const routeTree = rootRoute
       "children": [
         "/",
         "/(app)",
-        "/(auth)/login"
+        "/(auth)"
       ]
     },
     "/": {
@@ -288,8 +382,32 @@ export const routeTree = rootRoute
         "/(app)/admin/teacher/"
       ]
     },
-    "/(auth)/login": {
-      "filePath": "(auth)/login.lazy.tsx"
+    "/(auth)": {
+      "filePath": "(auth)",
+      "children": [
+        "/(auth)/_authLayout",
+        "/(auth)/register"
+      ]
+    },
+    "/(auth)/_authLayout": {
+      "filePath": "(auth)/_authLayout.tsx",
+      "parent": "/(auth)",
+      "children": [
+        "/(auth)/_authLayout/login",
+        "/(auth)/_authLayout/reset"
+      ]
+    },
+    "/(auth)/register": {
+      "filePath": "(auth)/register.tsx",
+      "parent": "/(auth)"
+    },
+    "/(auth)/_authLayout/login": {
+      "filePath": "(auth)/_authLayout.login.tsx",
+      "parent": "/(auth)/_authLayout"
+    },
+    "/(auth)/_authLayout/reset": {
+      "filePath": "(auth)/_authLayout.reset.tsx",
+      "parent": "/(auth)/_authLayout"
     },
     "/(app)/admin/": {
       "filePath": "(app)/admin/index.tsx",

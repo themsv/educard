@@ -1,0 +1,60 @@
+import {
+  Stack,
+  Container,
+  Divider,
+  Group,
+  Paper,
+  Title,
+  Text,
+} from "@mantine/core";
+import { createFileRoute, Outlet, useMatchRoute } from "@tanstack/react-router";
+import { IconLock, IconUserCircle } from "@tabler/icons-react";
+import { CustomAnchor } from "ui-core/custom-anchor";
+
+export const Route = createFileRoute("/(auth)/_authLayout")({
+  component: AuthLayout,
+});
+
+function AuthLayout() {
+  const matchRoute = useMatchRoute();
+  const isLogin = matchRoute({ to: "/login" });
+
+  return (
+    <Container size={450} my={40}>
+      <Paper radius="md" p="xl" withBorder shadow="md">
+        <Group my="md" justify="center" c="armygreen">
+          {isLogin ? (
+            <IconUserCircle
+              size={64}
+              stroke="1.5"
+              color="var(--mantine-color-armygreen-filled)"
+            />
+          ) : (
+            <IconLock
+              size={64}
+              stroke="1.5"
+              color="var(--mantine-color-armygreen-filled)"
+            />
+          )}
+
+          <Title ta="center" fw={400}>
+            {isLogin ? "Login" : "Reset your password"}
+          </Title>
+        </Group>
+        <Outlet />
+        <Divider my="lg" label="or" labelPosition="center" />
+        <Stack gap="xs" align="center" mt="md">
+          <Text size="sm">
+            Don't have an account?{" "}
+            <CustomAnchor to="/register">Register</CustomAnchor>
+          </Text>
+          {isLogin && (
+            <Text size="sm">
+              <CustomAnchor to="/reset">Forgot your password?</CustomAnchor>
+            </Text>
+          )}
+        </Stack>
+      </Paper>
+    </Container>
+  );
+}

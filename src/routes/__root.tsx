@@ -21,7 +21,7 @@ export const Route = createRootRouteWithContext<MyRootContext>()({
 
 function RootLayout() {
   return (
-    <AppShell header={{ height: 72 }}>
+    <AppShell header={{ height: 72 }} p="lg">
       <AppHeader />
       <AppShell.Main>
         <Outlet />

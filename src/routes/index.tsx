@@ -56,7 +56,6 @@ function Home() {
               <Button size="lg" color="red">
                 Apply Now
               </Button>
-              i
               <Button size="lg" variant="outline" color="gray">
                 Learn More
               </Button>
