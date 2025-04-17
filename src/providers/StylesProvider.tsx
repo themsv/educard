@@ -1,14 +1,34 @@
 import { PropsWithChildren } from "react";
-import { createTheme, MantineProvider } from "@mantine/core";
+import {
+  createTheme,
+  MantineColorsTuple,
+  MantineProvider,
+} from "@mantine/core";
 import { ModalsProvider } from "@mantine/modals";
 // All packages except `@mantine/hooks` require styles imports
 import "@mantine/core/styles.css";
 import "@mantine/notifications/styles.css";
 
+const armygreen: MantineColorsTuple = [
+  "#f9fcee",
+  "#f3f6dd",
+  "#e5edb4",
+  "#d6e488",
+  "#cadc64",
+  "#c2d74d",
+  "#bed541",
+  "#a7bc33",
+  "#94a72b",
+  "#7e901d",
+];
+
 const theme = createTheme({
   /** Theme override here */
-  primaryColor: "cyan",
-  primaryShade: 6,
+  colors: {
+    armygreen,
+  },
+  primaryColor: "armygreen",
+  primaryShade: 7,
 });
 
 function StylesProvider({ children }: Readonly<PropsWithChildren>) {
