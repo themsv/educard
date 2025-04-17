@@ -1,27 +1,26 @@
+import { USER_ROLE } from "./login";
+
 export type UserInfo = {
   uuid: string;
   first_name: string;
   last_name: string;
-  gender: string;
-  dob: string;
   email: string;
   mobile_no: string;
-  alt_mobile_no: string;
-  org_id: string;
+  date_of_birth: string;
+  role: USER_ROLE;
   address: Address;
-  profile_image: string; // Consider making this a URL string instead of base64
-  is_verified: boolean;
-  is_active: boolean;
-  is_deleted: boolean;
-  created_at: string;
-  updated_at: string;
+  profile_image: string | null;
+  organization: string; // orgId
 };
 
 export type Address = {
-  house_no: string;
+  uuid: string;
+  address_line_1: string;
+  address_line_2: string;
   street: string;
-  area: string;
   city: string;
   state: string;
-  pincode: string;
+  country: string;
+  postal_code: string;
+  address_type: "CURRENT" | "PERMANENT";
 };

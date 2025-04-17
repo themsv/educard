@@ -2,4 +2,32 @@ export const mutationKeys = {
   login: ["login"],
 };
 
-export const queryKeys = {};
+export const queryKeys = {
+  teacher: {
+    root: (orgId: string) => ["teacher", orgId],
+    list: (orgId: string) => [...queryKeys.teacher.root(orgId), "list"],
+    detail: (orgId: string, teacherId: string) => [
+      ...queryKeys.teacher.root(orgId),
+      "detail",
+      teacherId,
+    ],
+  },
+  student: {
+    root: (orgId: string) => ["student", orgId],
+    list: (orgId: string) => [...queryKeys.student.root(orgId), "list"],
+    detail: (orgId: string, studentId: string) => [
+      ...queryKeys.student.root(orgId),
+      "detail",
+      studentId,
+    ],
+  },
+  exam: {
+    root: (orgId: string) => ["exam", orgId],
+    list: (orgId: string) => [...queryKeys.exam.root(orgId), "list"],
+    detail: (orgId: string, examId: string) => [
+      ...queryKeys.exam.root(orgId),
+      "detail",
+      examId,
+    ],
+  },
+};

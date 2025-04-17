@@ -23,8 +23,8 @@ const schema = yup.object().shape({
 });
 
 const initialValues = {
-  username: "saivenkat.m@yomail.com",
-  password: "saivenkta.m",
+  username: "business.idcard1@gmail.com",
+  password: "Vas272152!",
 };
 function Login() {
   const [submittedValues, setSubmittedValues] =
