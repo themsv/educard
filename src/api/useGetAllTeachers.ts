@@ -13,10 +13,10 @@ async function getAllTeachers(orgId: string) {
 
 function useGetAllTeachers() {
   const { user } = useAuth();
-  const orgId = user?.organization;
+  const orgId = user?.organization ?? "";
   return useQuery({
     queryKey: queryKeys.teacher.list(orgId),
-    queryFn: () => getAllTeachers(orgId!),
+    queryFn: () => getAllTeachers(orgId),
     enabled: !!orgId,
   });
 }

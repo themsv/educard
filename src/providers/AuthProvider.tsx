@@ -5,8 +5,9 @@ import { useLocalStorage } from "@mantine/hooks";
 import axios from "axios";
 import useLogin from "api/useLogin";
 import { AuthContext } from "utils/useAuth";
-import { Credentials, LoginResponse, USER_ROLE } from "types/login";
 import { EDUCARD_SECRETS } from "const/storage";
+import { AuthContextType, AuthState } from "types/auth";
+import { Credentials, LoginResponse } from "types/login";
 import { UserInfo } from "types/user";
 import { routeTree } from "../routeTree.gen";
 
@@ -33,22 +34,7 @@ declare module "@tanstack/react-router" {
   }
 }
 
-export type AuthState = {
-  refresh: string;
-  access: string;
-  role: USER_ROLE | null;
-  isAuthenticated: boolean;
-};
-
-export type AuthContextType = {
-  authState: AuthState;
-  isPending: boolean;
-  login: (credentials: Credentials, cb: () => void) => Promise<void>;
-  logout: () => void;
-  user: UserInfo | null;
-};
-
-const initialAuthState = {
+const initialAuthState: AuthState = {
   refresh: "",
   access: "",
   role: null,
@@ -98,7 +84,7 @@ function AuthProvider({ children }: Readonly<PropsWithChildren>) {
     delete axios.defaults.headers.Authorization;
   };
 
-  const value = {
+  const value: AuthContextType = {
     authState,
     login,
     logout,

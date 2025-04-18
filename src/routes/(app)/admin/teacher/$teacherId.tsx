@@ -6,7 +6,7 @@ export const Route = createFileRoute("/(app)/admin/teacher/$teacherId")({
 });
 
 function FeatureTeacherInfo() {
-  const { teacherId } = useParams({ strict: false });
+  const { teacherId = "" } = useParams({ strict: false });
   const { data } = useGetTeacher(teacherId);
   return (
     <div>

@@ -13,7 +13,7 @@ async function getTeacherById(orgId: string, teacherId: string) {
 
 function useGetTeacher(teacherId: string) {
   const { user } = useAuth();
-  const orgId = user?.organization;
+  const orgId = user?.organization ?? "";
   return useQuery({
     queryKey: queryKeys.teacher.detail(orgId, teacherId),
     queryFn: () => getTeacherById(orgId, teacherId),

@@ -7,7 +7,7 @@ import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
 import { AppShell, Button, Group } from "@mantine/core";
 import type { QueryClient } from "@tanstack/react-query";
 import { IconLogin, IconLogout, IconBooks } from "@tabler/icons-react";
-import { AuthState } from "providers/AuthProvider";
+import { AuthState } from "types/auth";
 import useAuth from "../utils/useAuth";
 
 type MyRootContext = {
