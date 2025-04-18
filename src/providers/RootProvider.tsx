@@ -6,11 +6,11 @@ import AuthProvider from "./AuthProvider";
 
 function RootProvider({ children }: Readonly<PropsWithChildren>) {
   return (
-    <ApiProvider>
-      <StylesProvider>
+    <StylesProvider>
+      <ApiProvider>
         <AuthProvider>{children}</AuthProvider>
-      </StylesProvider>
-    </ApiProvider>
+      </ApiProvider>
+    </StylesProvider>
   );
 }
 export default RootProvider;

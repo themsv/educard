@@ -7,12 +7,16 @@ import {
   Title,
   Text,
 } from "@mantine/core";
-import { createFileRoute, Outlet, useMatchRoute } from "@tanstack/react-router";
+import {
+  createLazyFileRoute,
+  Outlet,
+  useMatchRoute,
+} from "@tanstack/react-router";
 import { IconLock, IconUserCircle } from "@tabler/icons-react";
 import { motion } from "motion/react";
 import { CustomAnchor } from "ui-core/custom-anchor";
 
-export const Route = createFileRoute("/(auth)/_authLayout")({
+export const Route = createLazyFileRoute("/(auth)/_authLayout")({
   component: AuthLayout,
 });
 
@@ -21,7 +25,7 @@ function AuthLayout() {
   const isLogin = matchRoute({ to: "/login" });
 
   return (
-    <Container size={450} my={40}>
+    <Container size={480} my={40}>
       <Paper radius="md" p="xl" withBorder shadow="md">
         <Group my="md" justify="center">
           <motion.div

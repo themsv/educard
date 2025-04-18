@@ -58,7 +58,7 @@ const theme = createTheme({
 
 function StylesProvider({ children }: Readonly<PropsWithChildren>) {
   return (
-    <MantineProvider theme={theme}>
+    <MantineProvider theme={theme} forceColorScheme="light">
       <Notifications />
       <ModalsProvider>{children}</ModalsProvider>
     </MantineProvider>

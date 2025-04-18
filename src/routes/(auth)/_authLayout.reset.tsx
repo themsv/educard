@@ -1,33 +1,41 @@
 import { Alert, Button, Stack, TextInput } from "@mantine/core";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useForm } from "@mantine/form";
-import { IconAlertCircle, IconAt } from "@tabler/icons-react";
+
+import { IconAlertCircle, IconAt, IconRestore } from "@tabler/icons-react";
+import useResetPassword from "api/useResetPassword";
 
 export const Route = createFileRoute("/(auth)/_authLayout/reset")({
   component: ResetPassword,
 });
 
 const initialValues = {
-  username: "business.idcard1@gmail.com",
+  username: "saivenkat@yopmail.com",
 };
 function ResetPassword() {
+  const navigate = useNavigate();
   const form = useForm({
     mode: "uncontrolled",
     validateInputOnBlur: true,
     initialValues,
   });
+
+  const { mutateAsync, isPending } = useResetPassword();
   const handleReset = (values: typeof form.values) => {
-    console.log(values);
+    mutateAsync(values, {
+      onSuccess() {
+        navigate({
+          to: "/",
+          search: { username: values.username },
+        });
+      },
+    });
   };
   return (
     <Stack gap="md">
-      <Alert
-        icon={<IconAlertCircle size={32} />}
-        title="Forgot your password?"
-        radius="md"
-      >
-        Enter your email address and we'll send you a link to reset your
-        password.
+      <Alert icon={<IconAlertCircle />} title="Forgot your password?">
+        Enter your email address and we'll send you an OTP if you are a valid
+        user!
       </Alert>
       <form onSubmit={form.onSubmit((values) => handleReset(values))}>
         <Stack>
@@ -37,17 +45,17 @@ function ResetPassword() {
             label="User Name"
             placeholder="Username"
             required
-            leftSection={<IconAt size={16} />}
+            leftSection={<IconAt size={18} />}
             error={form.errors.username}
             radius="md"
           />
           <Button
             type="submit"
             variant="gradient"
-            loading
-            // loading={isPending}
+            loading={isPending}
+            leftSection={<IconRestore />}
           >
-            Reset
+            Reset Password
           </Button>
         </Stack>
       </form>

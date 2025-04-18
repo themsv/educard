@@ -43,7 +43,7 @@ function Login() {
           label="User Name"
           placeholder="Username"
           required
-          leftSection={<IconAt size={16} />}
+          leftSection={<IconAt size={18} />}
           radius="md"
         />
         <PasswordInput
@@ -52,14 +52,14 @@ function Login() {
           label="Password"
           placeholder="Your password"
           required
-          leftSection={<IconLock size={16} />}
+          leftSection={<IconLock size={18} />}
           radius="md"
         />
         <Button
           variant="gradient"
           loaderProps={{ type: "dots" }}
           type="submit"
-          rightSection={<IconLogin />}
+          leftSection={<IconLogin />}
           loading={isPending}
         >
           Login

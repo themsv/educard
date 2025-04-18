@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createLazyFileRoute, useNavigate } from "@tanstack/react-router";
 import {
   Button,
   Group,
@@ -17,13 +17,13 @@ import {
 import { useForm, yupResolver } from "@mantine/form";
 import { notifications } from "@mantine/notifications";
 import {
-  IconX,
   IconCheck,
   IconNumber91Small,
   IconAt,
   IconCalendarTime,
   IconPhone,
   IconDeviceLandlinePhone,
+  IconUsersGroup,
 } from "@tabler/icons-react";
 
 import useRegister from "api/useRegister";
@@ -35,7 +35,7 @@ import {
 } from "types/register";
 import { indianStates } from "const/india-states";
 
-export const Route = createFileRoute("/(auth)/register")({
+export const Route = createLazyFileRoute("/(auth)/register")({
   component: Registration,
 });
 
@@ -83,14 +83,6 @@ function Registration() {
           });
           navigate({ to: "/login" });
         },
-        onError: () => {
-          notifications.show({
-            title: "Registration failed",
-            message: "Something went wrong. Please try again.",
-            color: "red",
-            icon: <IconX />,
-          });
-        },
       });
     }
   };
@@ -120,21 +112,21 @@ function Registration() {
                   required
                   label="Email"
                   {...form.getInputProps("email")}
-                  leftSection={<IconAt size={16} />}
+                  leftSection={<IconAt size={18} />}
                 />
                 <TextInput
                   required
                   label="Date of Birth"
                   type="date"
                   {...form.getInputProps("date_of_birth")}
-                  leftSection={<IconCalendarTime size={16} />}
+                  leftSection={<IconCalendarTime size={18} />}
                 />
                 <TextInput
                   required
                   label="Date Joined"
                   type="date"
                   {...form.getInputProps("date_joined")}
-                  leftSection={<IconCalendarTime size={16} />}
+                  leftSection={<IconCalendarTime size={18} />}
                 />
                 <NumberInput
                   hideControls
@@ -219,19 +211,19 @@ function Registration() {
                   required
                   label="School Mobile No"
                   {...form.getInputProps("org_mobile_no")}
-                  leftSection={<IconPhone size={16} />}
+                  leftSection={<IconPhone size={18} />}
                 />
                 <TextInput
                   required
                   label="School Email ID"
                   {...form.getInputProps("org_email_id")}
-                  leftSection={<IconAt size={16} />}
+                  leftSection={<IconAt size={18} />}
                 />
                 <NumberInput
                   hideControls
                   label="School Landline No"
                   {...form.getInputProps("land_line_number")}
-                  leftSection={<IconDeviceLandlinePhone size={16} />}
+                  leftSection={<IconDeviceLandlinePhone size={18} />}
                 />
               </SimpleGrid>
             </Stepper.Step>
@@ -272,6 +264,7 @@ function Registration() {
                 onClick={handleLogin}
                 loading={isPending}
                 variant="gradient"
+                leftSection={<IconUsersGroup />}
               >
                 Register
               </Button>
