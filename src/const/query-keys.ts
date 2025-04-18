@@ -1,5 +1,6 @@
 export const mutationKeys = {
   login: ["login"],
+  register: ["register"],
 };
 
 export const queryKeys = {
