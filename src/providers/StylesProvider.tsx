@@ -9,6 +9,7 @@ import { Notifications } from "@mantine/notifications";
 // All packages except `@mantine/hooks` require styles imports
 import "@mantine/core/styles.css";
 import "@mantine/notifications/styles.css";
+import "@mantine/carousel/styles.css";
 
 const armygreen: MantineColorsTuple = [
   "#f9fcee",

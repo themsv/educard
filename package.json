@@ -16,6 +16,7 @@
   "dependencies": {
     "@casl/ability": "^6.7.3",
     "@casl/react": "^5.0.0",
+    "@mantine/carousel": "^7.17.4",
     "@mantine/charts": "^7.17.4",
     "@mantine/core": "^7.17.4",
     "@mantine/form": "^7.17.4",
@@ -29,6 +30,8 @@
     "@vercel/speed-insights": "^1.2.0",
     "axios": "^1.8.4",
     "dayjs": "^1.11.13",
+    "embla-carousel-autoplay": "^8.6.0",
+    "embla-carousel-react": "^8.6.0",
     "install": "^0.13.0",
     "mantine-form-yup-resolver": "^2.0.0",
     "motion": "^12.7.4",

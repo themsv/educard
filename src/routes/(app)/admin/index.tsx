@@ -54,9 +54,9 @@ function AdminConsole() {
           >
             <Card
               withBorder
-              padding="lg"
+              shadow="md"
               radius="md"
-              shadow="sm"
+              padding="lg"
               bg={theme.primaryColor}
               style={{
                 height: "136px",

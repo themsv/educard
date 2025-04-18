@@ -92,14 +92,12 @@ function CustomTable(props: CustomTableProps) {
               <MTable.Tr key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
                   <MTable.Th key={header.id}>
-                    <>
-                      <Text fw="600">
-                        {flexRender(
-                          header.column.columnDef.header,
-                          header.getContext(),
-                        )}
-                      </Text>
-                    </>
+                    <Text fw="600">
+                      {flexRender(
+                        header.column.columnDef.header,
+                        header.getContext(),
+                      )}
+                    </Text>
                   </MTable.Th>
                 ))}
               </MTable.Tr>

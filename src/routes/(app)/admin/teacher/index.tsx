@@ -63,7 +63,7 @@ function FeatureAllTeachers() {
   );
 
   return (
-    <Card withBorder>
+    <Card withBorder shadow="md" radius="md">
       <CustomTable
         tableData={data ?? []}
         isLoading={isPending}
