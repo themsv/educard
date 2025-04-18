@@ -37,7 +37,7 @@ function AppHeader() {
     <AppShell.Header>
       <Group p="lg" justify="space-between">
         <Link to={"/"}>
-          <IconBooks size={38} />
+          <IconBooks size={38} color="var(--mantine-color-armygreen-filled)" />
         </Link>
         <Group>
           {authState.isAuthenticated ? (

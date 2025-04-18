@@ -1,4 +1,3 @@
-import { useCallback, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useForm, yupResolver } from "@mantine/form";
 import { Button, PasswordInput, Stack, TextInput } from "@mantine/core";
@@ -15,23 +14,16 @@ const schema = yup.object().shape({
 });
 
 // ✅ Types inferred from schema
-type FormValues = yup.InferType<typeof schema>;
+type LoginForm = yup.InferType<typeof schema>;
 const initialValues = {
   username: "business.idcard1@gmail.com",
   password: "Vas272152!",
 };
 function Login() {
-  const [submittedValues, setSubmittedValues] =
-    useState<typeof form.values>(initialValues);
-
   const { login, isPending } = useAuth();
   const navigate = useNavigate();
 
-  const handleLogin = useCallback(() => {
-    login(submittedValues, () => navigate({ to: "/admin" }));
-  }, [submittedValues, login, navigate]);
-
-  const form = useForm<FormValues>({
+  const form = useForm<LoginForm>({
     mode: "uncontrolled",
     validateInputOnBlur: true,
     initialValues,
@@ -39,7 +31,11 @@ function Login() {
   });
 
   return (
-    <form onSubmit={form.onSubmit(setSubmittedValues)}>
+    <form
+      onSubmit={form.onSubmit((values) =>
+        login(values, () => navigate({ to: "/admin" })),
+      )}
+    >
       <Stack align="stretch" justify="center">
         <TextInput
           {...form.getInputProps("username")}
@@ -48,7 +44,6 @@ function Login() {
           placeholder="Username"
           required
           leftSection={<IconAt size={16} />}
-          error={form.errors.username}
           radius="md"
         />
         <PasswordInput
@@ -58,7 +53,6 @@ function Login() {
           placeholder="Your password"
           required
           leftSection={<IconLock size={16} />}
-          error={form.errors.password}
           radius="md"
         />
         <Button
@@ -66,7 +60,6 @@ function Login() {
           loaderProps={{ type: "dots" }}
           type="submit"
           rightSection={<IconLogin />}
-          onClick={handleLogin}
           loading={isPending}
         >
           Login

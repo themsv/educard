@@ -9,6 +9,7 @@ import {
 } from "@mantine/core";
 import { createFileRoute, Outlet, useMatchRoute } from "@tanstack/react-router";
 import { IconLock, IconUserCircle } from "@tabler/icons-react";
+import { motion } from "motion/react";
 import { CustomAnchor } from "ui-core/custom-anchor";
 
 export const Route = createFileRoute("/(auth)/_authLayout")({
@@ -22,26 +23,35 @@ function AuthLayout() {
   return (
     <Container size={450} my={40}>
       <Paper radius="md" p="xl" withBorder shadow="md">
-        <Group my="md" justify="center" c="armygreen">
-          {isLogin ? (
-            <IconUserCircle
-              size={64}
-              stroke="1.5"
-              color="var(--mantine-color-armygreen-filled)"
-            />
-          ) : (
-            <IconLock
-              size={64}
-              stroke="1.5"
-              color="var(--mantine-color-armygreen-filled)"
-            />
-          )}
+        <Group my="md" justify="center">
+          <motion.div
+            key={isLogin ? "login" : "reset"}
+            initial={{ scale: 0.8, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 0.3 }}
+          >
+            {isLogin ? (
+              <IconUserCircle
+                size={64}
+                stroke="1.5"
+                color="var(--mantine-color-armygreen-filled)"
+              />
+            ) : (
+              <IconLock
+                size={64}
+                stroke="1.5"
+                color="var(--mantine-color-armygreen-filled)"
+              />
+            )}
+          </motion.div>
 
           <Title ta="center" fw={400}>
             {isLogin ? "Login" : "Reset your password"}
           </Title>
         </Group>
+
         <Outlet />
+
         <Divider my="lg" label="or" labelPosition="center" />
         <Stack gap="xs" align="center" mt="md">
           <Text size="sm">

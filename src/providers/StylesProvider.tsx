@@ -5,6 +5,7 @@ import {
   MantineProvider,
 } from "@mantine/core";
 import { ModalsProvider } from "@mantine/modals";
+import { Notifications } from "@mantine/notifications";
 // All packages except `@mantine/hooks` require styles imports
 import "@mantine/core/styles.css";
 import "@mantine/notifications/styles.css";
@@ -45,12 +46,20 @@ const theme = createTheme({
         color: "armygreen",
       },
     },
+    Title: {
+      styles: {
+        root: {
+          color: "armygreen",
+        },
+      },
+    },
   },
 });
 
 function StylesProvider({ children }: Readonly<PropsWithChildren>) {
   return (
     <MantineProvider theme={theme}>
+      <Notifications />
       <ModalsProvider>{children}</ModalsProvider>
     </MantineProvider>
   );
