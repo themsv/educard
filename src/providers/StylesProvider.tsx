@@ -11,6 +11,7 @@ import "@mantine/core/styles.css";
 import "@mantine/notifications/styles.css";
 import "@mantine/carousel/styles.css";
 
+const CUSTOM_COLOR = "armygreen";
 const armygreen: MantineColorsTuple = [
   "#f9fcee",
   "#f3f6dd",
@@ -29,7 +30,7 @@ const theme = createTheme({
   colors: {
     armygreen,
   },
-  primaryColor: "armygreen",
+  primaryColor: CUSTOM_COLOR,
   primaryShade: 7,
   defaultGradient: {
     to: "#bed541",
@@ -44,14 +45,20 @@ const theme = createTheme({
     Divider: {
       defaultProps: {
         size: "md",
-        color: "armygreen",
+        color: CUSTOM_COLOR,
       },
     },
     Title: {
       styles: {
         root: {
-          color: "armygreen",
+          color: CUSTOM_COLOR,
         },
+      },
+    },
+    Select: {
+      defaultProps: {
+        allowDeselect: false,
+        chevronColor: CUSTOM_COLOR,
       },
     },
   },

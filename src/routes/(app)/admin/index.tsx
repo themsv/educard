@@ -1,4 +1,11 @@
-import { Card, Text, Title, SimpleGrid, useMantineTheme } from "@mantine/core";
+import {
+  Card,
+  Text,
+  SimpleGrid,
+  useMantineTheme,
+  rem,
+  ThemeIcon,
+} from "@mantine/core";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   IconUsers,
@@ -12,6 +19,12 @@ export const Route = createFileRoute("/(app)/admin/")({
 });
 
 const links = [
+  {
+    path: "teacher",
+    title: "Teachers",
+    description: "Manage teacher, subjects, classes, students and exams",
+    icon: IconUserCircle,
+  },
   {
     path: "class",
     title: "Classes",
@@ -30,12 +43,6 @@ const links = [
     description: "View and manage student profiles and records",
     icon: IconUsers,
   },
-  {
-    path: "teacher",
-    title: "Teachers",
-    description: "Manage teacher profiles and assignments",
-    icon: IconUserCircle,
-  },
 ];
 
 function AdminConsole() {
@@ -45,28 +52,31 @@ function AdminConsole() {
     <>
       <Text style={{ textAlign: "center" }}>Select a section to manage</Text>
 
-      <SimpleGrid spacing="lg" cols={{ base: 1, sm: 2, lg: 4 }}>
+      <SimpleGrid cols={{ base: 1, xs: 2, md: 4 }} spacing="xl" mt="sm">
         {links.map((item) => (
           <Link
             to={item.path}
             key={item.path}
             style={{ textDecoration: "none" }}
           >
-            <Card
-              withBorder
-              shadow="md"
-              radius="md"
-              padding="lg"
-              bg={theme.primaryColor}
-              style={{
-                height: "136px",
-                alignItems: "center",
-                color: "white",
-              }}
-            >
-              <item.icon size={32} stroke={1.5} />
-              <Title order={4}>{item.title}</Title>
-              <Text size="sm">{item.description}</Text>
+            <Card withBorder shadow="md" radius="md" padding="lg">
+              <ThemeIcon
+                size={rem(50)}
+                radius={rem(50)}
+                color={theme.primaryColor}
+                variant="light"
+              >
+                <item.icon
+                  style={{ width: rem(26), height: rem(26) }}
+                  stroke={1.5}
+                />
+              </ThemeIcon>
+              <Text fz="lg" fw={500} mt="md">
+                {item.title}
+              </Text>
+              <Text fz="sm" c="dimmed" mt="sm">
+                {item.description}
+              </Text>
             </Card>
           </Link>
         ))}

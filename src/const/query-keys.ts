@@ -33,4 +33,9 @@ export const queryKeys = {
       examId,
     ],
   },
+  static: {
+    root: ["static-data"],
+    classes: () => [...queryKeys.static.root, "classes"],
+    subjects: () => [...queryKeys.static.root, "subjects"],
+  },
 };

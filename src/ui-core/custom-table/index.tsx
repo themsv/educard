@@ -1,7 +1,6 @@
 import { useState } from "react";
 import {
   Button,
-  Card,
   Center,
   Group,
   Table as MTable,
@@ -21,7 +20,7 @@ import {
   getSortedRowModel,
   useReactTable,
 } from "@tanstack/react-table";
-import { useNavigate } from "@tanstack/react-router";
+import { LinkProps, useNavigate } from "@tanstack/react-router";
 import { IconSearch } from "@tabler/icons-react";
 
 import CellLoader from "./cell-loader";
@@ -33,10 +32,10 @@ interface CustomTableProps extends TableProps {
   tableData: any[];
   isLoading: boolean;
   count: number;
-  onClickNavigateTo: string;
+  onClickNavigateTo: LinkProps["to"];
 }
 
-function CustomTable(props: CustomTableProps) {
+function CustomTable(props: Readonly<CustomTableProps>) {
   const { tableData, columns, isLoading, count, onClickNavigateTo } = props;
 
   const navigate = useNavigate();
@@ -71,7 +70,7 @@ function CustomTable(props: CustomTableProps) {
           onChange={(e) => setGlobalFilter(e.target.value)}
           placeholder="Search"
           w={320}
-          rightSection={<IconSearch />}
+          leftSection={<IconSearch />}
         />
         {onClickNavigateTo && (
           <Button
@@ -85,53 +84,60 @@ function CustomTable(props: CustomTableProps) {
           </Button>
         )}
       </Group>
-      <Card withBorder>
-        <MTable>
-          <MTable.Thead>
-            {tableInstance.getHeaderGroups().map((headerGroup) => (
-              <MTable.Tr key={headerGroup.id}>
-                {headerGroup.headers.map((header) => (
-                  <MTable.Th key={header.id}>
-                    <Text fw="600">
-                      {flexRender(
-                        header.column.columnDef.header,
-                        header.getContext(),
-                      )}
-                    </Text>
-                  </MTable.Th>
-                ))}
-              </MTable.Tr>
-            ))}
-          </MTable.Thead>
 
-          <MTable.Tbody>
-            {tableInstance.getRowModel().rows.map((row) => (
-              <MTable.Tr key={row.id}>
-                {row.getVisibleCells().map((cell) => (
-                  <MTable.Td key={cell.id}>
-                    {isLoading ? (
-                      <CellLoader />
-                    ) : (
-                      flexRender(cell.column.columnDef.cell, cell.getContext())
+      <MTable>
+        <MTable.Thead>
+          {tableInstance.getHeaderGroups().map((headerGroup) => (
+            <MTable.Tr key={headerGroup.id}>
+              {headerGroup.headers.map((header) => (
+                <MTable.Th key={header.id}>
+                  <Text fw="600">
+                    {flexRender(
+                      header.column.columnDef.header,
+                      header.getContext(),
                     )}
-                  </MTable.Td>
-                ))}
-              </MTable.Tr>
-            ))}
-          </MTable.Tbody>
-        </MTable>
-        {count === 0 && (
-          <Center my="md">
-            <Text>No Data Available</Text>
-          </Center>
-        )}
-        {count !== 0 &&
-          tableInstance.getFilteredRowModel().rows.length === 0 && (
-            <Center my="md">
-              <Text>{`No search Results found for "${globalFilter}"`}</Text>
-            </Center>
-          )}
-      </Card>
+                  </Text>
+                </MTable.Th>
+              ))}
+            </MTable.Tr>
+          ))}
+        </MTable.Thead>
+
+        <MTable.Tbody>
+          {isLoading
+            ? Array.from({ length: 7 }).map((_, rowIndex) => (
+                <MTable.Tr key={`loading-${rowIndex}`}>
+                  {columns.map((_, colIndex) => (
+                    <MTable.Td key={`loading-${rowIndex}-${colIndex}`}>
+                      <CellLoader />
+                    </MTable.Td>
+                  ))}
+                </MTable.Tr>
+              ))
+            : tableInstance.getRowModel().rows.map((row) => (
+                <MTable.Tr key={row.id}>
+                  {row.getVisibleCells().map((cell) => (
+                    <MTable.Td key={cell.id}>
+                      {flexRender(
+                        cell.column.columnDef.cell,
+                        cell.getContext(),
+                      )}
+                    </MTable.Td>
+                  ))}
+                </MTable.Tr>
+              ))}
+        </MTable.Tbody>
+      </MTable>
+      {count === 0 && (
+        <Center my="md">
+          <Text>No Data Available</Text>
+        </Center>
+      )}
+      {count !== 0 && tableInstance.getFilteredRowModel().rows.length === 0 && (
+        <Center my="md">
+          <Text>{`No search Results found for "${globalFilter}"`}</Text>
+        </Center>
+      )}
 
       <Group justify="end">
         <Button

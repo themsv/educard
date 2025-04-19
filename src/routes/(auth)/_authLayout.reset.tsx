@@ -37,7 +37,7 @@ function ResetPassword() {
         Enter your email address and we'll send you an OTP if you are a valid
         user!
       </Alert>
-      <form onSubmit={form.onSubmit((values) => handleReset(values))}>
+      <form onSubmit={form.onSubmit(handleReset)}>
         <Stack>
           <TextInput
             {...form.getInputProps("username")}
