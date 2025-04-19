@@ -9,24 +9,19 @@ import {
   rem,
   Stack,
 } from "@mantine/core";
-import { IconAt, IconMapPin, IconPhone } from "@tabler/icons-react";
+import { IconAt, IconPhone } from "@tabler/icons-react";
 import call from "../../assets/contact.svg";
 
 const contactInfo = [
   {
     title: "Email",
-    description: "support@edumanage.com",
+    description: "support@educard.com",
     icon: IconAt,
   },
   {
     title: "Phone",
     description: "+1 (555) 123-4567",
     icon: IconPhone,
-  },
-  {
-    title: "Address",
-    description: "123 Education Lane, Suite 400, San Francisco, CA 94107",
-    icon: IconMapPin,
   },
 ];
 

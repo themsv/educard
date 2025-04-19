@@ -1,6 +1,15 @@
 import { useRef } from "react";
-import { Container, Title, Text, Card, Avatar, Group } from "@mantine/core";
+import {
+  Container,
+  Title,
+  Text,
+  Card,
+  Avatar,
+  Group,
+  useMantineTheme,
+} from "@mantine/core";
 import { Carousel } from "@mantine/carousel";
+import { useMediaQuery } from "@mantine/hooks";
 import Autoplay from "embla-carousel-autoplay";
 
 const testimonials = [
@@ -35,7 +44,9 @@ const testimonials = [
 ];
 
 export function TestimonialsSection() {
-  const autoplay = useRef(Autoplay({ delay: 5000 }));
+  const autoplay = useRef(Autoplay({ delay: 3000 }));
+  const theme = useMantineTheme();
+  const isSmallScreen = useMediaQuery(`(max-width: ${theme.breakpoints.sm})`);
 
   const slides = testimonials.map((testimonial) => (
     <Carousel.Slide key={testimonial.name}>
@@ -72,14 +83,14 @@ export function TestimonialsSection() {
       </Text>
 
       <Carousel
-        withIndicators
+        mt="sm"
         loop
         slideSize={{ base: "100%", sm: "50%", md: "33.333333%" }}
         slideGap={{ base: 0, sm: "lg" }}
         plugins={[autoplay.current]}
         onMouseEnter={autoplay.current.stop}
         onMouseLeave={autoplay.current.reset}
-        mt="md"
+        type={isSmallScreen ? "container" : "media"}
       >
         {slides}
       </Carousel>
