@@ -3,14 +3,11 @@ export const mutationKeys = {
   register: ["register"],
   reset: ["reset-password"],
   setPassword: ["set-password"],
-  create: (entity: "teacher" | "student" | "class" | "exam" | "subject") => [
-    "create",
-    entity,
-  ],
-  edit: (entity: "teacher" | "student" | "class" | "exam" | "subject") => [
-    "edit",
-    entity,
-  ],
+  crud: (
+    orgId: string,
+    entity: "teacher" | "student" | "class" | "exam" | "subject",
+    action: "create" | "update" | "delete",
+  ) => [orgId, entity, action],
 };
 
 export const queryKeys = {

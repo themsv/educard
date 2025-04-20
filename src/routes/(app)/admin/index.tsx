@@ -11,7 +11,7 @@ import {
   IconUsers,
   IconSchool,
   IconClipboardList,
-  IconUserCircle,
+  IconUserScreen,
 } from "@tabler/icons-react";
 
 export const Route = createFileRoute("/(app)/admin/")({
@@ -23,7 +23,7 @@ const links = [
     path: "teacher",
     title: "Teachers",
     description: "Manage teacher, subjects, classes, students and exams",
-    icon: IconUserCircle,
+    icon: IconUserScreen,
   },
   {
     path: "class",

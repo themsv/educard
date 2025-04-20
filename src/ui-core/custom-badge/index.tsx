@@ -7,7 +7,7 @@ interface CustomBadgeProps extends BadgeProps {
   status: string;
 }
 
-function CustomBadge(props: CustomBadgeProps) {
+function CustomBadge(props: Readonly<CustomBadgeProps>) {
   const { label, status } = props;
   const color = STATUS_COLOR_MAP.get(status);
   return (

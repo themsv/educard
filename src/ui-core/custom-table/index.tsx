@@ -21,7 +21,7 @@ import {
   useReactTable,
 } from "@tanstack/react-table";
 import { LinkProps, useNavigate } from "@tanstack/react-router";
-import { IconSearch } from "@tabler/icons-react";
+import { IconPlus, IconSearch } from "@tabler/icons-react";
 
 import CellLoader from "./cell-loader";
 
@@ -74,6 +74,7 @@ function CustomTable(props: Readonly<CustomTableProps>) {
         />
         {onClickNavigateTo && (
           <Button
+            leftSection={<IconPlus />}
             onClick={() =>
               navigate({
                 to: onClickNavigateTo,

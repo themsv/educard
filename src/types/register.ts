@@ -1,7 +1,8 @@
 import dayjs from "dayjs";
 import * as yup from "yup";
+import { Address } from "./user";
 
-export type RegisterPayload = {
+export interface RegisterPayload extends Address {
   role: "Admin";
   first_name: string;
   last_name: string;
@@ -11,13 +12,6 @@ export type RegisterPayload = {
   mobile_no: string;
   password: string;
   password2: string;
-  address_line1: string;
-  address_line2: string;
-  street: string;
-  city: string;
-  state: string;
-  country: string;
-  postal_code: string;
   name: string;
   ext_no: string;
   org_mobile_no: string;
@@ -26,7 +20,7 @@ export type RegisterPayload = {
   admin_image?: File;
   admin_signature?: File;
   organization_images?: File[]; // Assuming multiple files
-};
+}
 
 export const registerInitialValues = {
   role: "Admin",
@@ -45,6 +39,7 @@ export const registerInitialValues = {
   state: "Andhra Pradesh",
   country: "INDIA",
   postal_code: "515425",
+  address_type: "PERMANENT", //ignored
   name: "Govt High School",
   ext_no: "91",
   org_mobile_no: "9177656985",

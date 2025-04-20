@@ -18,12 +18,14 @@ export interface Person {
   address: Address;
 }
 
-export interface Teacher extends TeacherBase, Person {
+export interface TeacherDetail extends TeacherBase, Person {
   classes_taught: string[];
   subjects_taught: string[];
 }
 
-export interface TeacherPayload {
+export interface TeacherPayload extends Address {
+  //meta
+  uuid: string; //ignored
   // User information
   first_name: string;
   last_name: string;
@@ -33,18 +35,8 @@ export interface TeacherPayload {
   date_of_birth: string;
   role: USER_ROLE;
 
-  // Address information
-  address_line1: string;
-  address_line2: string;
-  street: string;
-  city: string;
-  state: string;
-  country: string;
-  postal_code: string;
-  type: "CURRENT" | "PERMANENT"; // ENUM
-
   // Employee information
   employee_id: string;
   department: "TEACHING" | "NON-TEACHING"; // ENUM
-  specilization: string;
+  specialization: string;
 }

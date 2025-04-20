@@ -24,7 +24,8 @@ import { Route as appAdminStudentIndexImport } from "./routes/(app)/admin/studen
 import { Route as appAdminExamIndexImport } from "./routes/(app)/admin/exam/index";
 import { Route as appAdminClassIndexImport } from "./routes/(app)/admin/class/index";
 import { Route as appAdminTeacherCreateImport } from "./routes/(app)/admin/teacher/create";
-import { Route as appAdminTeacherTeacherIdImport } from "./routes/(app)/admin/teacher/$teacherId";
+import { Route as appAdminTeacherTeacherIdIndexImport } from "./routes/(app)/admin/teacher/$teacherId/index";
+import { Route as appAdminTeacherTeacherIdUpdateImport } from "./routes/(app)/admin/teacher/$teacherId/update";
 
 // Create Virtual Routes
 
@@ -113,11 +114,19 @@ const appAdminTeacherCreateRoute = appAdminTeacherCreateImport.update({
   getParentRoute: () => appRouteRoute,
 } as any);
 
-const appAdminTeacherTeacherIdRoute = appAdminTeacherTeacherIdImport.update({
-  id: "/admin/teacher/$teacherId",
-  path: "/admin/teacher/$teacherId",
-  getParentRoute: () => appRouteRoute,
-} as any);
+const appAdminTeacherTeacherIdIndexRoute =
+  appAdminTeacherTeacherIdIndexImport.update({
+    id: "/admin/teacher/$teacherId/",
+    path: "/admin/teacher/$teacherId/",
+    getParentRoute: () => appRouteRoute,
+  } as any);
+
+const appAdminTeacherTeacherIdUpdateRoute =
+  appAdminTeacherTeacherIdUpdateImport.update({
+    id: "/admin/teacher/$teacherId/update",
+    path: "/admin/teacher/$teacherId/update",
+    getParentRoute: () => appRouteRoute,
+  } as any);
 
 // Populate the FileRoutesByPath interface
 
@@ -179,13 +188,6 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof appAdminIndexImport;
       parentRoute: typeof appRouteImport;
     };
-    "/(app)/admin/teacher/$teacherId": {
-      id: "/(app)/admin/teacher/$teacherId";
-      path: "/admin/teacher/$teacherId";
-      fullPath: "/admin/teacher/$teacherId";
-      preLoaderRoute: typeof appAdminTeacherTeacherIdImport;
-      parentRoute: typeof appRouteImport;
-    };
     "/(app)/admin/teacher/create": {
       id: "/(app)/admin/teacher/create";
       path: "/admin/teacher/create";
@@ -221,6 +223,20 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof appAdminTeacherIndexImport;
       parentRoute: typeof appRouteImport;
     };
+    "/(app)/admin/teacher/$teacherId/update": {
+      id: "/(app)/admin/teacher/$teacherId/update";
+      path: "/admin/teacher/$teacherId/update";
+      fullPath: "/admin/teacher/$teacherId/update";
+      preLoaderRoute: typeof appAdminTeacherTeacherIdUpdateImport;
+      parentRoute: typeof appRouteImport;
+    };
+    "/(app)/admin/teacher/$teacherId/": {
+      id: "/(app)/admin/teacher/$teacherId/";
+      path: "/admin/teacher/$teacherId";
+      fullPath: "/admin/teacher/$teacherId";
+      preLoaderRoute: typeof appAdminTeacherTeacherIdIndexImport;
+      parentRoute: typeof appRouteImport;
+    };
   }
 }
 
@@ -228,22 +244,24 @@ declare module "@tanstack/react-router" {
 
 interface appRouteRouteChildren {
   appAdminIndexRoute: typeof appAdminIndexRoute;
-  appAdminTeacherTeacherIdRoute: typeof appAdminTeacherTeacherIdRoute;
   appAdminTeacherCreateRoute: typeof appAdminTeacherCreateRoute;
   appAdminClassIndexRoute: typeof appAdminClassIndexRoute;
   appAdminExamIndexRoute: typeof appAdminExamIndexRoute;
   appAdminStudentIndexRoute: typeof appAdminStudentIndexRoute;
   appAdminTeacherIndexRoute: typeof appAdminTeacherIndexRoute;
+  appAdminTeacherTeacherIdUpdateRoute: typeof appAdminTeacherTeacherIdUpdateRoute;
+  appAdminTeacherTeacherIdIndexRoute: typeof appAdminTeacherTeacherIdIndexRoute;
 }
 
 const appRouteRouteChildren: appRouteRouteChildren = {
   appAdminIndexRoute: appAdminIndexRoute,
-  appAdminTeacherTeacherIdRoute: appAdminTeacherTeacherIdRoute,
   appAdminTeacherCreateRoute: appAdminTeacherCreateRoute,
   appAdminClassIndexRoute: appAdminClassIndexRoute,
   appAdminExamIndexRoute: appAdminExamIndexRoute,
   appAdminStudentIndexRoute: appAdminStudentIndexRoute,
   appAdminTeacherIndexRoute: appAdminTeacherIndexRoute,
+  appAdminTeacherTeacherIdUpdateRoute: appAdminTeacherTeacherIdUpdateRoute,
+  appAdminTeacherTeacherIdIndexRoute: appAdminTeacherTeacherIdIndexRoute,
 };
 
 const appRouteRouteWithChildren = appRouteRoute._addFileChildren(
@@ -272,12 +290,13 @@ export interface FileRoutesByFullPath {
   "/reset": typeof authAuthLayoutResetRoute;
   "/set-password": typeof authAuthLayoutSetPasswordRoute;
   "/admin": typeof appAdminIndexRoute;
-  "/admin/teacher/$teacherId": typeof appAdminTeacherTeacherIdRoute;
   "/admin/teacher/create": typeof appAdminTeacherCreateRoute;
   "/admin/class": typeof appAdminClassIndexRoute;
   "/admin/exam": typeof appAdminExamIndexRoute;
   "/admin/student": typeof appAdminStudentIndexRoute;
   "/admin/teacher": typeof appAdminTeacherIndexRoute;
+  "/admin/teacher/$teacherId/update": typeof appAdminTeacherTeacherIdUpdateRoute;
+  "/admin/teacher/$teacherId": typeof appAdminTeacherTeacherIdIndexRoute;
 }
 
 export interface FileRoutesByTo {
@@ -287,12 +306,13 @@ export interface FileRoutesByTo {
   "/reset": typeof authAuthLayoutResetRoute;
   "/set-password": typeof authAuthLayoutSetPasswordRoute;
   "/admin": typeof appAdminIndexRoute;
-  "/admin/teacher/$teacherId": typeof appAdminTeacherTeacherIdRoute;
   "/admin/teacher/create": typeof appAdminTeacherCreateRoute;
   "/admin/class": typeof appAdminClassIndexRoute;
   "/admin/exam": typeof appAdminExamIndexRoute;
   "/admin/student": typeof appAdminStudentIndexRoute;
   "/admin/teacher": typeof appAdminTeacherIndexRoute;
+  "/admin/teacher/$teacherId/update": typeof appAdminTeacherTeacherIdUpdateRoute;
+  "/admin/teacher/$teacherId": typeof appAdminTeacherTeacherIdIndexRoute;
 }
 
 export interface FileRoutesById {
@@ -305,12 +325,13 @@ export interface FileRoutesById {
   "/(auth)/_authLayout/reset": typeof authAuthLayoutResetRoute;
   "/(auth)/_authLayout/set-password": typeof authAuthLayoutSetPasswordRoute;
   "/(app)/admin/": typeof appAdminIndexRoute;
-  "/(app)/admin/teacher/$teacherId": typeof appAdminTeacherTeacherIdRoute;
   "/(app)/admin/teacher/create": typeof appAdminTeacherCreateRoute;
   "/(app)/admin/class/": typeof appAdminClassIndexRoute;
   "/(app)/admin/exam/": typeof appAdminExamIndexRoute;
   "/(app)/admin/student/": typeof appAdminStudentIndexRoute;
   "/(app)/admin/teacher/": typeof appAdminTeacherIndexRoute;
+  "/(app)/admin/teacher/$teacherId/update": typeof appAdminTeacherTeacherIdUpdateRoute;
+  "/(app)/admin/teacher/$teacherId/": typeof appAdminTeacherTeacherIdIndexRoute;
 }
 
 export interface FileRouteTypes {
@@ -322,12 +343,13 @@ export interface FileRouteTypes {
     | "/reset"
     | "/set-password"
     | "/admin"
-    | "/admin/teacher/$teacherId"
     | "/admin/teacher/create"
     | "/admin/class"
     | "/admin/exam"
     | "/admin/student"
-    | "/admin/teacher";
+    | "/admin/teacher"
+    | "/admin/teacher/$teacherId/update"
+    | "/admin/teacher/$teacherId";
   fileRoutesByTo: FileRoutesByTo;
   to:
     | "/"
@@ -336,12 +358,13 @@ export interface FileRouteTypes {
     | "/reset"
     | "/set-password"
     | "/admin"
-    | "/admin/teacher/$teacherId"
     | "/admin/teacher/create"
     | "/admin/class"
     | "/admin/exam"
     | "/admin/student"
-    | "/admin/teacher";
+    | "/admin/teacher"
+    | "/admin/teacher/$teacherId/update"
+    | "/admin/teacher/$teacherId";
   id:
     | "__root__"
     | "/"
@@ -352,12 +375,13 @@ export interface FileRouteTypes {
     | "/(auth)/_authLayout/reset"
     | "/(auth)/_authLayout/set-password"
     | "/(app)/admin/"
-    | "/(app)/admin/teacher/$teacherId"
     | "/(app)/admin/teacher/create"
     | "/(app)/admin/class/"
     | "/(app)/admin/exam/"
     | "/(app)/admin/student/"
-    | "/(app)/admin/teacher/";
+    | "/(app)/admin/teacher/"
+    | "/(app)/admin/teacher/$teacherId/update"
+    | "/(app)/admin/teacher/$teacherId/";
   fileRoutesById: FileRoutesById;
 }
 
@@ -398,12 +422,13 @@ export const routeTree = rootRoute
       "filePath": "(app)/route.tsx",
       "children": [
         "/(app)/admin/",
-        "/(app)/admin/teacher/$teacherId",
         "/(app)/admin/teacher/create",
         "/(app)/admin/class/",
         "/(app)/admin/exam/",
         "/(app)/admin/student/",
-        "/(app)/admin/teacher/"
+        "/(app)/admin/teacher/",
+        "/(app)/admin/teacher/$teacherId/update",
+        "/(app)/admin/teacher/$teacherId/"
       ]
     },
     "/(auth)/_authLayout": {
@@ -433,10 +458,6 @@ export const routeTree = rootRoute
       "filePath": "(app)/admin/index.tsx",
       "parent": "/(app)"
     },
-    "/(app)/admin/teacher/$teacherId": {
-      "filePath": "(app)/admin/teacher/$teacherId.tsx",
-      "parent": "/(app)"
-    },
     "/(app)/admin/teacher/create": {
       "filePath": "(app)/admin/teacher/create.tsx",
       "parent": "/(app)"
@@ -455,6 +476,14 @@ export const routeTree = rootRoute
     },
     "/(app)/admin/teacher/": {
       "filePath": "(app)/admin/teacher/index.tsx",
+      "parent": "/(app)"
+    },
+    "/(app)/admin/teacher/$teacherId/update": {
+      "filePath": "(app)/admin/teacher/$teacherId/update.tsx",
+      "parent": "/(app)"
+    },
+    "/(app)/admin/teacher/$teacherId/": {
+      "filePath": "(app)/admin/teacher/$teacherId/index.tsx",
       "parent": "/(app)"
     }
   }
