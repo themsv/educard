@@ -32,6 +32,7 @@ const theme = createTheme({
   },
   primaryColor: CUSTOM_COLOR,
   primaryShade: 7,
+  defaultRadius: "md",
   defaultGradient: {
     to: "#bed541",
     from: "#7e901d",

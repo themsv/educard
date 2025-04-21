@@ -86,7 +86,7 @@ function CustomTable(props: Readonly<CustomTableProps>) {
         )}
       </Group>
 
-      <MTable>
+      <MTable withColumnBorders withTableBorder>
         <MTable.Thead>
           {tableInstance.getHeaderGroups().map((headerGroup) => (
             <MTable.Tr key={headerGroup.id}>
