@@ -12,7 +12,7 @@ import {
 type CustomActions = Readonly<{
   view: LinkProps;
   update: LinkProps;
-  onDelete: () => void;
+  onDelete: () => Promise<void>;
 }>;
 
 export function CustomTableActions({ view, update, onDelete }: CustomActions) {

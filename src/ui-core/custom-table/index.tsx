@@ -5,6 +5,7 @@ import {
   Group,
   Table as MTable,
   NativeSelect,
+  ScrollArea,
   Stack,
   TableProps,
   Text,
@@ -63,122 +64,125 @@ function CustomTable(props: Readonly<CustomTableProps>) {
   });
 
   return (
-    <Stack>
-      <Group justify="space-between">
-        <TextInput
-          value={globalFilter}
-          onChange={(e) => setGlobalFilter(e.target.value)}
-          placeholder="Search"
-          w={320}
-          leftSection={<IconSearch />}
-        />
-        {onClickNavigateTo && (
-          <Button
-            leftSection={<IconPlus />}
-            onClick={() =>
-              navigate({
-                to: onClickNavigateTo,
-              })
-            }
-          >
-            Create
-          </Button>
-        )}
-      </Group>
+    <ScrollArea>
+      <Stack>
+        <Group justify="space-between">
+          <TextInput
+            value={globalFilter}
+            onChange={(e) => setGlobalFilter(e.target.value)}
+            placeholder="Search"
+            w={320}
+            leftSection={<IconSearch />}
+          />
+          {onClickNavigateTo && (
+            <Button
+              leftSection={<IconPlus />}
+              onClick={() =>
+                navigate({
+                  to: onClickNavigateTo,
+                })
+              }
+            >
+              Create
+            </Button>
+          )}
+        </Group>
 
-      <MTable withColumnBorders withTableBorder>
-        <MTable.Thead>
-          {tableInstance.getHeaderGroups().map((headerGroup) => (
-            <MTable.Tr key={headerGroup.id}>
-              {headerGroup.headers.map((header) => (
-                <MTable.Th key={header.id}>
-                  <Text fw="600">
-                    {flexRender(
-                      header.column.columnDef.header,
-                      header.getContext(),
-                    )}
-                  </Text>
-                </MTable.Th>
-              ))}
-            </MTable.Tr>
-          ))}
-        </MTable.Thead>
-
-        <MTable.Tbody>
-          {isLoading
-            ? Array.from({ length: 7 }).map((_, rowIndex) => (
-                <MTable.Tr key={`loading-${rowIndex}`}>
-                  {columns.map((_, colIndex) => (
-                    <MTable.Td key={`loading-${rowIndex}-${colIndex}`}>
-                      <CellLoader />
-                    </MTable.Td>
-                  ))}
-                </MTable.Tr>
-              ))
-            : tableInstance.getRowModel().rows.map((row) => (
-                <MTable.Tr key={row.id}>
-                  {row.getVisibleCells().map((cell) => (
-                    <MTable.Td key={cell.id}>
+        <MTable withColumnBorders withTableBorder>
+          <MTable.Thead>
+            {tableInstance.getHeaderGroups().map((headerGroup) => (
+              <MTable.Tr key={headerGroup.id}>
+                {headerGroup.headers.map((header) => (
+                  <MTable.Th key={header.id}>
+                    <Text fw="600">
                       {flexRender(
-                        cell.column.columnDef.cell,
-                        cell.getContext(),
+                        header.column.columnDef.header,
+                        header.getContext(),
                       )}
-                    </MTable.Td>
-                  ))}
-                </MTable.Tr>
-              ))}
-        </MTable.Tbody>
-      </MTable>
-      {count === 0 && (
-        <Center my="md">
-          <Text>No Data Available</Text>
-        </Center>
-      )}
-      {count !== 0 && tableInstance.getFilteredRowModel().rows.length === 0 && (
-        <Center my="md">
-          <Text>{`No search Results found for "${globalFilter}"`}</Text>
-        </Center>
-      )}
+                    </Text>
+                  </MTable.Th>
+                ))}
+              </MTable.Tr>
+            ))}
+          </MTable.Thead>
 
-      <Group justify="end">
-        <Button
-          onClick={() => tableInstance.firstPage()}
-          disabled={!tableInstance.getCanPreviousPage()}
-        >
-          {"<<"}
-        </Button>
-        <Button
-          onClick={() => tableInstance.previousPage()}
-          disabled={!tableInstance.getCanPreviousPage()}
-        >
-          {"<"}
-        </Button>
-        <Button
-          onClick={() => tableInstance.nextPage()}
-          disabled={!tableInstance.getCanNextPage()}
-        >
-          {">"}
-        </Button>
-        <Button
-          onClick={() => tableInstance.lastPage()}
-          disabled={!tableInstance.getCanNextPage()}
-        >
-          {">>"}
-        </Button>
-        <NativeSelect
-          value={tableInstance.getState().pagination.pageSize}
-          onChange={(e) => {
-            tableInstance.setPageSize(Number(e.target.value));
-          }}
-        >
-          {[10, 20, 30, 40, 50].map((pageSize) => (
-            <option key={pageSize} value={pageSize}>
-              {pageSize}
-            </option>
-          ))}
-        </NativeSelect>
-      </Group>
-    </Stack>
+          <MTable.Tbody>
+            {isLoading
+              ? Array.from({ length: 7 }).map((_, rowIndex) => (
+                  <MTable.Tr key={`loading-${rowIndex}`}>
+                    {columns.map((_, colIndex) => (
+                      <MTable.Td key={`loading-${rowIndex}-${colIndex}`}>
+                        <CellLoader />
+                      </MTable.Td>
+                    ))}
+                  </MTable.Tr>
+                ))
+              : tableInstance.getRowModel().rows.map((row) => (
+                  <MTable.Tr key={row.id}>
+                    {row.getVisibleCells().map((cell) => (
+                      <MTable.Td key={cell.id}>
+                        {flexRender(
+                          cell.column.columnDef.cell,
+                          cell.getContext(),
+                        )}
+                      </MTable.Td>
+                    ))}
+                  </MTable.Tr>
+                ))}
+          </MTable.Tbody>
+        </MTable>
+        {count === 0 && (
+          <Center my="md">
+            <Text>No Data Available</Text>
+          </Center>
+        )}
+        {count !== 0 &&
+          tableInstance.getFilteredRowModel().rows.length === 0 && (
+            <Center my="md">
+              <Text>{`No search Results found for "${globalFilter}"`}</Text>
+            </Center>
+          )}
+
+        <Group justify="end">
+          <Button
+            onClick={() => tableInstance.firstPage()}
+            disabled={!tableInstance.getCanPreviousPage()}
+          >
+            {"<<"}
+          </Button>
+          <Button
+            onClick={() => tableInstance.previousPage()}
+            disabled={!tableInstance.getCanPreviousPage()}
+          >
+            {"<"}
+          </Button>
+          <Button
+            onClick={() => tableInstance.nextPage()}
+            disabled={!tableInstance.getCanNextPage()}
+          >
+            {">"}
+          </Button>
+          <Button
+            onClick={() => tableInstance.lastPage()}
+            disabled={!tableInstance.getCanNextPage()}
+          >
+            {">>"}
+          </Button>
+          <NativeSelect
+            value={tableInstance.getState().pagination.pageSize}
+            onChange={(e) => {
+              tableInstance.setPageSize(Number(e.target.value));
+            }}
+          >
+            {[10, 20, 30, 40, 50].map((pageSize) => (
+              <option key={pageSize} value={pageSize}>
+                {pageSize}
+              </option>
+            ))}
+          </NativeSelect>
+        </Group>
+      </Stack>
+    </ScrollArea>
   );
 }
 
