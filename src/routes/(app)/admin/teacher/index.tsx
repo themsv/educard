@@ -36,7 +36,7 @@ function FeatureAllTeachers() {
         },
       });
     },
-    [deleteTeacher],
+    [deleteTeacher, queryClient],
   );
   const columns = useMemo<ColumnDef<TeacherBase>[]>(
     () => [
@@ -71,8 +71,8 @@ function FeatureAllTeachers() {
         header: "email",
       },
       {
-        accessorKey: "view",
-        header: "View",
+        accessorKey: "actions",
+        header: "Actions",
         cell: ({ row }) => (
           <CustomTableActions
             view={{

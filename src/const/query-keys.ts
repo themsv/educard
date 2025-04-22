@@ -20,6 +20,15 @@ export const queryKeys = {
       teacherId,
     ],
   },
+  class: {
+    root: (orgId: string) => ["class", orgId],
+    list: (orgId: string) => [...queryKeys.class.root(orgId), "list"],
+    detail: (orgId: string, teacherId: string) => [
+      ...queryKeys.class.root(orgId),
+      "detail",
+      teacherId,
+    ],
+  },
   student: {
     root: (orgId: string) => ["student", orgId],
     list: (orgId: string) => [...queryKeys.student.root(orgId), "list"],

@@ -1,0 +1,54 @@
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { Title, Box, Paper, Group, ActionIcon } from "@mantine/core";
+import { notifications } from "@mantine/notifications";
+import { IconArrowLeft } from "@tabler/icons-react";
+
+import CreateOrUpdateClass from "components/feature-class/create-update";
+import { ClassPayload } from "types/class";
+import useCreateClass from "api/useCreateClass";
+
+export const Route = createFileRoute("/(app)/admin/class/create")({
+  component: CreateClass,
+});
+
+function CreateClass() {
+  const navigate = useNavigate();
+  const { mutateAsync, isPending } = useCreateClass();
+
+  const handleCreate = (values: ClassPayload) => {
+    mutateAsync(values, {
+      onSuccess() {
+        notifications.show({
+          color: "green",
+          title: "",
+          message: "",
+        });
+        navigate({ to: "/admin/class" });
+      },
+    });
+  };
+  return (
+    <Box>
+      <Group>
+        <ActionIcon
+          component={Link}
+          to="/admin/class"
+          variant="gradient"
+          radius="xl"
+        >
+          <IconArrowLeft />
+        </ActionIcon>
+        <Title order={2} mb="md">
+          Add new Class
+        </Title>
+      </Group>
+      <Paper radius="md" p="xl" withBorder shadow="md">
+        <CreateOrUpdateClass
+          isSubmitting={isPending}
+          submitButtonLabel="Create Class"
+          onSubmit={handleCreate}
+        />
+      </Paper>
+    </Box>
+  );
+}
