@@ -1,42 +1,46 @@
-import { USER_ROLE } from "./login";
 import { Address } from "./user";
 
-export interface TeacherBase {
-  uuid: string;
-  employee_id: string;
-  specialization: string;
-  organization_id: string;
-  user_name: string;
-  email: string;
-}
-
-export interface Person {
+export interface TeacherInfoBase {
   first_name: string;
   last_name: string;
   email: string;
-  phone_number?: string; // mobile_no vs phone_number conflict
-  address: Address;
-}
-
-export interface TeacherDetail extends TeacherBase, Person {
-  classes_taught: string[];
-  subjects_taught: string[];
-}
-
-export interface TeacherPayload extends Address {
-  //meta
-  uuid: string; //ignored
-  // User information
-  first_name: string;
-  last_name: string;
-  email: string;
-  mobile_no: string;
   date_joined: string;
+  mobile_no: string;
   date_of_birth: string;
-  role: USER_ROLE;
+  role: "TEACHER";
+}
 
-  // Employee information
+export interface EmployeeInfoBase {
   employee_id: string;
-  department: "TEACHING" | "NON-TEACHING"; // ENUM
+  department: string;
   specialization: string;
+  designation: string;
+}
+
+export interface TeacherPayload {
+  user: TeacherInfoBase;
+  address: Address;
+  employee: EmployeeInfoBase;
+}
+
+interface EmployeeInfo extends EmployeeInfoBase {
+  uuid: string;
+  status: "PENDING" | "APPROVED" | "REJECTED";
+}
+interface TeacherInfo extends TeacherInfoBase {
+  uuid: string;
+  username: string;
+  is_admin: boolean;
+  is_active: boolean;
+  is_staff: boolean;
+  is_superuser: boolean;
+  status: "PENDING";
+}
+
+export interface TeacherDetail {
+  uuid: string;
+  organization_id: string;
+  user: TeacherInfo;
+  address: Address;
+  employee: EmployeeInfo;
 }

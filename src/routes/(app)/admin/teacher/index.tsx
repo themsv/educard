@@ -7,10 +7,10 @@ import { notifications } from "@mantine/notifications";
 
 import useGetAllTeachers from "api/useGetAllTeachers";
 import useDeleteTeacher from "api/useDeleteTeacher";
-import { TeacherBase } from "types/teacher";
 import CustomTable from "ui-core/custom-table";
 import { CustomTableActions } from "ui-core/custom-table-actions";
 import { queryKeys } from "const/query-keys";
+import { TeacherDetail } from "types/teacher";
 
 export const Route = createFileRoute("/(app)/admin/teacher/")({
   component: FeatureAllTeachers,
@@ -22,8 +22,8 @@ function FeatureAllTeachers() {
   const { mutateAsync: deleteTeacher } = useDeleteTeacher();
 
   const handleDelete = useCallback(
-    async (teacher: TeacherBase) => {
-      await deleteTeacher(teacher.uuid, {
+    async (teacher: TeacherDetail) => {
+      await deleteTeacher(teacher.user.uuid, {
         onSuccess() {
           queryClient.invalidateQueries({
             queryKey: queryKeys.teacher.root(teacher.organization_id),
@@ -31,44 +31,36 @@ function FeatureAllTeachers() {
           notifications.show({
             color: "green",
             title: "Success",
-            message: `${teacher.email} is deleted`,
+            message: `${teacher.user.email} is deleted`,
           });
         },
       });
     },
     [deleteTeacher, queryClient],
   );
-  const columns = useMemo<ColumnDef<TeacherBase>[]>(
+  const columns = useMemo<ColumnDef<TeacherDetail>[]>(
     () => [
       {
-        accessorKey: "uuid",
-        cell: (info) => info.getValue(),
-        header: "uuid",
+        accessorKey: "employee.employee_id",
+        header: "Employee ID",
       },
       {
-        accessorKey: "employee_id",
-        cell: (info) => info.getValue(),
-        header: "employee_id",
+        accessorKey: "user.first_name",
+        header: "Full Name",
+        cell: ({ row }) =>
+          `${row.original.user.first_name} ${row.original.user.last_name}`,
       },
       {
-        accessorKey: "specialization",
-        cell: (info) => info.getValue(),
-        header: "specialization",
+        accessorKey: "user.email",
+        header: "Email",
       },
       {
-        accessorKey: "organization_id",
-        cell: (info) => info.getValue(),
-        header: "organization_id",
+        accessorKey: "employee.specialization",
+        header: "Specialization",
       },
       {
-        accessorKey: "user_name",
-        cell: (info) => info.getValue(),
-        header: "user_name",
-      },
-      {
-        accessorKey: "email",
-        cell: (info) => info.getValue(),
-        header: "email",
+        accessorKey: "user.status",
+        header: "Status",
       },
       {
         accessorKey: "actions",

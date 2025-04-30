@@ -107,7 +107,7 @@ function CreateOrUpdateClass({
     () =>
       teachers?.map((teacher) => ({
         value: teacher.uuid,
-        label: teacher.email,
+        label: teacher.user.email,
       })) ?? [],
     [teachers],
   );

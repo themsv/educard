@@ -14,12 +14,19 @@ export type UserInfo = {
 };
 
 export type Address = {
-  address_line1: string;
-  address_line2: string;
+  address_line_1: string;
+  address_line_2: string;
   street: string;
   city: string;
   state: string;
   country: string;
   postal_code: string;
-  address_type: "CURRENT" | "PERMANENT";
+  address_type: AddressType;
 };
+
+export const AddressEnum = {
+  CURRENT: "CURRENT",
+  PERMANENT: "PERMANENT",
+} as const;
+
+export type AddressType = keyof typeof AddressEnum;

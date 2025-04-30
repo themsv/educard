@@ -1,11 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { queryKeys } from "const/query-keys";
-import { TeacherBase } from "types/teacher";
+import { TeacherDetail } from "types/teacher";
 import useAuth from "utils/useAuth";
 
 async function getAllTeachers(orgId: string) {
-  const response = await axios.get<TeacherBase[]>(
+  const response = await axios.get<TeacherDetail[]>(
     `/EduSphere/organizations/${orgId}/teachers/`,
   );
   return response.data;

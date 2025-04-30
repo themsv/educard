@@ -10,10 +10,10 @@ export type LoginResponse = {
 };
 
 export const UserRolesEnum = {
-  Admin: "Admin",
-  SuperAdmin: "SuperAdmin",
-  Student: "Student",
-  Teacher: "Teacher",
+  Admin: "ADMIN",
+  SuperAdmin: "SUPERADMIN",
+  Student: "STUDENT",
+  Teacher: "TEACHER",
 } as const;
 
 export type USER_ROLE = (typeof UserRolesEnum)[keyof typeof UserRolesEnum];

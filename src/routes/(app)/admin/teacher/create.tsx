@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Title, Box, Paper, Group, ActionIcon } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconArrowLeft } from "@tabler/icons-react";
+import dayjs from "dayjs";
 
 import { TeacherPayload } from "types/teacher";
 import { UserRolesEnum } from "types/login";
@@ -13,31 +14,35 @@ export const Route = createFileRoute("/(app)/admin/teacher/create")({
 });
 
 const initialValues: TeacherPayload = {
-  //meta
-  uuid: "",
-  // User information
-  first_name: "",
-  last_name: "",
-  email: "",
-  mobile_no: "",
-  date_joined: "",
-  date_of_birth: "",
-  role: UserRolesEnum.Teacher,
+  user: {
+    first_name: "",
+    last_name: "",
+    email: "",
+    mobile_no: "",
+    date_joined: dayjs().format("YYYY-MM-DD"),
+    date_of_birth: "",
+    role: UserRolesEnum.Teacher,
+  },
 
-  // Address information
-  address_line1: "",
-  address_line2: "",
-  street: "",
-  city: "",
-  state: "",
-  country: "India",
-  postal_code: "",
-  address_type: "CURRENT",
+  address: {
+    // Address information
+    address_line_1: "",
+    address_line_2: "",
+    street: "",
+    city: "",
+    state: "",
+    country: "India",
+    postal_code: "",
+    address_type: "CURRENT",
+  },
 
   // Employee information
-  employee_id: "",
-  department: "TEACHING",
-  specialization: "",
+  employee: {
+    employee_id: "",
+    department: "TEACHING",
+    specialization: "",
+    designation: "Asst. Professor",
+  },
 };
 
 function CreateTeacher() {
@@ -50,8 +55,8 @@ function CreateTeacher() {
       onSuccess() {
         notifications.show({
           color: "green",
-          title: "",
-          message: "",
+          title: "Success",
+          message: `Teacher with ${values.user.email} is created successfully.`,
         });
         navigate({ to: "/admin/teacher" });
       },

@@ -32,8 +32,8 @@ export const registerInitialValues = {
   mobile_no: "9177656985",
   password: "Educard@25",
   password2: "Educard@25",
-  address_line1: "7/21, Main Lane",
-  address_line2: "",
+  address_line_1: "7/21, Main Lane",
+  address_line_2: "",
   street: "Shubash Road",
   city: "Anantapur",
   state: "Andhra Pradesh",
@@ -63,8 +63,8 @@ export const registerSchema = yup.object().shape({
     .string()
     .required()
     .oneOf([yup.ref("password")], "Passwords don't match"),
-  address_line1: yup.string().min(3).required(),
-  address_line2: yup.string().optional(),
+  address_line_1: yup.string().min(3).required(),
+  address_line_2: yup.string().optional(),
   street: yup.string().min(3).required(),
   city: yup.string().min(3).required(),
   state: yup.string().min(3).required(),
@@ -92,8 +92,8 @@ export const registerStepFields = [
     "password2",
   ],
   [
-    "address_line1",
-    "address_line2",
+    "address_line_1",
+    "address_line_2",
     "street",
     "city",
     "state",

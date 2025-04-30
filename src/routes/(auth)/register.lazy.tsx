@@ -24,6 +24,7 @@ import {
   IconPhone,
   IconDeviceLandlinePhone,
   IconUsersGroup,
+  IconUpload,
 } from "@tabler/icons-react";
 
 import useRegister from "api/useRegister";
@@ -155,11 +156,11 @@ function Registration() {
                 <TextInput
                   required
                   label="Address Line 1"
-                  {...form.getInputProps("address_line1")}
+                  {...form.getInputProps("address_line_1")}
                 />
                 <TextInput
                   label="Address Line 2"
-                  {...form.getInputProps("address_line2")}
+                  {...form.getInputProps("address_line_2")}
                 />
                 <TextInput
                   required
@@ -233,12 +234,14 @@ function Registration() {
                   label="Admin Photo"
                   accept="image/*"
                   {...form.getInputProps("admin_image")}
+                  leftSection={<IconUpload size={18} />}
                 />
 
                 <FileInput
                   label="Admin Signature"
                   accept="image/*"
                   {...form.getInputProps("admin_signature")}
+                  leftSection={<IconUpload size={18} />}
                 />
 
                 <FileInput
@@ -246,6 +249,7 @@ function Registration() {
                   multiple
                   accept="image/*"
                   {...form.getInputProps("organization_images")}
+                  leftSection={<IconUpload size={18} />}
                 />
               </SimpleGrid>
             </Stepper.Step>

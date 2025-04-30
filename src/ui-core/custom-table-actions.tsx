@@ -1,3 +1,4 @@
+import { useCallback } from "react";
 import { ActionIcon, Button, Group, Menu, Modal, Text } from "@mantine/core";
 
 import { Link, LinkProps } from "@tanstack/react-router";
@@ -17,6 +18,11 @@ type CustomActions = Readonly<{
 
 export function CustomTableActions({ view, update, onDelete }: CustomActions) {
   const [opened, { open, close }] = useDisclosure(false);
+
+  const handleDelete = useCallback(() => {
+    onDelete();
+    close();
+  }, [close, onDelete]);
   return (
     <Menu position="bottom-end">
       <Menu.Target>
@@ -50,7 +56,7 @@ export function CustomTableActions({ view, update, onDelete }: CustomActions) {
           <Button variant="default" onClick={close}>
             Cancel
           </Button>
-          <Button color="red" onClick={onDelete}>
+          <Button color="red" onClick={handleDelete}>
             Delete
           </Button>
         </Group>
