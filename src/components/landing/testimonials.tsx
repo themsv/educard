@@ -84,7 +84,7 @@ export function TestimonialsSection() {
 
       <Carousel
         mt="sm"
-        loop
+        emblaOptions={{ loop: true }}
         slideSize={{ base: "100%", sm: "50%", md: "33.333333%" }}
         slideGap={{ base: 0, sm: "lg" }}
         plugins={[autoplay.current]}
