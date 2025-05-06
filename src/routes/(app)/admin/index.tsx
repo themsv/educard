@@ -32,16 +32,16 @@ const links = [
     icon: IconSchool,
   },
   {
-    path: "exam",
-    title: "Exams",
-    description: "Create and manage exams, results, and grading",
-    icon: IconClipboardList,
-  },
-  {
     path: "student",
     title: "Students",
     description: "View and manage student profiles and records",
     icon: IconUsers,
+  },
+  {
+    path: "exam",
+    title: "Exams",
+    description: "Create and manage exams, results, and grading",
+    icon: IconClipboardList,
   },
 ];
 
