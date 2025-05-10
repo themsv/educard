@@ -73,12 +73,12 @@ function FeatureAllStudents() {
         cell: ({ row }) => (
           <CustomTableActions
             view={{
-              to: "/admin/teacher/$teacherId",
-              params: { teacherId: row.original.uuid },
+              to: "/admin/student/$studentId",
+              params: { studentId: row.original.uuid },
             }}
             update={{
-              to: "/admin/teacher/$teacherId/update",
-              params: { teacherId: row.original.uuid },
+              to: "/admin/student/$studentId/update",
+              params: { studentId: row.original.uuid },
             }}
             onDelete={() => handleDelete(row.original)}
           />
