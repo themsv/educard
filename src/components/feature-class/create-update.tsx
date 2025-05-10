@@ -44,12 +44,14 @@ const schema = Yup.object().shape({
 });
 
 type CreateOrUpdateClassProps = Readonly<{
-  // initialValues: TeacherPayload;
+  initialValues: ClassPayload;
   onSubmit: (values: ClassPayload) => void;
   isSubmitting: boolean;
   submitButtonLabel: string;
 }>;
+
 function CreateOrUpdateClass({
+  initialValues,
   onSubmit,
   isSubmitting,
   submitButtonLabel,
@@ -58,16 +60,20 @@ function CreateOrUpdateClass({
   const { data: classes } = useGetMasterClasses();
 
   const form = useForm<ClassPayload>({
-    initialValues: {
-      class_id: 1,
-      info: "",
-      class_teacher_id: "",
-      sections: [
-        { section_name: "Section A", info: "", section_teacher_id: "" },
-      ],
-    },
     validate: yupResolver(schema),
+    mode: "uncontrolled",
+    validateInputOnBlur: true,
+    initialValues,
   });
+
+  const handleSubmit = (values: ClassPayload) => {
+    // Convert class_id from string to number
+    const payload = {
+      ...values,
+      class_id: Number(values.class_id),
+    };
+    onSubmit(payload);
+  };
 
   // Add a new section
   const addNewSection = () => {
@@ -105,9 +111,9 @@ function CreateOrUpdateClass({
 
   const teacherOptions = useMemo(
     () =>
-      teachers?.map((teacher) => ({
-        value: teacher.uuid,
-        label: teacher.user.email,
+      teachers?.map(({ uuid, user }) => ({
+        value: uuid,
+        label: user.first_name + " " + user.last_name,
       })) ?? [],
     [teachers],
   );
@@ -121,12 +127,13 @@ function CreateOrUpdateClass({
     [classes],
   );
   return (
-    <form onSubmit={form.onSubmit(onSubmit)}>
+    <form onSubmit={form.onSubmit(handleSubmit)}>
       <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md" my="md">
         <Select
           label="Class ID"
           data={classOptions}
           required
+          value={initialValues.class_id.toString()}
           {...form.getInputProps("class_id")}
         />
         <Select

@@ -11,6 +11,19 @@ export const Route = createFileRoute("/(app)/admin/class/create")({
   component: CreateClass,
 });
 
+const initialValues = {
+  class_id: 8,
+  info: "",
+  class_teacher_id: "",
+  sections: [
+    {
+      section_name: "Section A",
+      info: "",
+      section_teacher_id: "",
+    },
+  ],
+};
+
 function CreateClass() {
   const navigate = useNavigate();
   const { mutateAsync, isPending } = useCreateClass();
@@ -44,6 +57,7 @@ function CreateClass() {
       </Group>
       <Paper radius="md" p="xl" withBorder shadow="md">
         <CreateOrUpdateClass
+          initialValues={initialValues}
           isSubmitting={isPending}
           submitButtonLabel="Create Class"
           onSubmit={handleCreate}

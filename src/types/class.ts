@@ -10,12 +10,9 @@ interface Section extends SectionInput {
   status: string;
 }
 
-export interface ClassInfo {
+export interface ClassInfo extends ClassPayload {
   uuid: string;
 
-  class_id: number;
-  info: string;
-  class_teacher_id: string;
   sections: Section[];
 
   organization_id: string;
