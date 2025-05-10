@@ -1,6 +1,6 @@
 import dayjs from "dayjs";
 import * as yup from "yup";
-import { Address } from "./user";
+import { Address, AddressEnum } from "./user";
 
 export interface RegisterPayload extends Address {
   role: "Admin";
@@ -70,6 +70,10 @@ export const registerSchema = yup.object().shape({
   state: yup.string().min(3).required(),
   country: yup.string().min(3).required(),
   postal_code: yup.string().min(3).required(),
+  address_type: yup
+    .string()
+    .oneOf(Object.keys(AddressEnum))
+    .required("Address type is required"),
   name: yup.string().min(3).required(),
   ext_no: yup.string().min(2).required(),
   org_mobile_no: yup.string().required(),
@@ -99,6 +103,7 @@ export const registerStepFields = [
     "state",
     "country",
     "postal_code",
+    "address_type",
   ],
   ["name", "ext_no", "org_mobile_no", "org_email_id", "land_line_number"],
   ["admin_image", "admin_signature", "organization_images"],

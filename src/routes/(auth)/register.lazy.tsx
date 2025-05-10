@@ -35,6 +35,7 @@ import {
   registerStepFields,
 } from "types/register";
 import { indianStates } from "const/india-states";
+import { AddressEnum } from "types/user";
 
 export const Route = createLazyFileRoute("/(auth)/register")({
   component: Registration,
@@ -190,6 +191,14 @@ function Registration() {
                   required
                   label="Postal Code"
                   {...form.getInputProps("postal_code")}
+                />
+                <Select
+                  label="Address Type"
+                  placeholder="Select address type"
+                  required
+                  data={Object.keys(AddressEnum)}
+                  defaultValue="CURRENT"
+                  {...form.getInputProps("address.address_type")}
                 />
               </SimpleGrid>
             </Stepper.Step>

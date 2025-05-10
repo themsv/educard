@@ -48,7 +48,7 @@ const addressSchema = Yup.object().shape({
     .matches(/^\d{5,6}$/, "Postal code must be 5 or 6 digits")
     .required("Postal code is required"),
   address_type: Yup.string()
-    .oneOf(["CURRENT", "PERMANENT"])
+    .oneOf(Object.keys(AddressEnum))
     .required("Address type is required"),
 });
 
@@ -131,10 +131,9 @@ export function CreateOrUpdateTeacher({
           {...form.getInputProps("user.date_of_birth")}
           leftSection={<IconCalendarTime size={18} />}
         />
-        <Select
+        <TextInput
           label="Role"
-          data={[{ value: "TEACHER", label: "Teacher" }]}
-          defaultValue="TEACHER"
+          required
           disabled
           {...form.getInputProps("user.role")}
         />

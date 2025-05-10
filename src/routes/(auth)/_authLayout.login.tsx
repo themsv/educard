@@ -16,8 +16,8 @@ const schema = yup.object().shape({
 // ✅ Types inferred from schema
 type LoginForm = yup.InferType<typeof schema>;
 const initialValues = {
-  username: "business.idcard1@gmail.com",
-  password: "Vas272152!",
+  username: "saivenkat@yopmail.com",
+  password: "Educard@25",
 };
 function Login() {
   const { login, isPending } = useAuth();
