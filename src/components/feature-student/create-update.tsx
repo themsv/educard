@@ -12,13 +12,13 @@ import {
 } from "@mantine/core";
 import { useForm, yupResolver } from "@mantine/form";
 import * as Yup from "yup";
-
-import { StudentPayload } from "types/student";
-import useGetAllClasses from "api/useGetAllClasses";
-import { ClassInfo } from "types/class";
-import { addressSchema } from "utils/address-schema";
 import dayjs from "dayjs";
+
+import { addressSchema } from "utils/address-schema";
 import { indianStates } from "const/india-states";
+import { useGetAllClass } from "api/school-class";
+import { StudentPayload } from "types/student";
+import { ClassInfo } from "types/class";
 import { UserRolesEnum } from "types/login";
 import { AddressEnum } from "types/user";
 
@@ -91,7 +91,7 @@ function CreateOrUpdateStudent({
     initialValues,
   });
 
-  const { data: classes } = useGetAllClasses();
+  const { data: classes } = useGetAllClass();
 
   const classOptions = useMemo(
     () =>

@@ -10,7 +10,8 @@ import {
   Badge,
   Loader,
 } from "@mantine/core";
-import useGetClass from "api/useGetClass";
+
+import { useGetClass } from "api/school-class";
 
 export const Route = createFileRoute("/(app)/admin/class/$classId/")({
   component: ViewClass,

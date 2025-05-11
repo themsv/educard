@@ -1,16 +1,16 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createLazyFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Title, Box, Paper, Group, ActionIcon } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconArrowLeft } from "@tabler/icons-react";
 
+import { useCreateStudent } from "api/student";
 import CreateOrUpdateStudent from "components/feature-student/create-update";
-import useCreateStudent from "api/useCreateStudent";
 import { StudentPayload } from "types/student";
 import { UserRolesEnum } from "types/login";
 import { AddressEnum } from "types/user";
 import dayjs from "dayjs";
 
-export const Route = createFileRoute("/(app)/admin/student/create")({
+export const Route = createLazyFileRoute("/(app)/admin/student/create")({
   component: CreateStudent,
 });
 

@@ -18,7 +18,7 @@ import { notifications } from "@mantine/notifications";
 import { IconAlertCircle, IconPlus, IconTrash } from "@tabler/icons-react";
 import * as Yup from "yup";
 
-import useGetAllTeachers from "api/useGetAllTeachers";
+import { useGetAllTeachers } from "api/teacher";
 import { useGetMasterClasses } from "api/useGetMasterClasses";
 import { ClassPayload } from "types/class";
 

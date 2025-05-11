@@ -8,350 +8,368 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from '@tanstack/react-router'
 
 // Import Routes
 
-import { Route as rootRoute } from "./routes/__root";
-import { Route as appRouteImport } from "./routes/(app)/route";
-import { Route as IndexImport } from "./routes/index";
-import { Route as appAdminIndexImport } from "./routes/(app)/admin/index";
-import { Route as authAuthLayoutSetPasswordImport } from "./routes/(auth)/_authLayout.set-password";
-import { Route as authAuthLayoutResetImport } from "./routes/(auth)/_authLayout.reset";
-import { Route as authAuthLayoutLoginImport } from "./routes/(auth)/_authLayout.login";
-import { Route as appAdminTeacherIndexImport } from "./routes/(app)/admin/teacher/index";
-import { Route as appAdminStudentIndexImport } from "./routes/(app)/admin/student/index";
-import { Route as appAdminExamIndexImport } from "./routes/(app)/admin/exam/index";
-import { Route as appAdminClassIndexImport } from "./routes/(app)/admin/class/index";
-import { Route as appAdminTeacherCreateImport } from "./routes/(app)/admin/teacher/create";
-import { Route as appAdminStudentCreateImport } from "./routes/(app)/admin/student/create";
-import { Route as appAdminClassCreateImport } from "./routes/(app)/admin/class/create";
-import { Route as appAdminTeacherTeacherIdIndexImport } from "./routes/(app)/admin/teacher/$teacherId/index";
-import { Route as appAdminStudentStudentIdIndexImport } from "./routes/(app)/admin/student/$studentId/index";
-import { Route as appAdminClassClassIdIndexImport } from "./routes/(app)/admin/class/$classId/index";
-import { Route as appAdminTeacherTeacherIdUpdateImport } from "./routes/(app)/admin/teacher/$teacherId/update";
-import { Route as appAdminStudentStudentIdUpdateImport } from "./routes/(app)/admin/student/$studentId/update";
-import { Route as appAdminClassClassIdUpdateImport } from "./routes/(app)/admin/class/$classId/update";
+import { Route as rootRoute } from './routes/__root'
+import { Route as appRouteImport } from './routes/(app)/route'
+import { Route as IndexImport } from './routes/index'
+import { Route as appAdminIndexImport } from './routes/(app)/admin/index'
+import { Route as authAuthLayoutSetPasswordImport } from './routes/(auth)/_authLayout.set-password'
+import { Route as authAuthLayoutResetImport } from './routes/(auth)/_authLayout.reset'
+import { Route as authAuthLayoutLoginImport } from './routes/(auth)/_authLayout.login'
+import { Route as appAdminTeacherIndexImport } from './routes/(app)/admin/teacher/index'
+import { Route as appAdminStudentIndexImport } from './routes/(app)/admin/student/index'
+import { Route as appAdminExamIndexImport } from './routes/(app)/admin/exam/index'
+import { Route as appAdminClassIndexImport } from './routes/(app)/admin/class/index'
+import { Route as appAdminTeacherTeacherIdIndexImport } from './routes/(app)/admin/teacher/$teacherId/index'
+import { Route as appAdminStudentStudentIdIndexImport } from './routes/(app)/admin/student/$studentId/index'
+import { Route as appAdminClassClassIdIndexImport } from './routes/(app)/admin/class/$classId/index'
+import { Route as appAdminTeacherTeacherIdUpdateImport } from './routes/(app)/admin/teacher/$teacherId/update'
+import { Route as appAdminStudentStudentIdUpdateImport } from './routes/(app)/admin/student/$studentId/update'
+import { Route as appAdminClassClassIdUpdateImport } from './routes/(app)/admin/class/$classId/update'
 
 // Create Virtual Routes
 
-const authRegisterLazyImport = createFileRoute("/(auth)/register")();
-const authAuthLayoutLazyImport = createFileRoute("/(auth)/_authLayout")();
+const authRegisterLazyImport = createFileRoute('/(auth)/register')()
+const authAuthLayoutLazyImport = createFileRoute('/(auth)/_authLayout')()
+const appAdminTeacherCreateLazyImport = createFileRoute(
+  '/(app)/admin/teacher/create',
+)()
+const appAdminStudentCreateLazyImport = createFileRoute(
+  '/(app)/admin/student/create',
+)()
+const appAdminClassCreateLazyImport = createFileRoute(
+  '/(app)/admin/class/create',
+)()
 
 // Create/Update Routes
 
 const appRouteRoute = appRouteImport.update({
-  id: "/(app)",
+  id: '/(app)',
   getParentRoute: () => rootRoute,
-} as any);
+} as any)
 
 const IndexRoute = IndexImport.update({
-  id: "/",
-  path: "/",
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRoute,
-} as any);
+} as any)
 
 const authRegisterLazyRoute = authRegisterLazyImport
   .update({
-    id: "/(auth)/register",
-    path: "/register",
+    id: '/(auth)/register',
+    path: '/register',
     getParentRoute: () => rootRoute,
   } as any)
-  .lazy(() => import("./routes/(auth)/register.lazy").then((d) => d.Route));
+  .lazy(() => import('./routes/(auth)/register.lazy').then((d) => d.Route))
 
 const authAuthLayoutLazyRoute = authAuthLayoutLazyImport
   .update({
-    id: "/(auth)/_authLayout",
+    id: '/(auth)/_authLayout',
     getParentRoute: () => rootRoute,
   } as any)
-  .lazy(() => import("./routes/(auth)/_authLayout.lazy").then((d) => d.Route));
+  .lazy(() => import('./routes/(auth)/_authLayout.lazy').then((d) => d.Route))
 
 const appAdminIndexRoute = appAdminIndexImport.update({
-  id: "/admin/",
-  path: "/admin/",
+  id: '/admin/',
+  path: '/admin/',
   getParentRoute: () => appRouteRoute,
-} as any);
+} as any)
 
 const authAuthLayoutSetPasswordRoute = authAuthLayoutSetPasswordImport.update({
-  id: "/set-password",
-  path: "/set-password",
+  id: '/set-password',
+  path: '/set-password',
   getParentRoute: () => authAuthLayoutLazyRoute,
-} as any);
+} as any)
 
 const authAuthLayoutResetRoute = authAuthLayoutResetImport.update({
-  id: "/reset",
-  path: "/reset",
+  id: '/reset',
+  path: '/reset',
   getParentRoute: () => authAuthLayoutLazyRoute,
-} as any);
+} as any)
 
 const authAuthLayoutLoginRoute = authAuthLayoutLoginImport.update({
-  id: "/login",
-  path: "/login",
+  id: '/login',
+  path: '/login',
   getParentRoute: () => authAuthLayoutLazyRoute,
-} as any);
+} as any)
 
 const appAdminTeacherIndexRoute = appAdminTeacherIndexImport.update({
-  id: "/admin/teacher/",
-  path: "/admin/teacher/",
+  id: '/admin/teacher/',
+  path: '/admin/teacher/',
   getParentRoute: () => appRouteRoute,
-} as any);
+} as any)
 
 const appAdminStudentIndexRoute = appAdminStudentIndexImport.update({
-  id: "/admin/student/",
-  path: "/admin/student/",
+  id: '/admin/student/',
+  path: '/admin/student/',
   getParentRoute: () => appRouteRoute,
-} as any);
+} as any)
 
 const appAdminExamIndexRoute = appAdminExamIndexImport.update({
-  id: "/admin/exam/",
-  path: "/admin/exam/",
+  id: '/admin/exam/',
+  path: '/admin/exam/',
   getParentRoute: () => appRouteRoute,
-} as any);
+} as any)
 
 const appAdminClassIndexRoute = appAdminClassIndexImport.update({
-  id: "/admin/class/",
-  path: "/admin/class/",
+  id: '/admin/class/',
+  path: '/admin/class/',
   getParentRoute: () => appRouteRoute,
-} as any);
+} as any)
 
-const appAdminTeacherCreateRoute = appAdminTeacherCreateImport.update({
-  id: "/admin/teacher/create",
-  path: "/admin/teacher/create",
-  getParentRoute: () => appRouteRoute,
-} as any);
+const appAdminTeacherCreateLazyRoute = appAdminTeacherCreateLazyImport
+  .update({
+    id: '/admin/teacher/create',
+    path: '/admin/teacher/create',
+    getParentRoute: () => appRouteRoute,
+  } as any)
+  .lazy(() =>
+    import('./routes/(app)/admin/teacher/create.lazy').then((d) => d.Route),
+  )
 
-const appAdminStudentCreateRoute = appAdminStudentCreateImport.update({
-  id: "/admin/student/create",
-  path: "/admin/student/create",
-  getParentRoute: () => appRouteRoute,
-} as any);
+const appAdminStudentCreateLazyRoute = appAdminStudentCreateLazyImport
+  .update({
+    id: '/admin/student/create',
+    path: '/admin/student/create',
+    getParentRoute: () => appRouteRoute,
+  } as any)
+  .lazy(() =>
+    import('./routes/(app)/admin/student/create.lazy').then((d) => d.Route),
+  )
 
-const appAdminClassCreateRoute = appAdminClassCreateImport.update({
-  id: "/admin/class/create",
-  path: "/admin/class/create",
-  getParentRoute: () => appRouteRoute,
-} as any);
+const appAdminClassCreateLazyRoute = appAdminClassCreateLazyImport
+  .update({
+    id: '/admin/class/create',
+    path: '/admin/class/create',
+    getParentRoute: () => appRouteRoute,
+  } as any)
+  .lazy(() =>
+    import('./routes/(app)/admin/class/create.lazy').then((d) => d.Route),
+  )
 
 const appAdminTeacherTeacherIdIndexRoute =
   appAdminTeacherTeacherIdIndexImport.update({
-    id: "/admin/teacher/$teacherId/",
-    path: "/admin/teacher/$teacherId/",
+    id: '/admin/teacher/$teacherId/',
+    path: '/admin/teacher/$teacherId/',
     getParentRoute: () => appRouteRoute,
-  } as any);
+  } as any)
 
 const appAdminStudentStudentIdIndexRoute =
   appAdminStudentStudentIdIndexImport.update({
-    id: "/admin/student/$studentId/",
-    path: "/admin/student/$studentId/",
+    id: '/admin/student/$studentId/',
+    path: '/admin/student/$studentId/',
     getParentRoute: () => appRouteRoute,
-  } as any);
+  } as any)
 
 const appAdminClassClassIdIndexRoute = appAdminClassClassIdIndexImport.update({
-  id: "/admin/class/$classId/",
-  path: "/admin/class/$classId/",
+  id: '/admin/class/$classId/',
+  path: '/admin/class/$classId/',
   getParentRoute: () => appRouteRoute,
-} as any);
+} as any)
 
 const appAdminTeacherTeacherIdUpdateRoute =
   appAdminTeacherTeacherIdUpdateImport.update({
-    id: "/admin/teacher/$teacherId/update",
-    path: "/admin/teacher/$teacherId/update",
+    id: '/admin/teacher/$teacherId/update',
+    path: '/admin/teacher/$teacherId/update',
     getParentRoute: () => appRouteRoute,
-  } as any);
+  } as any)
 
 const appAdminStudentStudentIdUpdateRoute =
   appAdminStudentStudentIdUpdateImport.update({
-    id: "/admin/student/$studentId/update",
-    path: "/admin/student/$studentId/update",
+    id: '/admin/student/$studentId/update',
+    path: '/admin/student/$studentId/update',
     getParentRoute: () => appRouteRoute,
-  } as any);
+  } as any)
 
 const appAdminClassClassIdUpdateRoute = appAdminClassClassIdUpdateImport.update(
   {
-    id: "/admin/class/$classId/update",
-    path: "/admin/class/$classId/update",
+    id: '/admin/class/$classId/update',
+    path: '/admin/class/$classId/update',
     getParentRoute: () => appRouteRoute,
   } as any,
-);
+)
 
 // Populate the FileRoutesByPath interface
 
-declare module "@tanstack/react-router" {
+declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    "/": {
-      id: "/";
-      path: "/";
-      fullPath: "/";
-      preLoaderRoute: typeof IndexImport;
-      parentRoute: typeof rootRoute;
-    };
-    "/(app)": {
-      id: "/(app)";
-      path: "/";
-      fullPath: "/";
-      preLoaderRoute: typeof appRouteImport;
-      parentRoute: typeof rootRoute;
-    };
-    "/(auth)/_authLayout": {
-      id: "/(auth)/_authLayout";
-      path: "/";
-      fullPath: "/";
-      preLoaderRoute: typeof authAuthLayoutLazyImport;
-      parentRoute: typeof rootRoute;
-    };
-    "/(auth)/register": {
-      id: "/(auth)/register";
-      path: "/register";
-      fullPath: "/register";
-      preLoaderRoute: typeof authRegisterLazyImport;
-      parentRoute: typeof rootRoute;
-    };
-    "/(auth)/_authLayout/login": {
-      id: "/(auth)/_authLayout/login";
-      path: "/login";
-      fullPath: "/login";
-      preLoaderRoute: typeof authAuthLayoutLoginImport;
-      parentRoute: typeof authAuthLayoutLazyImport;
-    };
-    "/(auth)/_authLayout/reset": {
-      id: "/(auth)/_authLayout/reset";
-      path: "/reset";
-      fullPath: "/reset";
-      preLoaderRoute: typeof authAuthLayoutResetImport;
-      parentRoute: typeof authAuthLayoutLazyImport;
-    };
-    "/(auth)/_authLayout/set-password": {
-      id: "/(auth)/_authLayout/set-password";
-      path: "/set-password";
-      fullPath: "/set-password";
-      preLoaderRoute: typeof authAuthLayoutSetPasswordImport;
-      parentRoute: typeof authAuthLayoutLazyImport;
-    };
-    "/(app)/admin/": {
-      id: "/(app)/admin/";
-      path: "/admin";
-      fullPath: "/admin";
-      preLoaderRoute: typeof appAdminIndexImport;
-      parentRoute: typeof appRouteImport;
-    };
-    "/(app)/admin/class/create": {
-      id: "/(app)/admin/class/create";
-      path: "/admin/class/create";
-      fullPath: "/admin/class/create";
-      preLoaderRoute: typeof appAdminClassCreateImport;
-      parentRoute: typeof appRouteImport;
-    };
-    "/(app)/admin/student/create": {
-      id: "/(app)/admin/student/create";
-      path: "/admin/student/create";
-      fullPath: "/admin/student/create";
-      preLoaderRoute: typeof appAdminStudentCreateImport;
-      parentRoute: typeof appRouteImport;
-    };
-    "/(app)/admin/teacher/create": {
-      id: "/(app)/admin/teacher/create";
-      path: "/admin/teacher/create";
-      fullPath: "/admin/teacher/create";
-      preLoaderRoute: typeof appAdminTeacherCreateImport;
-      parentRoute: typeof appRouteImport;
-    };
-    "/(app)/admin/class/": {
-      id: "/(app)/admin/class/";
-      path: "/admin/class";
-      fullPath: "/admin/class";
-      preLoaderRoute: typeof appAdminClassIndexImport;
-      parentRoute: typeof appRouteImport;
-    };
-    "/(app)/admin/exam/": {
-      id: "/(app)/admin/exam/";
-      path: "/admin/exam";
-      fullPath: "/admin/exam";
-      preLoaderRoute: typeof appAdminExamIndexImport;
-      parentRoute: typeof appRouteImport;
-    };
-    "/(app)/admin/student/": {
-      id: "/(app)/admin/student/";
-      path: "/admin/student";
-      fullPath: "/admin/student";
-      preLoaderRoute: typeof appAdminStudentIndexImport;
-      parentRoute: typeof appRouteImport;
-    };
-    "/(app)/admin/teacher/": {
-      id: "/(app)/admin/teacher/";
-      path: "/admin/teacher";
-      fullPath: "/admin/teacher";
-      preLoaderRoute: typeof appAdminTeacherIndexImport;
-      parentRoute: typeof appRouteImport;
-    };
-    "/(app)/admin/class/$classId/update": {
-      id: "/(app)/admin/class/$classId/update";
-      path: "/admin/class/$classId/update";
-      fullPath: "/admin/class/$classId/update";
-      preLoaderRoute: typeof appAdminClassClassIdUpdateImport;
-      parentRoute: typeof appRouteImport;
-    };
-    "/(app)/admin/student/$studentId/update": {
-      id: "/(app)/admin/student/$studentId/update";
-      path: "/admin/student/$studentId/update";
-      fullPath: "/admin/student/$studentId/update";
-      preLoaderRoute: typeof appAdminStudentStudentIdUpdateImport;
-      parentRoute: typeof appRouteImport;
-    };
-    "/(app)/admin/teacher/$teacherId/update": {
-      id: "/(app)/admin/teacher/$teacherId/update";
-      path: "/admin/teacher/$teacherId/update";
-      fullPath: "/admin/teacher/$teacherId/update";
-      preLoaderRoute: typeof appAdminTeacherTeacherIdUpdateImport;
-      parentRoute: typeof appRouteImport;
-    };
-    "/(app)/admin/class/$classId/": {
-      id: "/(app)/admin/class/$classId/";
-      path: "/admin/class/$classId";
-      fullPath: "/admin/class/$classId";
-      preLoaderRoute: typeof appAdminClassClassIdIndexImport;
-      parentRoute: typeof appRouteImport;
-    };
-    "/(app)/admin/student/$studentId/": {
-      id: "/(app)/admin/student/$studentId/";
-      path: "/admin/student/$studentId";
-      fullPath: "/admin/student/$studentId";
-      preLoaderRoute: typeof appAdminStudentStudentIdIndexImport;
-      parentRoute: typeof appRouteImport;
-    };
-    "/(app)/admin/teacher/$teacherId/": {
-      id: "/(app)/admin/teacher/$teacherId/";
-      path: "/admin/teacher/$teacherId";
-      fullPath: "/admin/teacher/$teacherId";
-      preLoaderRoute: typeof appAdminTeacherTeacherIdIndexImport;
-      parentRoute: typeof appRouteImport;
-    };
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexImport
+      parentRoute: typeof rootRoute
+    }
+    '/(app)': {
+      id: '/(app)'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof appRouteImport
+      parentRoute: typeof rootRoute
+    }
+    '/(auth)/_authLayout': {
+      id: '/(auth)/_authLayout'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof authAuthLayoutLazyImport
+      parentRoute: typeof rootRoute
+    }
+    '/(auth)/register': {
+      id: '/(auth)/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof authRegisterLazyImport
+      parentRoute: typeof rootRoute
+    }
+    '/(auth)/_authLayout/login': {
+      id: '/(auth)/_authLayout/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof authAuthLayoutLoginImport
+      parentRoute: typeof authAuthLayoutLazyImport
+    }
+    '/(auth)/_authLayout/reset': {
+      id: '/(auth)/_authLayout/reset'
+      path: '/reset'
+      fullPath: '/reset'
+      preLoaderRoute: typeof authAuthLayoutResetImport
+      parentRoute: typeof authAuthLayoutLazyImport
+    }
+    '/(auth)/_authLayout/set-password': {
+      id: '/(auth)/_authLayout/set-password'
+      path: '/set-password'
+      fullPath: '/set-password'
+      preLoaderRoute: typeof authAuthLayoutSetPasswordImport
+      parentRoute: typeof authAuthLayoutLazyImport
+    }
+    '/(app)/admin/': {
+      id: '/(app)/admin/'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof appAdminIndexImport
+      parentRoute: typeof appRouteImport
+    }
+    '/(app)/admin/class/create': {
+      id: '/(app)/admin/class/create'
+      path: '/admin/class/create'
+      fullPath: '/admin/class/create'
+      preLoaderRoute: typeof appAdminClassCreateLazyImport
+      parentRoute: typeof appRouteImport
+    }
+    '/(app)/admin/student/create': {
+      id: '/(app)/admin/student/create'
+      path: '/admin/student/create'
+      fullPath: '/admin/student/create'
+      preLoaderRoute: typeof appAdminStudentCreateLazyImport
+      parentRoute: typeof appRouteImport
+    }
+    '/(app)/admin/teacher/create': {
+      id: '/(app)/admin/teacher/create'
+      path: '/admin/teacher/create'
+      fullPath: '/admin/teacher/create'
+      preLoaderRoute: typeof appAdminTeacherCreateLazyImport
+      parentRoute: typeof appRouteImport
+    }
+    '/(app)/admin/class/': {
+      id: '/(app)/admin/class/'
+      path: '/admin/class'
+      fullPath: '/admin/class'
+      preLoaderRoute: typeof appAdminClassIndexImport
+      parentRoute: typeof appRouteImport
+    }
+    '/(app)/admin/exam/': {
+      id: '/(app)/admin/exam/'
+      path: '/admin/exam'
+      fullPath: '/admin/exam'
+      preLoaderRoute: typeof appAdminExamIndexImport
+      parentRoute: typeof appRouteImport
+    }
+    '/(app)/admin/student/': {
+      id: '/(app)/admin/student/'
+      path: '/admin/student'
+      fullPath: '/admin/student'
+      preLoaderRoute: typeof appAdminStudentIndexImport
+      parentRoute: typeof appRouteImport
+    }
+    '/(app)/admin/teacher/': {
+      id: '/(app)/admin/teacher/'
+      path: '/admin/teacher'
+      fullPath: '/admin/teacher'
+      preLoaderRoute: typeof appAdminTeacherIndexImport
+      parentRoute: typeof appRouteImport
+    }
+    '/(app)/admin/class/$classId/update': {
+      id: '/(app)/admin/class/$classId/update'
+      path: '/admin/class/$classId/update'
+      fullPath: '/admin/class/$classId/update'
+      preLoaderRoute: typeof appAdminClassClassIdUpdateImport
+      parentRoute: typeof appRouteImport
+    }
+    '/(app)/admin/student/$studentId/update': {
+      id: '/(app)/admin/student/$studentId/update'
+      path: '/admin/student/$studentId/update'
+      fullPath: '/admin/student/$studentId/update'
+      preLoaderRoute: typeof appAdminStudentStudentIdUpdateImport
+      parentRoute: typeof appRouteImport
+    }
+    '/(app)/admin/teacher/$teacherId/update': {
+      id: '/(app)/admin/teacher/$teacherId/update'
+      path: '/admin/teacher/$teacherId/update'
+      fullPath: '/admin/teacher/$teacherId/update'
+      preLoaderRoute: typeof appAdminTeacherTeacherIdUpdateImport
+      parentRoute: typeof appRouteImport
+    }
+    '/(app)/admin/class/$classId/': {
+      id: '/(app)/admin/class/$classId/'
+      path: '/admin/class/$classId'
+      fullPath: '/admin/class/$classId'
+      preLoaderRoute: typeof appAdminClassClassIdIndexImport
+      parentRoute: typeof appRouteImport
+    }
+    '/(app)/admin/student/$studentId/': {
+      id: '/(app)/admin/student/$studentId/'
+      path: '/admin/student/$studentId'
+      fullPath: '/admin/student/$studentId'
+      preLoaderRoute: typeof appAdminStudentStudentIdIndexImport
+      parentRoute: typeof appRouteImport
+    }
+    '/(app)/admin/teacher/$teacherId/': {
+      id: '/(app)/admin/teacher/$teacherId/'
+      path: '/admin/teacher/$teacherId'
+      fullPath: '/admin/teacher/$teacherId'
+      preLoaderRoute: typeof appAdminTeacherTeacherIdIndexImport
+      parentRoute: typeof appRouteImport
+    }
   }
 }
 
 // Create and export the route tree
 
 interface appRouteRouteChildren {
-  appAdminIndexRoute: typeof appAdminIndexRoute;
-  appAdminClassCreateRoute: typeof appAdminClassCreateRoute;
-  appAdminStudentCreateRoute: typeof appAdminStudentCreateRoute;
-  appAdminTeacherCreateRoute: typeof appAdminTeacherCreateRoute;
-  appAdminClassIndexRoute: typeof appAdminClassIndexRoute;
-  appAdminExamIndexRoute: typeof appAdminExamIndexRoute;
-  appAdminStudentIndexRoute: typeof appAdminStudentIndexRoute;
-  appAdminTeacherIndexRoute: typeof appAdminTeacherIndexRoute;
-  appAdminClassClassIdUpdateRoute: typeof appAdminClassClassIdUpdateRoute;
-  appAdminStudentStudentIdUpdateRoute: typeof appAdminStudentStudentIdUpdateRoute;
-  appAdminTeacherTeacherIdUpdateRoute: typeof appAdminTeacherTeacherIdUpdateRoute;
-  appAdminClassClassIdIndexRoute: typeof appAdminClassClassIdIndexRoute;
-  appAdminStudentStudentIdIndexRoute: typeof appAdminStudentStudentIdIndexRoute;
-  appAdminTeacherTeacherIdIndexRoute: typeof appAdminTeacherTeacherIdIndexRoute;
+  appAdminIndexRoute: typeof appAdminIndexRoute
+  appAdminClassCreateLazyRoute: typeof appAdminClassCreateLazyRoute
+  appAdminStudentCreateLazyRoute: typeof appAdminStudentCreateLazyRoute
+  appAdminTeacherCreateLazyRoute: typeof appAdminTeacherCreateLazyRoute
+  appAdminClassIndexRoute: typeof appAdminClassIndexRoute
+  appAdminExamIndexRoute: typeof appAdminExamIndexRoute
+  appAdminStudentIndexRoute: typeof appAdminStudentIndexRoute
+  appAdminTeacherIndexRoute: typeof appAdminTeacherIndexRoute
+  appAdminClassClassIdUpdateRoute: typeof appAdminClassClassIdUpdateRoute
+  appAdminStudentStudentIdUpdateRoute: typeof appAdminStudentStudentIdUpdateRoute
+  appAdminTeacherTeacherIdUpdateRoute: typeof appAdminTeacherTeacherIdUpdateRoute
+  appAdminClassClassIdIndexRoute: typeof appAdminClassClassIdIndexRoute
+  appAdminStudentStudentIdIndexRoute: typeof appAdminStudentStudentIdIndexRoute
+  appAdminTeacherTeacherIdIndexRoute: typeof appAdminTeacherTeacherIdIndexRoute
 }
 
 const appRouteRouteChildren: appRouteRouteChildren = {
   appAdminIndexRoute: appAdminIndexRoute,
-  appAdminClassCreateRoute: appAdminClassCreateRoute,
-  appAdminStudentCreateRoute: appAdminStudentCreateRoute,
-  appAdminTeacherCreateRoute: appAdminTeacherCreateRoute,
+  appAdminClassCreateLazyRoute: appAdminClassCreateLazyRoute,
+  appAdminStudentCreateLazyRoute: appAdminStudentCreateLazyRoute,
+  appAdminTeacherCreateLazyRoute: appAdminTeacherCreateLazyRoute,
   appAdminClassIndexRoute: appAdminClassIndexRoute,
   appAdminExamIndexRoute: appAdminExamIndexRoute,
   appAdminStudentIndexRoute: appAdminStudentIndexRoute,
@@ -362,170 +380,170 @@ const appRouteRouteChildren: appRouteRouteChildren = {
   appAdminClassClassIdIndexRoute: appAdminClassClassIdIndexRoute,
   appAdminStudentStudentIdIndexRoute: appAdminStudentStudentIdIndexRoute,
   appAdminTeacherTeacherIdIndexRoute: appAdminTeacherTeacherIdIndexRoute,
-};
+}
 
 const appRouteRouteWithChildren = appRouteRoute._addFileChildren(
   appRouteRouteChildren,
-);
+)
 
 interface authAuthLayoutLazyRouteChildren {
-  authAuthLayoutLoginRoute: typeof authAuthLayoutLoginRoute;
-  authAuthLayoutResetRoute: typeof authAuthLayoutResetRoute;
-  authAuthLayoutSetPasswordRoute: typeof authAuthLayoutSetPasswordRoute;
+  authAuthLayoutLoginRoute: typeof authAuthLayoutLoginRoute
+  authAuthLayoutResetRoute: typeof authAuthLayoutResetRoute
+  authAuthLayoutSetPasswordRoute: typeof authAuthLayoutSetPasswordRoute
 }
 
 const authAuthLayoutLazyRouteChildren: authAuthLayoutLazyRouteChildren = {
   authAuthLayoutLoginRoute: authAuthLayoutLoginRoute,
   authAuthLayoutResetRoute: authAuthLayoutResetRoute,
   authAuthLayoutSetPasswordRoute: authAuthLayoutSetPasswordRoute,
-};
+}
 
 const authAuthLayoutLazyRouteWithChildren =
-  authAuthLayoutLazyRoute._addFileChildren(authAuthLayoutLazyRouteChildren);
+  authAuthLayoutLazyRoute._addFileChildren(authAuthLayoutLazyRouteChildren)
 
 export interface FileRoutesByFullPath {
-  "/": typeof authAuthLayoutLazyRouteWithChildren;
-  "/register": typeof authRegisterLazyRoute;
-  "/login": typeof authAuthLayoutLoginRoute;
-  "/reset": typeof authAuthLayoutResetRoute;
-  "/set-password": typeof authAuthLayoutSetPasswordRoute;
-  "/admin": typeof appAdminIndexRoute;
-  "/admin/class/create": typeof appAdminClassCreateRoute;
-  "/admin/student/create": typeof appAdminStudentCreateRoute;
-  "/admin/teacher/create": typeof appAdminTeacherCreateRoute;
-  "/admin/class": typeof appAdminClassIndexRoute;
-  "/admin/exam": typeof appAdminExamIndexRoute;
-  "/admin/student": typeof appAdminStudentIndexRoute;
-  "/admin/teacher": typeof appAdminTeacherIndexRoute;
-  "/admin/class/$classId/update": typeof appAdminClassClassIdUpdateRoute;
-  "/admin/student/$studentId/update": typeof appAdminStudentStudentIdUpdateRoute;
-  "/admin/teacher/$teacherId/update": typeof appAdminTeacherTeacherIdUpdateRoute;
-  "/admin/class/$classId": typeof appAdminClassClassIdIndexRoute;
-  "/admin/student/$studentId": typeof appAdminStudentStudentIdIndexRoute;
-  "/admin/teacher/$teacherId": typeof appAdminTeacherTeacherIdIndexRoute;
+  '/': typeof authAuthLayoutLazyRouteWithChildren
+  '/register': typeof authRegisterLazyRoute
+  '/login': typeof authAuthLayoutLoginRoute
+  '/reset': typeof authAuthLayoutResetRoute
+  '/set-password': typeof authAuthLayoutSetPasswordRoute
+  '/admin': typeof appAdminIndexRoute
+  '/admin/class/create': typeof appAdminClassCreateLazyRoute
+  '/admin/student/create': typeof appAdminStudentCreateLazyRoute
+  '/admin/teacher/create': typeof appAdminTeacherCreateLazyRoute
+  '/admin/class': typeof appAdminClassIndexRoute
+  '/admin/exam': typeof appAdminExamIndexRoute
+  '/admin/student': typeof appAdminStudentIndexRoute
+  '/admin/teacher': typeof appAdminTeacherIndexRoute
+  '/admin/class/$classId/update': typeof appAdminClassClassIdUpdateRoute
+  '/admin/student/$studentId/update': typeof appAdminStudentStudentIdUpdateRoute
+  '/admin/teacher/$teacherId/update': typeof appAdminTeacherTeacherIdUpdateRoute
+  '/admin/class/$classId': typeof appAdminClassClassIdIndexRoute
+  '/admin/student/$studentId': typeof appAdminStudentStudentIdIndexRoute
+  '/admin/teacher/$teacherId': typeof appAdminTeacherTeacherIdIndexRoute
 }
 
 export interface FileRoutesByTo {
-  "/": typeof authAuthLayoutLazyRouteWithChildren;
-  "/register": typeof authRegisterLazyRoute;
-  "/login": typeof authAuthLayoutLoginRoute;
-  "/reset": typeof authAuthLayoutResetRoute;
-  "/set-password": typeof authAuthLayoutSetPasswordRoute;
-  "/admin": typeof appAdminIndexRoute;
-  "/admin/class/create": typeof appAdminClassCreateRoute;
-  "/admin/student/create": typeof appAdminStudentCreateRoute;
-  "/admin/teacher/create": typeof appAdminTeacherCreateRoute;
-  "/admin/class": typeof appAdminClassIndexRoute;
-  "/admin/exam": typeof appAdminExamIndexRoute;
-  "/admin/student": typeof appAdminStudentIndexRoute;
-  "/admin/teacher": typeof appAdminTeacherIndexRoute;
-  "/admin/class/$classId/update": typeof appAdminClassClassIdUpdateRoute;
-  "/admin/student/$studentId/update": typeof appAdminStudentStudentIdUpdateRoute;
-  "/admin/teacher/$teacherId/update": typeof appAdminTeacherTeacherIdUpdateRoute;
-  "/admin/class/$classId": typeof appAdminClassClassIdIndexRoute;
-  "/admin/student/$studentId": typeof appAdminStudentStudentIdIndexRoute;
-  "/admin/teacher/$teacherId": typeof appAdminTeacherTeacherIdIndexRoute;
+  '/': typeof authAuthLayoutLazyRouteWithChildren
+  '/register': typeof authRegisterLazyRoute
+  '/login': typeof authAuthLayoutLoginRoute
+  '/reset': typeof authAuthLayoutResetRoute
+  '/set-password': typeof authAuthLayoutSetPasswordRoute
+  '/admin': typeof appAdminIndexRoute
+  '/admin/class/create': typeof appAdminClassCreateLazyRoute
+  '/admin/student/create': typeof appAdminStudentCreateLazyRoute
+  '/admin/teacher/create': typeof appAdminTeacherCreateLazyRoute
+  '/admin/class': typeof appAdminClassIndexRoute
+  '/admin/exam': typeof appAdminExamIndexRoute
+  '/admin/student': typeof appAdminStudentIndexRoute
+  '/admin/teacher': typeof appAdminTeacherIndexRoute
+  '/admin/class/$classId/update': typeof appAdminClassClassIdUpdateRoute
+  '/admin/student/$studentId/update': typeof appAdminStudentStudentIdUpdateRoute
+  '/admin/teacher/$teacherId/update': typeof appAdminTeacherTeacherIdUpdateRoute
+  '/admin/class/$classId': typeof appAdminClassClassIdIndexRoute
+  '/admin/student/$studentId': typeof appAdminStudentStudentIdIndexRoute
+  '/admin/teacher/$teacherId': typeof appAdminTeacherTeacherIdIndexRoute
 }
 
 export interface FileRoutesById {
-  __root__: typeof rootRoute;
-  "/": typeof IndexRoute;
-  "/(app)": typeof appRouteRouteWithChildren;
-  "/(auth)/_authLayout": typeof authAuthLayoutLazyRouteWithChildren;
-  "/(auth)/register": typeof authRegisterLazyRoute;
-  "/(auth)/_authLayout/login": typeof authAuthLayoutLoginRoute;
-  "/(auth)/_authLayout/reset": typeof authAuthLayoutResetRoute;
-  "/(auth)/_authLayout/set-password": typeof authAuthLayoutSetPasswordRoute;
-  "/(app)/admin/": typeof appAdminIndexRoute;
-  "/(app)/admin/class/create": typeof appAdminClassCreateRoute;
-  "/(app)/admin/student/create": typeof appAdminStudentCreateRoute;
-  "/(app)/admin/teacher/create": typeof appAdminTeacherCreateRoute;
-  "/(app)/admin/class/": typeof appAdminClassIndexRoute;
-  "/(app)/admin/exam/": typeof appAdminExamIndexRoute;
-  "/(app)/admin/student/": typeof appAdminStudentIndexRoute;
-  "/(app)/admin/teacher/": typeof appAdminTeacherIndexRoute;
-  "/(app)/admin/class/$classId/update": typeof appAdminClassClassIdUpdateRoute;
-  "/(app)/admin/student/$studentId/update": typeof appAdminStudentStudentIdUpdateRoute;
-  "/(app)/admin/teacher/$teacherId/update": typeof appAdminTeacherTeacherIdUpdateRoute;
-  "/(app)/admin/class/$classId/": typeof appAdminClassClassIdIndexRoute;
-  "/(app)/admin/student/$studentId/": typeof appAdminStudentStudentIdIndexRoute;
-  "/(app)/admin/teacher/$teacherId/": typeof appAdminTeacherTeacherIdIndexRoute;
+  __root__: typeof rootRoute
+  '/': typeof IndexRoute
+  '/(app)': typeof appRouteRouteWithChildren
+  '/(auth)/_authLayout': typeof authAuthLayoutLazyRouteWithChildren
+  '/(auth)/register': typeof authRegisterLazyRoute
+  '/(auth)/_authLayout/login': typeof authAuthLayoutLoginRoute
+  '/(auth)/_authLayout/reset': typeof authAuthLayoutResetRoute
+  '/(auth)/_authLayout/set-password': typeof authAuthLayoutSetPasswordRoute
+  '/(app)/admin/': typeof appAdminIndexRoute
+  '/(app)/admin/class/create': typeof appAdminClassCreateLazyRoute
+  '/(app)/admin/student/create': typeof appAdminStudentCreateLazyRoute
+  '/(app)/admin/teacher/create': typeof appAdminTeacherCreateLazyRoute
+  '/(app)/admin/class/': typeof appAdminClassIndexRoute
+  '/(app)/admin/exam/': typeof appAdminExamIndexRoute
+  '/(app)/admin/student/': typeof appAdminStudentIndexRoute
+  '/(app)/admin/teacher/': typeof appAdminTeacherIndexRoute
+  '/(app)/admin/class/$classId/update': typeof appAdminClassClassIdUpdateRoute
+  '/(app)/admin/student/$studentId/update': typeof appAdminStudentStudentIdUpdateRoute
+  '/(app)/admin/teacher/$teacherId/update': typeof appAdminTeacherTeacherIdUpdateRoute
+  '/(app)/admin/class/$classId/': typeof appAdminClassClassIdIndexRoute
+  '/(app)/admin/student/$studentId/': typeof appAdminStudentStudentIdIndexRoute
+  '/(app)/admin/teacher/$teacherId/': typeof appAdminTeacherTeacherIdIndexRoute
 }
 
 export interface FileRouteTypes {
-  fileRoutesByFullPath: FileRoutesByFullPath;
+  fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | "/"
-    | "/register"
-    | "/login"
-    | "/reset"
-    | "/set-password"
-    | "/admin"
-    | "/admin/class/create"
-    | "/admin/student/create"
-    | "/admin/teacher/create"
-    | "/admin/class"
-    | "/admin/exam"
-    | "/admin/student"
-    | "/admin/teacher"
-    | "/admin/class/$classId/update"
-    | "/admin/student/$studentId/update"
-    | "/admin/teacher/$teacherId/update"
-    | "/admin/class/$classId"
-    | "/admin/student/$studentId"
-    | "/admin/teacher/$teacherId";
-  fileRoutesByTo: FileRoutesByTo;
+    | '/'
+    | '/register'
+    | '/login'
+    | '/reset'
+    | '/set-password'
+    | '/admin'
+    | '/admin/class/create'
+    | '/admin/student/create'
+    | '/admin/teacher/create'
+    | '/admin/class'
+    | '/admin/exam'
+    | '/admin/student'
+    | '/admin/teacher'
+    | '/admin/class/$classId/update'
+    | '/admin/student/$studentId/update'
+    | '/admin/teacher/$teacherId/update'
+    | '/admin/class/$classId'
+    | '/admin/student/$studentId'
+    | '/admin/teacher/$teacherId'
+  fileRoutesByTo: FileRoutesByTo
   to:
-    | "/"
-    | "/register"
-    | "/login"
-    | "/reset"
-    | "/set-password"
-    | "/admin"
-    | "/admin/class/create"
-    | "/admin/student/create"
-    | "/admin/teacher/create"
-    | "/admin/class"
-    | "/admin/exam"
-    | "/admin/student"
-    | "/admin/teacher"
-    | "/admin/class/$classId/update"
-    | "/admin/student/$studentId/update"
-    | "/admin/teacher/$teacherId/update"
-    | "/admin/class/$classId"
-    | "/admin/student/$studentId"
-    | "/admin/teacher/$teacherId";
+    | '/'
+    | '/register'
+    | '/login'
+    | '/reset'
+    | '/set-password'
+    | '/admin'
+    | '/admin/class/create'
+    | '/admin/student/create'
+    | '/admin/teacher/create'
+    | '/admin/class'
+    | '/admin/exam'
+    | '/admin/student'
+    | '/admin/teacher'
+    | '/admin/class/$classId/update'
+    | '/admin/student/$studentId/update'
+    | '/admin/teacher/$teacherId/update'
+    | '/admin/class/$classId'
+    | '/admin/student/$studentId'
+    | '/admin/teacher/$teacherId'
   id:
-    | "__root__"
-    | "/"
-    | "/(app)"
-    | "/(auth)/_authLayout"
-    | "/(auth)/register"
-    | "/(auth)/_authLayout/login"
-    | "/(auth)/_authLayout/reset"
-    | "/(auth)/_authLayout/set-password"
-    | "/(app)/admin/"
-    | "/(app)/admin/class/create"
-    | "/(app)/admin/student/create"
-    | "/(app)/admin/teacher/create"
-    | "/(app)/admin/class/"
-    | "/(app)/admin/exam/"
-    | "/(app)/admin/student/"
-    | "/(app)/admin/teacher/"
-    | "/(app)/admin/class/$classId/update"
-    | "/(app)/admin/student/$studentId/update"
-    | "/(app)/admin/teacher/$teacherId/update"
-    | "/(app)/admin/class/$classId/"
-    | "/(app)/admin/student/$studentId/"
-    | "/(app)/admin/teacher/$teacherId/";
-  fileRoutesById: FileRoutesById;
+    | '__root__'
+    | '/'
+    | '/(app)'
+    | '/(auth)/_authLayout'
+    | '/(auth)/register'
+    | '/(auth)/_authLayout/login'
+    | '/(auth)/_authLayout/reset'
+    | '/(auth)/_authLayout/set-password'
+    | '/(app)/admin/'
+    | '/(app)/admin/class/create'
+    | '/(app)/admin/student/create'
+    | '/(app)/admin/teacher/create'
+    | '/(app)/admin/class/'
+    | '/(app)/admin/exam/'
+    | '/(app)/admin/student/'
+    | '/(app)/admin/teacher/'
+    | '/(app)/admin/class/$classId/update'
+    | '/(app)/admin/student/$studentId/update'
+    | '/(app)/admin/teacher/$teacherId/update'
+    | '/(app)/admin/class/$classId/'
+    | '/(app)/admin/student/$studentId/'
+    | '/(app)/admin/teacher/$teacherId/'
+  fileRoutesById: FileRoutesById
 }
 
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute;
-  appRouteRoute: typeof appRouteRouteWithChildren;
-  authAuthLayoutLazyRoute: typeof authAuthLayoutLazyRouteWithChildren;
-  authRegisterLazyRoute: typeof authRegisterLazyRoute;
+  IndexRoute: typeof IndexRoute
+  appRouteRoute: typeof appRouteRouteWithChildren
+  authAuthLayoutLazyRoute: typeof authAuthLayoutLazyRouteWithChildren
+  authRegisterLazyRoute: typeof authRegisterLazyRoute
 }
 
 const rootRouteChildren: RootRouteChildren = {
@@ -533,11 +551,11 @@ const rootRouteChildren: RootRouteChildren = {
   appRouteRoute: appRouteRouteWithChildren,
   authAuthLayoutLazyRoute: authAuthLayoutLazyRouteWithChildren,
   authRegisterLazyRoute: authRegisterLazyRoute,
-};
+}
 
 export const routeTree = rootRoute
   ._addFileChildren(rootRouteChildren)
-  ._addFileTypes<FileRouteTypes>();
+  ._addFileTypes<FileRouteTypes>()
 
 /* ROUTE_MANIFEST_START
 {
@@ -601,15 +619,15 @@ export const routeTree = rootRoute
       "parent": "/(app)"
     },
     "/(app)/admin/class/create": {
-      "filePath": "(app)/admin/class/create.tsx",
+      "filePath": "(app)/admin/class/create.lazy.tsx",
       "parent": "/(app)"
     },
     "/(app)/admin/student/create": {
-      "filePath": "(app)/admin/student/create.tsx",
+      "filePath": "(app)/admin/student/create.lazy.tsx",
       "parent": "/(app)"
     },
     "/(app)/admin/teacher/create": {
-      "filePath": "(app)/admin/teacher/create.tsx",
+      "filePath": "(app)/admin/teacher/create.lazy.tsx",
       "parent": "/(app)"
     },
     "/(app)/admin/class/": {

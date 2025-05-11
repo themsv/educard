@@ -9,7 +9,8 @@ import {
   Title,
 } from "@mantine/core";
 import { IconUser } from "@tabler/icons-react";
-import useGetStudent from "api/useGetStudent";
+
+import { useGetStudent } from "api/student";
 
 export const Route = createFileRoute("/(app)/admin/student/$studentId/")({
   component: ViewStudent,

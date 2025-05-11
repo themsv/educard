@@ -5,13 +5,12 @@ import { ColumnDef } from "@tanstack/react-table";
 import { Card } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 
-import useGetAllStudents from "api/useGetAllStudents";
-import useDeleteStudent from "api/useDeleteStudent";
-import { StudentBasicInfo } from "types/student";
+import { useGetAllStudents, useDeleteStudent } from "api/student";
+import useAuth from "utils/useAuth";
 import { CustomTableActions } from "ui-core/custom-table-actions";
 import CustomTable from "ui-core/custom-table";
+import { StudentBasicInfo } from "types/student";
 import { queryKeys } from "const/query-keys";
-import useAuth from "utils/useAuth";
 
 export const Route = createFileRoute("/(app)/admin/student/")({
   component: FeatureAllStudents,

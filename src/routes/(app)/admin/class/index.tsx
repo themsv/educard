@@ -4,11 +4,11 @@ import { notifications } from "@mantine/notifications";
 import { useQueryClient } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { ColumnDef } from "@tanstack/react-table";
-import useDeleteClass from "api/useDeleteClass";
-import useGetAllClasses from "api/useGetAllClasses";
-import { ClassInfo } from "types/class";
+
+import { useDeleteClass, useGetAllClass } from "api/school-class";
 import CustomTable from "ui-core/custom-table";
 import { CustomTableActions } from "ui-core/custom-table-actions";
+import { ClassInfo } from "types/class";
 import { queryKeys } from "const/query-keys";
 
 export const Route = createFileRoute("/(app)/admin/class/")({
@@ -17,7 +17,7 @@ export const Route = createFileRoute("/(app)/admin/class/")({
 
 function FeatureAllClasses() {
   const queryClient = useQueryClient();
-  const { data, isPending } = useGetAllClasses();
+  const { data, isPending } = useGetAllClass();
   const { mutateAsync: deleteClass } = useDeleteClass();
 
   const handleDelete = useCallback(

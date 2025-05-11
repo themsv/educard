@@ -4,20 +4,20 @@ import useAuth from "utils/useAuth";
 import { queryKeys } from "const/query-keys";
 import { ClassInfo } from "types/class";
 
-async function getAllClasses(orgId: string) {
+async function getAllClass(orgId: string) {
   const response = await axios.get<ClassInfo[]>(
     `/EduSphere/organizations/${orgId}/classes/`,
   );
   return response.data;
 }
 
-function useGetAllClasses() {
+function useGetAllClass() {
   const { user } = useAuth();
   const orgId = user?.organization ?? "";
   return useQuery({
     queryKey: queryKeys.class.list(orgId),
-    queryFn: () => getAllClasses(orgId),
+    queryFn: () => getAllClass(orgId),
     enabled: !!orgId,
   });
 }
-export default useGetAllClasses;
+export default useGetAllClass;

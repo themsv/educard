@@ -1,13 +1,13 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createLazyFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Title, Box, Paper, Group, ActionIcon } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconArrowLeft } from "@tabler/icons-react";
 
+import { useCreateClass } from "api/school-class/";
 import CreateOrUpdateClass from "components/feature-class/create-update";
 import { ClassPayload } from "types/class";
-import useCreateClass from "api/useCreateClass";
 
-export const Route = createFileRoute("/(app)/admin/class/create")({
+export const Route = createLazyFileRoute("/(app)/admin/class/create")({
   component: CreateClass,
 });
 

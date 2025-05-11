@@ -5,8 +5,8 @@ import { useQueryClient } from "@tanstack/react-query";
 import { Card } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 
-import useGetAllTeachers from "api/useGetAllTeachers";
-import useDeleteTeacher from "api/useDeleteTeacher";
+import useGetAllTeachers from "api/teacher/useGetAllTeachers";
+import useDeleteTeacher from "api/teacher/useDeleteTeacher";
 import CustomTable from "ui-core/custom-table";
 import { CustomTableActions } from "ui-core/custom-table-actions";
 import { queryKeys } from "const/query-keys";

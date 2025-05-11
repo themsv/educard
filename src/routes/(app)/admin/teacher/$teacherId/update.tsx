@@ -6,13 +6,12 @@ import {
 } from "@tanstack/react-router";
 import { Title, Box, Paper, Group, ActionIcon, Loader } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
-
-import { TeacherPayload } from "types/teacher";
-import useUpdateTeacher from "api/useUpdateTeacher";
-import { CreateOrUpdateTeacher } from "components/feature-teacher/create-update";
-import useGetTeacher from "api/useGetTeacher";
 import { IconArrowLeft } from "@tabler/icons-react";
+
+import { useUpdateTeacher, useGetTeacher } from "api/teacher";
+import { CreateOrUpdateTeacher } from "components/feature-teacher/create-update";
 import { UserRolesEnum } from "types/login";
+import { TeacherPayload } from "types/teacher";
 
 export const Route = createFileRoute("/(app)/admin/teacher/$teacherId/update")({
   component: RouteComponent,

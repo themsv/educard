@@ -1,6 +1,7 @@
 import { createFileRoute, useParams } from "@tanstack/react-router";
 import { Box, Text, Paper, Divider, Stack, Loader } from "@mantine/core";
-import useGetTeacher from "api/useGetTeacher";
+
+import { useGetTeacher } from "api/teacher";
 
 export const Route = createFileRoute("/(app)/admin/teacher/$teacherId/")({
   component: ViewTeacher,

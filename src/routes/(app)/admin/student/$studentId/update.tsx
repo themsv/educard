@@ -8,8 +8,7 @@ import { Title, Box, Paper, Group, ActionIcon, Loader } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconArrowLeft } from "@tabler/icons-react";
 
-import useGetStudent from "api/useGetStudent";
-import useUpdateStudent from "api/useUpdateStudents";
+import { useGetStudent, useUpdateStudent } from "api/student";
 import CreateOrUpdateStudent from "components/feature-student/create-update";
 import { StudentPayload } from "types/student";
 import { UserRolesEnum } from "types/login";

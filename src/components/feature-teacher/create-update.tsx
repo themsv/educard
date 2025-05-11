@@ -18,12 +18,12 @@ import {
 } from "@tabler/icons-react";
 import dayjs from "dayjs";
 
+import { addressSchema } from "utils/address-schema";
 import { indianStates } from "const/india-states";
+import { useGetMasterSubjects } from "api/useGetMasterSubjects";
 import { TeacherPayload } from "types/teacher";
 import { UserRolesEnum } from "types/login";
-import { useGetMasterSubjects } from "api/useGetMasterSubjects";
 import { AddressEnum } from "types/user";
-import { addressSchema } from "utils/address-schema";
 
 const userSchema = Yup.object().shape({
   first_name: Yup.string().required("First name is required"),

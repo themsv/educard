@@ -8,8 +8,7 @@ import { Title, Box, Paper, Group, ActionIcon, Loader } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconArrowLeft } from "@tabler/icons-react";
 
-import useUpdateClass from "api/useUpdateClass";
-import useGetClass from "api/useGetClass";
+import { useUpdateClass, useGetClass } from "api/school-class";
 import CreateOrUpdateClass from "components/feature-class/create-update";
 import { ClassPayload } from "types/class";
 
