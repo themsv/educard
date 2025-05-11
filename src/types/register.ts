@@ -1,6 +1,7 @@
 import dayjs from "dayjs";
 import * as yup from "yup";
-import { Address, AddressEnum } from "./user";
+import { addressSchema } from "utils/address-schema";
+import { Address } from "./user";
 
 export interface RegisterPayload extends Address {
   role: "Admin";
@@ -63,17 +64,9 @@ export const registerSchema = yup.object().shape({
     .string()
     .required()
     .oneOf([yup.ref("password")], "Passwords don't match"),
-  address_line_1: yup.string().min(3).required(),
-  address_line_2: yup.string().optional(),
-  street: yup.string().min(3).required(),
-  city: yup.string().min(3).required(),
-  state: yup.string().min(3).required(),
-  country: yup.string().min(3).required(),
-  postal_code: yup.string().min(3).required(),
-  address_type: yup
-    .string()
-    .oneOf(Object.keys(AddressEnum))
-    .required("Address type is required"),
+
+  ...addressSchema,
+
   name: yup.string().min(3).required(),
   ext_no: yup.string().min(2).required(),
   org_mobile_no: yup.string().required(),

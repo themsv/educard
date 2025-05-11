@@ -1,12 +1,6 @@
-import { Address } from "./user";
+import { Address, UserInfoBase } from "./user";
 
-export interface TeacherInfoBase {
-  first_name: string;
-  last_name: string;
-  email: string;
-  date_joined: string;
-  mobile_no: string;
-  date_of_birth: string;
+export interface TeacherInfoBase extends UserInfoBase {
   role: "TEACHER";
 }
 

@@ -22,6 +22,7 @@ import { TeacherPayload } from "types/teacher";
 import { UserRolesEnum } from "types/login";
 import { useGetMasterSubjects } from "api/useGetMasterSubjects";
 import { AddressEnum } from "types/user";
+import { addressSchema } from "utils/address-schema";
 
 const userSchema = Yup.object().shape({
   first_name: Yup.string().required("First name is required"),
@@ -37,21 +38,6 @@ const userSchema = Yup.object().shape({
     .required("Role is required"),
 });
 
-const addressSchema = Yup.object().shape({
-  address_line_1: Yup.string().required("Address Line 1 is required"),
-  address_line_2: Yup.string(),
-  street: Yup.string().required("Street is required"),
-  city: Yup.string().required("City is required"),
-  state: Yup.string().required("State is required"),
-  country: Yup.string().required("Country is required"),
-  postal_code: Yup.string()
-    .matches(/^\d{5,6}$/, "Postal code must be 5 or 6 digits")
-    .required("Postal code is required"),
-  address_type: Yup.string()
-    .oneOf(Object.keys(AddressEnum))
-    .required("Address type is required"),
-});
-
 const employeeSchema = Yup.object().shape({
   employee_id: Yup.string().required("Employee ID is required"),
   department: Yup.string()
@@ -64,7 +50,7 @@ const employeeSchema = Yup.object().shape({
 // Final schema matching TeacherPayload
 const schema = Yup.object().shape({
   user: userSchema,
-  address: addressSchema,
+  address: Yup.object().shape(addressSchema),
   employee: employeeSchema,
 });
 

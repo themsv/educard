@@ -1,17 +1,21 @@
 import { USER_ROLE } from "./login";
 
-export type UserInfo = {
-  uuid: string;
+export interface UserInfoBase {
   first_name: string;
   last_name: string;
   email: string;
   mobile_no: string;
   date_of_birth: string;
+  date_joined: string;
+}
+export interface UserInfo extends UserInfoBase {
+  uuid: string;
+
   role: USER_ROLE;
   address: Address;
   profile_image: string | null;
   organization: string; // orgId
-};
+}
 
 export type Address = {
   address_line_1: string;
