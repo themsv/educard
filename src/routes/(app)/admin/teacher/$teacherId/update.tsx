@@ -12,6 +12,7 @@ import useUpdateTeacher from "api/useUpdateTeacher";
 import { CreateOrUpdateTeacher } from "components/feature-teacher/create-update";
 import useGetTeacher from "api/useGetTeacher";
 import { IconArrowLeft } from "@tabler/icons-react";
+import { UserRolesEnum } from "types/login";
 
 export const Route = createFileRoute("/(app)/admin/teacher/$teacherId/update")({
   component: RouteComponent,
@@ -63,7 +64,7 @@ function RouteComponent() {
           <CreateOrUpdateTeacher
             initialValues={{
               ...data,
-              user: { ...data.user, role: "TEACHER" },
+              user: { ...data.user, role: UserRolesEnum.Teacher },
             }}
             isSubmitting={isPending}
             onSubmit={handleUpdate}

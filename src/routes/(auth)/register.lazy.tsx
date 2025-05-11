@@ -26,6 +26,7 @@ import {
   IconUsersGroup,
   IconUpload,
 } from "@tabler/icons-react";
+import dayjs from "dayjs";
 
 import useRegister from "api/useRegister";
 import {
@@ -122,6 +123,7 @@ function Registration() {
                   type="date"
                   {...form.getInputProps("date_of_birth")}
                   leftSection={<IconCalendarTime size={18} />}
+                  max={dayjs().format("YYYY-MM-DD")}
                 />
                 <TextInput
                   required
@@ -129,6 +131,7 @@ function Registration() {
                   type="date"
                   {...form.getInputProps("date_joined")}
                   leftSection={<IconCalendarTime size={18} />}
+                  max={dayjs().format("YYYY-MM-DD")}
                 />
                 <NumberInput
                   hideControls

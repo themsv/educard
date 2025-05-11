@@ -95,7 +95,7 @@ function FeatureAllStudents() {
         isLoading={isPending}
         count={data?.length ?? 0}
         columns={columns}
-        onClickNavigateTo="/admin/teacher/create"
+        onClickNavigateTo="/admin/student/create"
       />
     </Card>
   );

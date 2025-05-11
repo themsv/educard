@@ -29,7 +29,7 @@ function ViewStudent() {
               {data?.user.first_name} {data?.user.last_name}
             </Title>
           </Group>
-          <Divider my="sm" label="Personal Info" labelPosition="left" />
+          <Divider my="sm" label="Personal Info" />
           <Stack>
             <Text>
               <strong>Username:</strong> {data?.user.username}
@@ -47,7 +47,7 @@ function ViewStudent() {
               <strong>Blood Group:</strong> {data.blood_group}
             </Text>
           </Stack>
-          <Divider my="sm" label="Academic Info" labelPosition="left" />
+          <Divider my="sm" label="Academic Info" />
           <Stack>
             <Text>
               <strong>Admission No:</strong> {data?.admission_number}
@@ -71,7 +71,7 @@ function ViewStudent() {
               <strong>Description:</strong> {data?.description}
             </Text>
           </Stack>
-          <Divider my="sm" label="Address Info" labelPosition="left" />
+          <Divider my="sm" label="Address Info" />
           <Stack>
             <Text>
               {data?.address.address_line_1}

@@ -206,7 +206,9 @@ function CreateOrUpdateClass({
 
       <Center>
         <Group mt="md">
-          <Button variant="outline">Reset</Button>
+          <Button variant="outline" onClick={() => form.reset()}>
+            Reset
+          </Button>
           <Button type="submit" loading={isSubmitting} variant="gradient">
             {submitButtonLabel}
           </Button>

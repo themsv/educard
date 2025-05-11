@@ -16,6 +16,7 @@ import {
   IconCalendarTime,
   IconNumber91Small,
 } from "@tabler/icons-react";
+import dayjs from "dayjs";
 
 import { indianStates } from "const/india-states";
 import { TeacherPayload } from "types/teacher";
@@ -28,10 +29,10 @@ const userSchema = Yup.object().shape({
   first_name: Yup.string().required("First name is required"),
   last_name: Yup.string().required("Last name is required"),
   email: Yup.string().email("Invalid email").required("Email is required"),
-  date_joined: Yup.string().required("Date joined is required"),
   mobile_no: Yup.string()
     .matches(/^\d{10}$/, "Mobile number must be 10 digits")
     .required("Mobile number is required"),
+  date_joined: Yup.string().required("Date joined is required"),
   date_of_birth: Yup.string().required("Date of birth is required"),
   role: Yup.string()
     .oneOf([UserRolesEnum.Teacher]) // Only "TEACHER" is allowed
@@ -109,6 +110,7 @@ export function CreateOrUpdateTeacher({
           type="date"
           {...form.getInputProps("user.date_joined")}
           leftSection={<IconCalendarTime size={18} />}
+          max={dayjs().format("YYYY-MM-DD")}
         />
         <TextInput
           required
@@ -116,6 +118,7 @@ export function CreateOrUpdateTeacher({
           type="date"
           {...form.getInputProps("user.date_of_birth")}
           leftSection={<IconCalendarTime size={18} />}
+          max={dayjs().format("YYYY-MM-DD")}
         />
         <TextInput
           label="Role"
@@ -210,7 +213,9 @@ export function CreateOrUpdateTeacher({
       </SimpleGrid>
       <Center>
         <Group mt="md">
-          <Button variant="outline">Reset</Button>
+          <Button variant="outline" onClick={() => form.reset()}>
+            Reset
+          </Button>
           <Button type="submit" loading={isSubmitting} variant="gradient">
             {submitButtonLabel}
           </Button>

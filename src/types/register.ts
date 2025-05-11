@@ -1,7 +1,7 @@
 import dayjs from "dayjs";
 import * as yup from "yup";
 import { addressSchema } from "utils/address-schema";
-import { Address } from "./user";
+import { Address, AddressEnum } from "./user";
 
 export interface RegisterPayload extends Address {
   role: "Admin";
@@ -40,7 +40,7 @@ export const registerInitialValues = {
   state: "Andhra Pradesh",
   country: "INDIA",
   postal_code: "515425",
-  address_type: "PERMANENT", //ignored
+  address_type: AddressEnum.PERMANENT,
   name: "Govt High School",
   ext_no: "91",
   org_mobile_no: "9177656985",
