@@ -11,7 +11,7 @@ async function updateTeacher(
   values: TeacherPayload,
 ) {
   const response = await axios.patch(
-    `/EduSphere/organizations/${orgId}/teachers/${teacherId}`,
+    `/EduSphere/organizations/${orgId}/teachers/${teacherId}/`,
     {
       teachers: [values],
     },

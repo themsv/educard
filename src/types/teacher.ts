@@ -20,6 +20,7 @@ export interface TeacherPayload {
 interface EmployeeInfo extends EmployeeInfoBase {
   uuid: string;
   status: "PENDING" | "APPROVED" | "REJECTED";
+  username: string;
 }
 interface TeacherInfo extends TeacherInfoBase {
   uuid: string;

@@ -1,0 +1,279 @@
+import { useMemo } from "react";
+import {
+  Button,
+  Center,
+  Divider,
+  Group,
+  Select,
+  SimpleGrid,
+  Stack,
+  Textarea,
+  TextInput,
+} from "@mantine/core";
+import { useForm, yupResolver } from "@mantine/form";
+import * as Yup from "yup";
+
+import { StudentPayload } from "types/student";
+import useGetAllClasses from "api/useGetAllClasses";
+import { ClassInfo } from "types/class";
+import { addressSchema } from "utils/address-schema";
+import dayjs from "dayjs";
+import { indianStates } from "const/india-states";
+import { UserRolesEnum } from "types/login";
+import { AddressEnum } from "types/user";
+
+const bloodGroupOptions = [
+  { value: "A+", label: "A+" },
+  { value: "A-", label: "A-" },
+  { value: "B+", label: "B+" },
+  { value: "B-", label: "B-" },
+  { value: "AB+", label: "AB+" },
+  { value: "AB-", label: "AB-" },
+  { value: "O+", label: "O+" },
+  { value: "O-", label: "O-" },
+];
+
+const studentSchema = Yup.object({
+  user: Yup.object({
+    first_name: Yup.string().required("First name is required"),
+    last_name: Yup.string().required("Last name is required"),
+    email: Yup.string().email("Invalid email").required("Email is required"),
+    mobile_no: Yup.string().required("Mobile number is required"),
+    date_joined: Yup.string().required("Date joined is required"),
+    date_of_birth: Yup.string().required("Date of birth is required"),
+    role: Yup.string()
+      .oneOf([UserRolesEnum.Student])
+      .required("Role is required"),
+  }),
+
+  address: Yup.object(addressSchema),
+
+  blood_group: Yup.string()
+    .oneOf(bloodGroupOptions.map((_) => _.value))
+    .required("Blood group is required"),
+
+  roll_number: Yup.number()
+    .required("Roll number is required")
+    .positive("Roll number must be positive"),
+  admission_number: Yup.string()
+    .required("Admission number is required")
+    .matches(/^\d+$/, "Admission number must be numeric"),
+  admission_date: Yup.string()
+    .required("Admission date is required")
+    .matches(/^\d{4}-\d{2}-\d{2}$/, "Invalid date format"),
+  previous_school: Yup.string().nullable(),
+  description: Yup.string().nullable(),
+});
+
+const schema = Yup.object().shape({
+  class_id: Yup.string().required("Class is required"),
+  section_id: Yup.string().required("Section is required"),
+  student_info: studentSchema,
+});
+
+type CreateOrUpdateStudentProps = Readonly<{
+  initialValues: StudentPayload;
+  onSubmit: (values: StudentPayload) => void;
+  isSubmitting: boolean;
+  submitButtonLabel: string;
+}>;
+
+function CreateOrUpdateStudent({
+  initialValues,
+  onSubmit,
+  isSubmitting,
+  submitButtonLabel,
+}: CreateOrUpdateStudentProps) {
+  const form = useForm<StudentPayload>({
+    validate: yupResolver(schema),
+    mode: "uncontrolled",
+    validateInputOnBlur: true,
+    initialValues,
+  });
+
+  const { data: classes } = useGetAllClasses();
+
+  const classOptions = useMemo(
+    () =>
+      classes?.map((c: ClassInfo) => ({
+        value: c.uuid,
+        label: c.class_name,
+      })) ?? [],
+    [classes],
+  );
+
+  const sectionOptions = useMemo(() => {
+    const selectedClass = classes?.find(
+      (c) => c.uuid === form.getValues().class_id,
+    );
+    return (
+      selectedClass?.sections.map((s) => ({
+        value: s.uuid,
+        label: s.section_name,
+      })) ?? []
+    );
+  }, [classes, form]);
+
+  console.log({ form });
+
+  return (
+    <form onSubmit={form.onSubmit(onSubmit)}>
+      <Stack>
+        <Divider my="sm" label="Personal Information" />
+        <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
+          <TextInput
+            label="First Name"
+            required
+            {...form.getInputProps("student_info.user.first_name")}
+          />
+          <TextInput
+            label="Last Name"
+            required
+            {...form.getInputProps("student_info.user.last_name")}
+          />
+          <TextInput
+            label="Email"
+            required
+            type="email"
+            {...form.getInputProps("student_info.user.email")}
+          />
+          <TextInput
+            label="Mobile Number"
+            required
+            {...form.getInputProps("student_info.user.mobile_no")}
+          />
+          <TextInput
+            label="Date of Birth"
+            required
+            type="date"
+            {...form.getInputProps("student_info.user.date_of_birth")}
+            max={dayjs().format("YYYY-MM-DD")}
+          />
+          <TextInput
+            label="Date Joined"
+            required
+            type="date"
+            {...form.getInputProps("student_info.user.date_joined")}
+            max={dayjs().format("YYYY-MM-DD")}
+          />
+          <TextInput
+            label="Role"
+            required
+            disabled
+            {...form.getInputProps("student_info.user.role")}
+          />
+          <Select
+            label="Blood Group"
+            required
+            data={bloodGroupOptions}
+            {...form.getInputProps("student_info.blood_group")}
+          />
+          <TextInput
+            label="Previous School"
+            {...form.getInputProps("student_info.previous_school")}
+          />
+          <Textarea
+            label="Description"
+            {...form.getInputProps("student_info.description")}
+          />
+        </SimpleGrid>
+
+        <Divider my="sm" label="Academic Information" />
+        <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
+          <Select
+            label="Class"
+            required
+            data={classOptions}
+            {...form.getInputProps("class_id")}
+          />
+          <Select
+            label="Section"
+            required
+            data={sectionOptions}
+            {...form.getInputProps("section_id")}
+          />
+          <TextInput
+            label="Roll Number"
+            required
+            type="number"
+            {...form.getInputProps("student_info.roll_number")}
+          />
+          <TextInput
+            label="Admission Number"
+            required
+            {...form.getInputProps("student_info.admission_number")}
+          />
+          <TextInput
+            label="Admission Date"
+            required
+            type="date"
+            {...form.getInputProps("student_info.admission_date")}
+            max={dayjs().format("YYYY-MM-DD")}
+          />
+        </SimpleGrid>
+
+        <Divider my="sm" label="Address Information" />
+        <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
+          <TextInput
+            label="Address Line 1"
+            required
+            {...form.getInputProps("student_info.address.address_line_1")}
+          />
+          <TextInput
+            label="Address Line 2"
+            {...form.getInputProps("student_info.address.address_line_2")}
+          />
+          <TextInput
+            label="Street"
+            required
+            {...form.getInputProps("student_info.address.street")}
+          />
+          <TextInput
+            label="City"
+            required
+            {...form.getInputProps("student_info.address.city")}
+          />
+          <Select
+            required
+            label="State"
+            data={indianStates}
+            searchable
+            {...form.getInputProps("student_info.address.state")}
+          />
+          <TextInput
+            label="Country"
+            required
+            readOnly
+            {...form.getInputProps("student_info.address.country")}
+          />
+          <TextInput
+            label="Postal Code"
+            required
+            {...form.getInputProps("student_info.address.postal_code")}
+          />
+          <Select
+            label="Address Type"
+            placeholder="Select address type"
+            required
+            data={Object.keys(AddressEnum)}
+            defaultValue="CURRENT"
+            {...form.getInputProps("student_info.address.address_type")}
+          />
+        </SimpleGrid>
+
+        <Center>
+          <Group mt="md">
+            <Button variant="outline" onClick={() => form.reset()}>
+              Reset
+            </Button>
+            <Button type="submit" loading={isSubmitting} variant="gradient">
+              {submitButtonLabel}
+            </Button>
+          </Group>
+        </Center>
+      </Stack>
+    </form>
+  );
+}
+
+export default CreateOrUpdateStudent;

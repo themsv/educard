@@ -1,5 +1,5 @@
 import { createFileRoute, useParams } from "@tanstack/react-router";
-import { Box, Title, Text, Paper, Divider, Stack, Loader } from "@mantine/core";
+import { Box, Text, Paper, Divider, Stack, Loader } from "@mantine/core";
 import useGetTeacher from "api/useGetTeacher";
 
 export const Route = createFileRoute("/(app)/admin/teacher/$teacherId/")({
@@ -15,8 +15,7 @@ function ViewTeacher() {
       {!isPending && data ? (
         <Stack>
           <Box>
-            <Title order={3}>Personal Details</Title>
-            <Divider my="sm" />
+            <Divider my="sm" label="Personal Details" />
             <Text>
               <strong>Name:</strong> {data?.user?.first_name}{" "}
               {data?.user?.last_name}
@@ -39,8 +38,7 @@ function ViewTeacher() {
           </Box>
 
           <Box>
-            <Title order={3}>Address</Title>
-            <Divider my="sm" />
+            <Divider my="sm" label="Address" />
             <Text>
               {data?.address?.address_line_1}, {data?.address?.address_line_2}
             </Text>
@@ -53,8 +51,7 @@ function ViewTeacher() {
           </Box>
 
           <Box>
-            <Title order={3}>Employment Details</Title>
-            <Divider my="sm" />
+            <Divider my="sm" label="Employment Details" />
             <Text>
               <strong>Employee ID:</strong> {data?.employee?.employee_id}
             </Text>

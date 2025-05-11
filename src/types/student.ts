@@ -1,17 +1,6 @@
-import { Address } from "./user";
+import { Address, UserInfoBase } from "./user";
 
-type User = {
-  uuid: string;
-  username: string;
-  first_name: string;
-  last_name: string;
-  email: string;
-  date_joined: string;
-  is_active: boolean;
-  mobile_no: string;
-  date_of_birth: string;
-  status: string;
-};
+//GRID
 export interface StudentBasicInfo {
   uuid: string;
   user_name: string;
@@ -26,18 +15,47 @@ export interface StudentBasicInfo {
   roll_number: number;
 }
 
+export interface StudentInfoBase extends UserInfoBase {
+  role: "STUDENT";
+}
+export interface StudentPayload {
+  class_id: string;
+  section_id: string;
+
+  student_info: {
+    address: Address;
+
+    user: StudentInfoBase;
+
+    blood_group: string;
+    roll_number: number;
+    admission_number: number;
+    admission_date: string;
+    previous_school: string;
+    description: string;
+  };
+}
+
+interface StudentInfo extends StudentInfoBase {
+  uuid: string;
+  status: "PENDING" | "APPROVED" | "REJECTED";
+  username: string;
+}
+
 export interface StudentDetail {
   uuid: string;
-  user: User;
+  user: StudentInfo;
   address: Address;
+
   blood_group: string;
+  roll_number: number;
+  admission_number: number;
+  admission_date: string;
+  previous_school: string;
+  description: string;
+
   class_id: string;
   class_name: string;
   section_id: string;
   section_name: string;
-  roll_number: number;
-  admission_number: string;
-  admission_date: string;
-  previous_school: string;
-  description: string;
 }
