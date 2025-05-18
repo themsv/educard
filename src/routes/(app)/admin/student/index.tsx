@@ -4,8 +4,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ColumnDef } from "@tanstack/react-table";
 import { Card } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
+import { z } from "zod";
 
-import { useGetAllStudents, useDeleteStudent } from "api/student";
+import {
+  useGetAllStudents,
+  useDeleteStudent,
+  useGetStudentsBySection,
+} from "api/student";
 import useAuth from "utils/useAuth";
 import { CustomTableActions } from "ui-core/custom-table-actions";
 import CustomTable from "ui-core/custom-table";
@@ -14,12 +19,21 @@ import { queryKeys } from "const/query-keys";
 
 export const Route = createFileRoute("/(app)/admin/student/")({
   component: FeatureAllStudents,
+  validateSearch: z.object({
+    classId: z.string(),
+    sectionId: z.string(),
+  }),
 });
 
 function FeatureAllStudents() {
-  const { data, isPending } = useGetAllStudents();
+  const { data: allStudents, isPending: pendingAllStudents } =
+    useGetAllStudents();
   const { user } = useAuth();
   const orgId = user?.organization ?? "";
+  const { classId, sectionId } = Route.useSearch();
+  const { data: filteredStudents, isPending: pendingFilteredStudent } =
+    useGetStudentsBySection(classId, sectionId);
+
   const queryClient = useQueryClient();
 
   const { mutateAsync: deleteStudent } = useDeleteStudent();
@@ -87,11 +101,13 @@ function FeatureAllStudents() {
     [handleDelete],
   );
 
+  const data = classId && sectionId ? filteredStudents : allStudents;
+
   return (
     <Card withBorder shadow="md" radius="md">
       <CustomTable
         tableData={data ?? []}
-        isLoading={isPending}
+        isLoading={pendingAllStudents || pendingFilteredStudent}
         count={data?.length ?? 0}
         columns={columns}
         onClickNavigateTo="/admin/student/create"
