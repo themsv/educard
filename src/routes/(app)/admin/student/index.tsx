@@ -20,8 +20,8 @@ import { queryKeys } from "const/query-keys";
 export const Route = createFileRoute("/(app)/admin/student/")({
   component: FeatureAllStudents,
   validateSearch: z.object({
-    classId: z.string(),
-    sectionId: z.string(),
+    classId: z.string().optional(),
+    sectionId: z.string().optional(),
   }),
 });
 
@@ -30,7 +30,7 @@ function FeatureAllStudents() {
     useGetAllStudents();
   const { user } = useAuth();
   const orgId = user?.organization ?? "";
-  const { classId, sectionId } = Route.useSearch();
+  const { classId = "", sectionId = "" } = Route.useSearch();
   const { data: filteredStudents, isPending: pendingFilteredStudent } =
     useGetStudentsBySection(classId, sectionId);
 
