@@ -10,7 +10,7 @@ const faqData = [
   {
     question: "Can I customize user roles and permissions?",
     answer:
-      "Yes, our platform uses CASL for role-based access control, allowing you to define custom roles with specific permissions. This is particularly useful for creating specialized staff positions with tailored access levels.",
+      "Yes, we have role-based access control, allowing you to define custom roles with specific permissions. This is particularly useful for creating specialized staff positions with tailored access levels.",
   },
   {
     question: "How does the class teacher assignment work?",
