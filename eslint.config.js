@@ -6,11 +6,17 @@ import tseslint from "typescript-eslint";
 import prettier from "eslint-plugin-prettier";
 import importPlugin from "eslint-plugin-import";
 import tanstackQuery from "@tanstack/eslint-plugin-query";
+import formatjs from "eslint-plugin-formatjs";
+import pluginRouter from "@tanstack/eslint-plugin-router";
 
 export default tseslint.config(
   { ignores: ["dist"] },
   {
-    extends: [js.configs.recommended, ...tseslint.configs.recommended],
+    extends: [
+      js.configs.recommended,
+      ...tseslint.configs.recommended,
+      ...pluginRouter.configs["flat/recommended"],
+    ],
     files: ["**/*.{ts,tsx}"],
     languageOptions: {
       ecmaVersion: 2020,
@@ -22,6 +28,7 @@ export default tseslint.config(
       prettier,
       import: importPlugin,
       "@tanstack/query": tanstackQuery,
+      formatjs,
     },
     rules: {
       ...reactHooks.configs.recommended.rules,

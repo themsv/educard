@@ -25,7 +25,7 @@ function ResetPassword() {
     mutateAsync(values, {
       onSuccess() {
         navigate({
-          to: "/",
+          to: "/set-password",
           search: { username: values.username },
         });
       },
