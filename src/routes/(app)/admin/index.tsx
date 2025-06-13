@@ -22,25 +22,25 @@ const links = [
   {
     path: "teacher",
     title: "Teachers",
-    description: "Manage teacher, subjects, classes, students and exams",
+    description: "Manage teachers",
     icon: IconUserScreen,
   },
   {
     path: "class",
     title: "Classes",
-    description: "Manage class schedules, subjects, and student assignments",
+    description: "Manage classes and sections",
     icon: IconSchool,
   },
   {
     path: "student",
     title: "Students",
-    description: "View and manage student profiles and records",
+    description: "Manage students",
     icon: IconUsers,
   },
   {
     path: "exam",
     title: "Exams",
-    description: "Create and manage exams, results, and grading",
+    description: "Create and manage exams",
     icon: IconClipboardList,
   },
 ];
@@ -50,7 +50,9 @@ function AdminConsole() {
 
   return (
     <>
-      <Text style={{ textAlign: "center" }}>Select a section to manage</Text>
+      <Text fw="bold" ta={"center"}>
+        Select a section to manage
+      </Text>
 
       <SimpleGrid cols={{ base: 1, xs: 2, md: 4 }} spacing="xl" mt="sm">
         {links.map((item) => (

@@ -6,10 +6,13 @@ import {
 } from "@mantine/core";
 import { ModalsProvider } from "@mantine/modals";
 import { Notifications } from "@mantine/notifications";
+import { IconCalendarTime } from "@tabler/icons-react";
+
 // All packages except `@mantine/hooks` require styles imports
 import "@mantine/core/styles.css";
 import "@mantine/notifications/styles.css";
 import "@mantine/carousel/styles.css";
+import "@mantine/dates/styles.css";
 
 const CUSTOM_COLOR = "armygreen";
 const armygreen: MantineColorsTuple = [
@@ -60,6 +63,13 @@ const theme = createTheme({
       defaultProps: {
         allowDeselect: false,
         chevronColor: CUSTOM_COLOR,
+      },
+    },
+    DateInput: {
+      defaultProps: {
+        valueFormat: "YYYY-MM-DD",
+        leftSection: <IconCalendarTime size={18} />,
+        clearable: true,
       },
     },
   },

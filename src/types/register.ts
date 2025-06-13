@@ -25,27 +25,27 @@ export interface RegisterPayload extends Address {
 
 export const registerInitialValues = {
   role: "Admin",
-  first_name: "Saivenkat",
-  last_name: "Mahendrakar",
-  email: "saivenkat@yopmail.com",
-  date_of_birth: dayjs().format("YYYY-MM-DD"),
+  first_name: "",
+  last_name: "",
+  email: "",
+  date_of_birth: "",
   date_joined: dayjs().format("YYYY-MM-DD"),
-  mobile_no: "9177656985",
-  password: "Educard@25",
-  password2: "Educard@25",
-  address_line_1: "7/21, Main Lane",
+  mobile_no: "",
+  password: "",
+  password2: "",
+  address_line_1: "",
   address_line_2: "",
-  street: "Shubash Road",
-  city: "Anantapur",
-  state: "Andhra Pradesh",
+  street: "",
+  city: "",
+  state: "",
   country: "INDIA",
-  postal_code: "515425",
+  postal_code: "",
   address_type: AddressEnum.PERMANENT,
-  name: "Govt High School",
+  name: "",
   ext_no: "91",
-  org_mobile_no: "9177656985",
-  org_email_id: "saivenkat@yopmail.com",
-  land_line_number: "080767299299",
+  org_mobile_no: "",
+  org_email_id: "",
+  land_line_number: "",
   admin_image: undefined,
   admin_signature: undefined,
   organization_images: undefined,
@@ -59,7 +59,11 @@ export const registerSchema = yup.object().shape({
   date_of_birth: yup.string().required(),
   date_joined: yup.string().required(),
   mobile_no: yup.string().length(10).required(),
-  password: yup.string().min(6).required(),
+  password: yup
+    .string()
+    .min(8)
+    .matches(/^(?!\d+$).*/, "Password cannot be all numbers")
+    .required(),
   password2: yup
     .string()
     .required()
@@ -88,6 +92,7 @@ export const registerStepFields = [
     "password",
     "password2",
   ],
+  ["name", "ext_no", "org_mobile_no", "org_email_id", "land_line_number"],
   [
     "address_line_1",
     "address_line_2",
@@ -98,6 +103,5 @@ export const registerStepFields = [
     "postal_code",
     "address_type",
   ],
-  ["name", "ext_no", "org_mobile_no", "org_email_id", "land_line_number"],
   ["admin_image", "admin_signature", "organization_images"],
 ];

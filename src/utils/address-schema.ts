@@ -9,7 +9,7 @@ export const addressSchema = {
   state: Yup.string().required("State is required"),
   country: Yup.string().required("Country is required"),
   postal_code: Yup.string()
-    .matches(/^\d{5,6}$/, "Postal code must be 5 or 6 digits")
+    .matches(/^\d{6}$/, "Postal code must 6 digits")
     .required("Postal code is required"),
   address_type: Yup.string()
     .oneOf(Object.keys(AddressEnum))

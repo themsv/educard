@@ -15,12 +15,12 @@ import {
   Select,
 } from "@mantine/core";
 import { useForm, yupResolver } from "@mantine/form";
+import { DateInput } from "@mantine/dates";
 import { notifications } from "@mantine/notifications";
 import {
   IconCheck,
   IconNumber91Small,
   IconAt,
-  IconCalendarTime,
   IconPhone,
   IconDeviceLandlinePhone,
   IconUsersGroup,
@@ -49,7 +49,7 @@ function Registration() {
 
   const form = useForm<RegisterPayload>({
     validate: yupResolver(registerSchema),
-    mode: "uncontrolled",
+    mode: "controlled",
     validateInputOnBlur: true,
     initialValues: registerInitialValues,
   });
@@ -73,7 +73,7 @@ function Registration() {
   };
   const prevStep = () => setActive((cur) => cur - 1);
 
-  const handleLogin = () => {
+  const handleRegister = () => {
     const { hasErrors } = form.validate();
     if (!hasErrors) {
       mutateAsync(form.getValues(), {
@@ -98,7 +98,7 @@ function Registration() {
 
       <Paper radius="md" p="xl" withBorder shadow="md">
         <form autoComplete="off">
-          <Stepper active={active} onStepClick={setActive} mb="xl">
+          <Stepper active={active} mb="xl">
             <Stepper.Step label="Admin Info">
               <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md" my="md">
                 <TextInput
@@ -117,21 +117,19 @@ function Registration() {
                   {...form.getInputProps("email")}
                   leftSection={<IconAt size={18} />}
                 />
-                <TextInput
+                <DateInput
                   required
                   label="Date of Birth"
-                  type="date"
                   {...form.getInputProps("date_of_birth")}
-                  leftSection={<IconCalendarTime size={18} />}
-                  max={dayjs().format("YYYY-MM-DD")}
+                  minDate="1950-01-01"
+                  maxDate={dayjs().format("YYYY-MM-DD")}
                 />
-                <TextInput
+                <DateInput
                   required
                   label="Date Joined"
-                  type="date"
                   {...form.getInputProps("date_joined")}
-                  leftSection={<IconCalendarTime size={18} />}
-                  max={dayjs().format("YYYY-MM-DD")}
+                  maxDate={dayjs().format("YYYY-MM-DD")}
+                  minDate="1950-01-01"
                 />
                 <NumberInput
                   hideControls
@@ -146,6 +144,7 @@ function Registration() {
                   required
                   label="Password"
                   {...form.getInputProps("password")}
+                  minLength={8}
                 />
                 <PasswordInput
                   required
@@ -155,56 +154,6 @@ function Registration() {
               </SimpleGrid>
             </Stepper.Step>
 
-            <Stepper.Step label="Address">
-              <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md" my="md">
-                <TextInput
-                  required
-                  label="Address Line 1"
-                  {...form.getInputProps("address_line_1")}
-                />
-                <TextInput
-                  label="Address Line 2"
-                  {...form.getInputProps("address_line_2")}
-                />
-                <TextInput
-                  required
-                  label="Street"
-                  {...form.getInputProps("street")}
-                />
-                <TextInput
-                  required
-                  label="City"
-                  {...form.getInputProps("city")}
-                />
-                <Select
-                  required
-                  label="State"
-                  data={indianStates}
-                  searchable
-                  {...form.getInputProps("state")}
-                />
-                <TextInput
-                  required
-                  readOnly
-                  label="Country"
-                  {...form.getInputProps("country")}
-                />
-                <NumberInput
-                  hideControls
-                  required
-                  label="Postal Code"
-                  {...form.getInputProps("postal_code")}
-                />
-                <Select
-                  label="Address Type"
-                  placeholder="Select address type"
-                  required
-                  data={Object.keys(AddressEnum)}
-                  defaultValue="CURRENT"
-                  {...form.getInputProps("address.address_type")}
-                />
-              </SimpleGrid>
-            </Stepper.Step>
             <Stepper.Step label="School Info">
               <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md" my="md">
                 <TextInput
@@ -237,6 +186,59 @@ function Registration() {
                   label="School Landline No"
                   {...form.getInputProps("land_line_number")}
                   leftSection={<IconDeviceLandlinePhone size={18} />}
+                />
+              </SimpleGrid>
+            </Stepper.Step>
+            <Stepper.Step label="Address">
+              <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md" my="md">
+                <TextInput
+                  required
+                  label="Address Line 1"
+                  {...form.getInputProps("address_line_1")}
+                />
+                <TextInput
+                  label="Address Line 2"
+                  {...form.getInputProps("address_line_2")}
+                />
+                <NumberInput
+                  hideControls
+                  required
+                  label="Postal Code"
+                  maxLength={6}
+                  minLength={6}
+                  {...form.getInputProps("postal_code")}
+                />
+                <TextInput
+                  required
+                  label="Street"
+                  {...form.getInputProps("street")}
+                />
+                <TextInput
+                  required
+                  label="City"
+                  {...form.getInputProps("city")}
+                />
+                <Select
+                  required
+                  label="State"
+                  data={indianStates}
+                  searchable
+                  {...form.getInputProps("state")}
+                />
+                <TextInput
+                  required
+                  readOnly
+                  label="Country"
+                  {...form.getInputProps("country")}
+                />
+
+                <Select
+                  label="Address Type"
+                  placeholder="Select address type"
+                  required
+                  data={Object.keys(AddressEnum)}
+                  defaultValue="CURRENT"
+                  {...form.getInputProps("address.address_type")}
                 />
               </SimpleGrid>
             </Stepper.Step>
@@ -277,7 +279,7 @@ function Registration() {
             </Button>
             {active === registerStepFields.length - 1 ? (
               <Button
-                onClick={handleLogin}
+                onClick={handleRegister}
                 loading={isPending}
                 variant="gradient"
                 leftSection={<IconUsersGroup />}

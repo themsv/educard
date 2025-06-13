@@ -10,6 +10,7 @@ import {
   Textarea,
   TextInput,
 } from "@mantine/core";
+import { DateInput } from "@mantine/dates";
 import { useForm, yupResolver } from "@mantine/form";
 import * as Yup from "yup";
 import dayjs from "dayjs";
@@ -142,19 +143,19 @@ function CreateOrUpdateStudent({
             required
             {...form.getInputProps("student_info.user.mobile_no")}
           />
-          <TextInput
+          <DateInput
             label="Date of Birth"
             required
-            type="date"
             {...form.getInputProps("student_info.user.date_of_birth")}
-            max={dayjs().format("YYYY-MM-DD")}
+            maxDate={dayjs().format("YYYY-MM-DD")}
+            minDate="1950-01-01"
           />
-          <TextInput
+          <DateInput
             label="Date Joined"
             required
-            type="date"
             {...form.getInputProps("student_info.user.date_joined")}
-            max={dayjs().format("YYYY-MM-DD")}
+            maxDate={dayjs().format("YYYY-MM-DD")}
+            minDate="1950-01-01"
           />
           <TextInput
             label="Role"
@@ -203,12 +204,12 @@ function CreateOrUpdateStudent({
             required
             {...form.getInputProps("student_info.admission_number")}
           />
-          <TextInput
+          <DateInput
             label="Admission Date"
             required
-            type="date"
             {...form.getInputProps("student_info.admission_date")}
-            max={dayjs().format("YYYY-MM-DD")}
+            maxDate={dayjs().format("YYYY-MM-DD")}
+            minDate="1950-01-01"
           />
         </SimpleGrid>
 

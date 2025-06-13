@@ -13,11 +13,13 @@ const schema = yup.object().shape({
   password: yup.string().label("Password").required(),
 });
 
+// saivenkat@yopmail.com
+// Educard@25
 // ✅ Types inferred from schema
 type LoginForm = yup.InferType<typeof schema>;
 const initialValues = {
-  username: "saivenkat@yopmail.com",
-  password: "Educard@25",
+  username: "",
+  password: "",
 };
 function Login() {
   const { login, isPending } = useAuth();

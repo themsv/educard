@@ -10,12 +10,9 @@ import {
   Loader,
 } from "@mantine/core";
 import { useForm, yupResolver } from "@mantine/form";
+import { DateInput } from "@mantine/dates";
 import * as Yup from "yup";
-import {
-  IconAt,
-  IconCalendarTime,
-  IconNumber91Small,
-} from "@tabler/icons-react";
+import { IconAt, IconNumber91Small } from "@tabler/icons-react";
 import dayjs from "dayjs";
 
 import { addressSchema } from "utils/address-schema";
@@ -104,21 +101,19 @@ export function CreateOrUpdateTeacher({
           placeholder="without extension"
           {...form.getInputProps("user.mobile_no")}
         />
-        <TextInput
+        <DateInput
           required
           label="Date Joined"
-          type="date"
           {...form.getInputProps("user.date_joined")}
-          leftSection={<IconCalendarTime size={18} />}
-          max={dayjs().format("YYYY-MM-DD")}
+          maxDate={dayjs().format("YYYY-MM-DD")}
+          minDate="1950-01-01"
         />
-        <TextInput
+        <DateInput
           required
           label="Date of Birth"
-          type="date"
           {...form.getInputProps("user.date_of_birth")}
-          leftSection={<IconCalendarTime size={18} />}
-          max={dayjs().format("YYYY-MM-DD")}
+          maxDate={dayjs().format("YYYY-MM-DD")}
+          minDate="1950-01-01"
         />
         <TextInput
           label="Role"

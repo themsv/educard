@@ -10,7 +10,7 @@ export const Route = createFileRoute("/(auth)/_authLayout/reset")({
 });
 
 const initialValues = {
-  username: "saivenkat@yopmail.com",
+  username: "",
 };
 function ResetPassword() {
   const navigate = useNavigate();
