@@ -95,7 +95,7 @@ export function CreateOrUpdateTeacher({
         <NumberInput
           hideControls
           required
-          label="Mobile No"
+          label="Mobile Number"
           type="tel"
           leftSection={<IconNumber91Small />}
           placeholder="without extension"

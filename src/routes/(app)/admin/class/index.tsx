@@ -48,6 +48,22 @@ function FeatureAllClasses() {
       header: "Class Teacher Name",
     },
     {
+      accessorKey: "sections",
+      header: "Section — Section Teacher",
+      cell: ({ row }) => {
+        const sections = row.original.sections;
+        return (
+          <>
+            {sections.map((section) => (
+              <div key={section.uuid}>
+                {section.section_name} &mdash; {section.section_teacher_name}
+              </div>
+            ))}
+          </>
+        );
+      },
+    },
+    {
       accessorKey: "total_student_count",
       header: "Total Students",
     },
@@ -59,22 +75,7 @@ function FeatureAllClasses() {
       accessorKey: "info",
       header: "Info",
     },
-    {
-      accessorKey: "sections",
-      header: "Sections",
-      cell: ({ row }) => {
-        const sections = row.original.sections;
-        return (
-          <>
-            {sections.map((section) => (
-              <div key={section.uuid}>
-                {section.section_name} ({section.status})
-              </div>
-            ))}
-          </>
-        );
-      },
-    },
+
     {
       accessorKey: "actions",
       header: "Actions",

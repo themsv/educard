@@ -134,7 +134,7 @@ function Registration() {
                 <NumberInput
                   hideControls
                   required
-                  label="Mobile No"
+                  label="Mobile Number"
                   type="tel"
                   leftSection={<IconNumber91Small />}
                   placeholder="without extension"
@@ -171,7 +171,7 @@ function Registration() {
                 <NumberInput
                   hideControls
                   required
-                  label="School Mobile No"
+                  label="School Mobile Number"
                   {...form.getInputProps("org_mobile_no")}
                   leftSection={<IconPhone size={18} />}
                 />

@@ -31,6 +31,7 @@ function FeatureAllStudents() {
   const { user } = useAuth();
   const orgId = user?.organization ?? "";
   const { classId = "", sectionId = "" } = Route.useSearch();
+  const hasFilters = Boolean(classId && sectionId);
   const { data: filteredStudents, isPending: pendingFilteredStudent } =
     useGetStudentsBySection(classId, sectionId);
 
@@ -101,13 +102,13 @@ function FeatureAllStudents() {
     [handleDelete],
   );
 
-  const data = classId && sectionId ? filteredStudents : allStudents;
+  const data = hasFilters ? filteredStudents : allStudents;
 
   return (
     <Card withBorder shadow="md" radius="md">
       <CustomTable
         tableData={data ?? []}
-        isLoading={pendingAllStudents || pendingFilteredStudent}
+        isLoading={hasFilters ? pendingFilteredStudent : pendingAllStudents}
         count={data?.length ?? 0}
         columns={columns}
         onClickNavigateTo="/admin/student/create"
