@@ -24,12 +24,10 @@ import { ClassPayload } from "types/class";
 
 const schema = Yup.object().shape({
   class_id: Yup.number()
-    .required("Class ID is required")
-    .positive("Class ID must be positive"),
-  info: Yup.string()
-    .required("Class information is required")
-    .min(6, "Information must be at least 6 characters"),
+    .required("Class is required")
+    .positive("Class must be positive"),
   class_teacher_id: Yup.string().required(),
+  info: Yup.string(),
   sections: Yup.array()
     .of(
       Yup.object().shape({
@@ -111,9 +109,13 @@ function CreateOrUpdateClass({
 
   const teacherOptions = useMemo(
     () =>
-      teachers?.map(({ uuid, user }) => ({
+      teachers?.map(({ uuid, user, employee }) => ({
         value: uuid,
-        label: user.first_name + " " + user.last_name,
+        label:
+          user.first_name +
+          " " +
+          user.last_name +
+          `(${employee.designation} — ${employee.specialization})`,
       })) ?? [],
     [teachers],
   );
@@ -127,10 +129,10 @@ function CreateOrUpdateClass({
     [classes],
   );
   return (
-    <form onSubmit={form.onSubmit(handleSubmit)}>
+    <form autoComplete="off" onSubmit={form.onSubmit(handleSubmit)}>
       <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md" my="md">
         <Select
-          label="Class ID"
+          label="Class"
           data={classOptions}
           required
           value={initialValues.class_id.toString()}
@@ -147,7 +149,6 @@ function CreateOrUpdateClass({
 
       <Textarea
         label="Class Information"
-        required
         minRows={2}
         {...form.getInputProps("info")}
       />
@@ -187,7 +188,6 @@ function CreateOrUpdateClass({
             <Textarea
               label="Section Information"
               minRows={2}
-              required
               {...form.getInputProps(`sections.${index}.info`)}
             />
           </Box>

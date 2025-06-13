@@ -4,6 +4,7 @@ import {
   Center,
   Divider,
   Group,
+  NumberInput,
   Select,
   SimpleGrid,
   Stack,
@@ -22,6 +23,7 @@ import { StudentPayload } from "types/student";
 import { ClassInfo } from "types/class";
 import { UserRolesEnum } from "types/login";
 import { AddressEnum } from "types/user";
+import { IconNumber91Small } from "@tabler/icons-react";
 
 const bloodGroupOptions = [
   { value: "A+", label: "A+" },
@@ -115,8 +117,6 @@ function CreateOrUpdateStudent({
     );
   }, [classes, form]);
 
-  console.log({ form });
-
   return (
     <form onSubmit={form.onSubmit(onSubmit)}>
       <Stack>
@@ -138,11 +138,16 @@ function CreateOrUpdateStudent({
             type="email"
             {...form.getInputProps("student_info.user.email")}
           />
-          <TextInput
-            label="Mobile Number"
+          <NumberInput
+            hideControls
             required
+            label="Mobile Number"
+            type="tel"
+            leftSection={<IconNumber91Small />}
+            placeholder="without extension"
             {...form.getInputProps("student_info.user.mobile_no")}
           />
+
           <DateInput
             label="Date of Birth"
             required
@@ -230,6 +235,11 @@ function CreateOrUpdateStudent({
             {...form.getInputProps("student_info.address.street")}
           />
           <TextInput
+            label="Postal Code"
+            required
+            {...form.getInputProps("student_info.address.postal_code")}
+          />
+          <TextInput
             label="City"
             required
             {...form.getInputProps("student_info.address.city")}
@@ -247,11 +257,7 @@ function CreateOrUpdateStudent({
             readOnly
             {...form.getInputProps("student_info.address.country")}
           />
-          <TextInput
-            label="Postal Code"
-            required
-            {...form.getInputProps("student_info.address.postal_code")}
-          />
+
           <Select
             label="Address Type"
             placeholder="Select address type"
