@@ -1,5 +1,5 @@
 import { createLazyFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { Title, Box, Paper, Group, ActionIcon } from "@mantine/core";
+import { Title, Paper, Group, ActionIcon, Stack } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconArrowLeft } from "@tabler/icons-react";
 
@@ -63,19 +63,14 @@ function CreateStudent() {
   };
 
   return (
-    <Box>
+    <Stack>
       <Group>
-        <ActionIcon
-          component={Link}
-          to="/admin/student"
-          variant="gradient"
-          radius="xl"
-        >
-          <IconArrowLeft />
-        </ActionIcon>
-        <Title order={2} mb="md">
-          Add new Student
-        </Title>
+        <Link to="/admin/student">
+          <ActionIcon variant="gradient" radius="xl">
+            <IconArrowLeft />
+          </ActionIcon>
+        </Link>
+        <Title order={2}>Add new Student</Title>
       </Group>
       <Paper radius="md" p="xl" withBorder shadow="md">
         <CreateOrUpdateStudent
@@ -85,6 +80,6 @@ function CreateStudent() {
           onSubmit={handleCreate}
         />
       </Paper>
-    </Box>
+    </Stack>
   );
 }

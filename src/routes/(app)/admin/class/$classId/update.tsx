@@ -4,7 +4,7 @@ import {
   useNavigate,
   useParams,
 } from "@tanstack/react-router";
-import { Title, Box, Paper, Group, ActionIcon, Loader } from "@mantine/core";
+import { Title, Paper, Group, ActionIcon, Loader, Stack } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconArrowLeft } from "@tabler/icons-react";
 
@@ -38,19 +38,14 @@ function UpdateClass() {
   };
 
   return (
-    <Box>
+    <Stack>
       <Group>
-        <ActionIcon
-          component={Link}
-          to="/admin/class"
-          variant="gradient"
-          radius="xl"
-        >
-          <IconArrowLeft />
-        </ActionIcon>
-        <Title order={2} mb="md">
-          Update Class
-        </Title>
+        <Link to="/admin/class">
+          <ActionIcon variant="gradient" radius="xl">
+            <IconArrowLeft />
+          </ActionIcon>
+        </Link>
+        <Title order={2}>Update Class</Title>
       </Group>
       <Paper radius="md" p="xl" withBorder shadow="md">
         {!pendingClass && data ? (
@@ -64,6 +59,6 @@ function UpdateClass() {
           <Loader />
         )}
       </Paper>
-    </Box>
+    </Stack>
   );
 }

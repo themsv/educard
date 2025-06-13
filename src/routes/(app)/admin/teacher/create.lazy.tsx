@@ -1,5 +1,5 @@
 import { createLazyFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { Title, Box, Paper, Group, ActionIcon } from "@mantine/core";
+import { Title, Paper, Group, ActionIcon, Stack } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconArrowLeft } from "@tabler/icons-react";
 import dayjs from "dayjs";
@@ -64,19 +64,14 @@ function CreateTeacher() {
   };
 
   return (
-    <Box>
+    <Stack>
       <Group>
-        <ActionIcon
-          component={Link}
-          to="/admin/teacher"
-          variant="gradient"
-          radius="xl"
-        >
-          <IconArrowLeft />
-        </ActionIcon>
-        <Title order={2} mb="md">
-          Add new Teacher
-        </Title>
+        <Link to="/admin/teacher">
+          <ActionIcon variant="gradient" radius="xl">
+            <IconArrowLeft />
+          </ActionIcon>
+        </Link>
+        <Title order={2}>Add new Teacher</Title>
       </Group>
       <Paper radius="md" p="xl" withBorder shadow="md">
         <CreateOrUpdateTeacher
@@ -86,6 +81,6 @@ function CreateTeacher() {
           submitButtonLabel="Create"
         />
       </Paper>
-    </Box>
+    </Stack>
   );
 }

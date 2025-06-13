@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 import { ActionIcon, Button, Group, Menu, Modal, Text } from "@mantine/core";
 
-import { Link, LinkProps } from "@tanstack/react-router";
+import { LinkProps, useNavigate } from "@tanstack/react-router";
 import { useDisclosure } from "@mantine/hooks";
 import {
   IconDotsVertical,
@@ -18,6 +18,7 @@ type CustomActions = Readonly<{
 
 export function CustomTableActions({ view, update, onDelete }: CustomActions) {
   const [opened, { open, close }] = useDisclosure(false);
+  const navigate = useNavigate();
 
   const handleDelete = useCallback(() => {
     onDelete();
@@ -31,20 +32,19 @@ export function CustomTableActions({ view, update, onDelete }: CustomActions) {
         </ActionIcon>
       </Menu.Target>
       <Menu.Dropdown>
-        <Menu.Item leftSection={<IconEye size="1rem" />}>
-          <Link {...view} style={{ textDecoration: "none", color: "inherit" }}>
-            View
-          </Link>
+        <Menu.Item
+          leftSection={<IconEye />}
+          onClick={() => navigate({ ...view })}
+        >
+          View
         </Menu.Item>
-        <Menu.Item leftSection={<IconEdit size="1rem" />}>
-          <Link
-            {...update}
-            style={{ textDecoration: "none", color: "inherit" }}
-          >
-            Update
-          </Link>
+        <Menu.Item
+          leftSection={<IconEdit />}
+          onClick={() => navigate({ ...update })}
+        >
+          Update
         </Menu.Item>
-        <Menu.Item leftSection={<IconTrash size="1rem" />} onClick={open}>
+        <Menu.Item leftSection={<IconTrash />} onClick={open}>
           Delete
         </Menu.Item>
       </Menu.Dropdown>
