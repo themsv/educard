@@ -10,7 +10,7 @@ import {
   TestimonialsSection,
 } from "components/landing";
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/(auth)/")({
   component: Home,
 });
 

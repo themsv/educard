@@ -1,8 +1,16 @@
-import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
+import { AppShell, Button, Group } from "@mantine/core";
+import {
+  createFileRoute,
+  Link,
+  Outlet,
+  redirect,
+} from "@tanstack/react-router";
+import { IconBooks, IconLogout } from "@tabler/icons-react";
 import AbilityContext, {
   buildAbilityFor,
 } from "providers/ability/AbilityContext";
 import useAuth from "utils/useAuth";
+import { AppNav } from "components/navigation/AppNav";
 
 export const Route = createFileRoute("/(app)")({
   beforeLoad: ({ context, location }) => {
@@ -19,18 +27,58 @@ export const Route = createFileRoute("/(app)")({
       });
     }
   },
-  component: AuthLayout,
+  component: AppLayout,
 });
 
-function AuthLayout() {
+function AppLayout() {
   const { authState } = useAuth();
 
   if (authState.role) {
     const ability = buildAbilityFor(authState.role);
     return (
-      <AbilityContext.Provider value={ability}>
-        <Outlet />
-      </AbilityContext.Provider>
+      <AppShell
+        header={{ height: 72 }}
+        navbar={{
+          width: 128,
+          breakpoint: "sm",
+          collapsed: { mobile: true },
+        }}
+        p="lg"
+      >
+        <AppHeader />
+        <AppShell.Navbar>
+          <AppNav />
+        </AppShell.Navbar>
+        <AppShell.Main>
+          <AbilityContext.Provider value={ability}>
+            <Outlet />
+          </AbilityContext.Provider>
+        </AppShell.Main>
+      </AppShell>
     );
   }
+}
+
+function AppHeader() {
+  const { logout } = useAuth();
+  return (
+    <AppShell.Header>
+      <Group p="lg" justify="space-between">
+        <Link to={"/admin"}>
+          <IconBooks size={38} color="var(--mantine-color-armygreen-filled)" />
+        </Link>
+        <Group>
+          <Link to="/">
+            <Button
+              variant="outline"
+              rightSection={<IconLogout size={24} />}
+              onClick={logout}
+            >
+              Logout
+            </Button>
+          </Link>
+        </Group>
+      </Group>
+    </AppShell.Header>
+  );
 }

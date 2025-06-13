@@ -11,8 +11,9 @@
 import { createFileRoute } from '@tanstack/react-router'
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as authRouteRouteImport } from './routes/(auth)/route'
 import { Route as appRouteRouteImport } from './routes/(app)/route'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as authIndexRouteImport } from './routes/(auth)/index'
 import { Route as appAdminIndexRouteImport } from './routes/(app)/admin/index'
 import { Route as authAuthLayoutSetPasswordRouteImport } from './routes/(auth)/_authLayout.set-password'
 import { Route as authAuthLayoutResetRouteImport } from './routes/(auth)/_authLayout.reset'
@@ -40,26 +41,30 @@ const appAdminClassCreateLazyRouteImport = createFileRoute(
   '/(app)/admin/class/create',
 )()
 
+const authRouteRoute = authRouteRouteImport.update({
+  id: '/(auth)',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const appRouteRoute = appRouteRouteImport.update({
   id: '/(app)',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
+const authIndexRoute = authIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => authRouteRoute,
 } as any)
 const authRegisterLazyRoute = authRegisterLazyRouteImport
   .update({
-    id: '/(auth)/register',
+    id: '/register',
     path: '/register',
-    getParentRoute: () => rootRouteImport,
+    getParentRoute: () => authRouteRoute,
   } as any)
   .lazy(() => import('./routes/(auth)/register.lazy').then((d) => d.Route))
 const authAuthLayoutLazyRoute = authAuthLayoutLazyRouteImport
   .update({
-    id: '/(auth)/_authLayout',
-    getParentRoute: () => rootRouteImport,
+    id: '/_authLayout',
+    getParentRoute: () => authRouteRoute,
   } as any)
   .lazy(() => import('./routes/(auth)/_authLayout.lazy').then((d) => d.Route))
 const appAdminIndexRoute = appAdminIndexRouteImport.update({
@@ -168,7 +173,8 @@ const appAdminClassClassIdUpdateRoute =
   } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof authAuthLayoutLazyRouteWithChildren
+  '/': typeof authIndexRoute
+  '': typeof authAuthLayoutLazyRouteWithChildren
   '/register': typeof authRegisterLazyRoute
   '/login': typeof authAuthLayoutLoginRoute
   '/reset': typeof authAuthLayoutResetRoute
@@ -189,7 +195,8 @@ export interface FileRoutesByFullPath {
   '/admin/teacher/$teacherId': typeof appAdminTeacherTeacherIdIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof authAuthLayoutLazyRouteWithChildren
+  '/': typeof authIndexRoute
+  '': typeof authAuthLayoutLazyRouteWithChildren
   '/register': typeof authRegisterLazyRoute
   '/login': typeof authAuthLayoutLoginRoute
   '/reset': typeof authAuthLayoutResetRoute
@@ -211,10 +218,11 @@ export interface FileRoutesByTo {
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
   '/(app)': typeof appRouteRouteWithChildren
+  '/(auth)': typeof authRouteRouteWithChildren
   '/(auth)/_authLayout': typeof authAuthLayoutLazyRouteWithChildren
   '/(auth)/register': typeof authRegisterLazyRoute
+  '/(auth)/': typeof authIndexRoute
   '/(auth)/_authLayout/login': typeof authAuthLayoutLoginRoute
   '/(auth)/_authLayout/reset': typeof authAuthLayoutResetRoute
   '/(auth)/_authLayout/set-password': typeof authAuthLayoutSetPasswordRoute
@@ -237,6 +245,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | ''
     | '/register'
     | '/login'
     | '/reset'
@@ -258,6 +267,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | ''
     | '/register'
     | '/login'
     | '/reset'
@@ -278,10 +288,11 @@ export interface FileRouteTypes {
     | '/admin/teacher/$teacherId'
   id:
     | '__root__'
-    | '/'
     | '/(app)'
+    | '/(auth)'
     | '/(auth)/_authLayout'
     | '/(auth)/register'
+    | '/(auth)/'
     | '/(auth)/_authLayout/login'
     | '/(auth)/_authLayout/reset'
     | '/(auth)/_authLayout/set-password'
@@ -302,21 +313,12 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
   appRouteRoute: typeof appRouteRouteWithChildren
-  authAuthLayoutLazyRoute: typeof authAuthLayoutLazyRouteWithChildren
-  authRegisterLazyRoute: typeof authRegisterLazyRoute
+  authRouteRoute: typeof authRouteRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/(app)': {
       id: '/(app)'
       path: '/'
@@ -324,19 +326,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof appRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/(auth)/_authLayout': {
-      id: '/(auth)/_authLayout'
+    '/(auth)': {
+      id: '/(auth)'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof authAuthLayoutLazyRouteImport
+      preLoaderRoute: typeof authRouteRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/(auth)/_authLayout': {
+      id: '/(auth)/_authLayout'
+      path: ''
+      fullPath: ''
+      preLoaderRoute: typeof authAuthLayoutLazyRouteImport
+      parentRoute: typeof authRouteRoute
     }
     '/(auth)/register': {
       id: '/(auth)/register'
       path: '/register'
       fullPath: '/register'
       preLoaderRoute: typeof authRegisterLazyRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof authRouteRoute
+    }
+    '/(auth)/': {
+      id: '/(auth)/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof authIndexRouteImport
+      parentRoute: typeof authRouteRoute
     }
     '/(auth)/_authLayout/login': {
       id: '/(auth)/_authLayout/login'
@@ -513,11 +529,25 @@ const authAuthLayoutLazyRouteChildren: authAuthLayoutLazyRouteChildren = {
 const authAuthLayoutLazyRouteWithChildren =
   authAuthLayoutLazyRoute._addFileChildren(authAuthLayoutLazyRouteChildren)
 
-const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  appRouteRoute: appRouteRouteWithChildren,
+interface authRouteRouteChildren {
+  authAuthLayoutLazyRoute: typeof authAuthLayoutLazyRouteWithChildren
+  authRegisterLazyRoute: typeof authRegisterLazyRoute
+  authIndexRoute: typeof authIndexRoute
+}
+
+const authRouteRouteChildren: authRouteRouteChildren = {
   authAuthLayoutLazyRoute: authAuthLayoutLazyRouteWithChildren,
   authRegisterLazyRoute: authRegisterLazyRoute,
+  authIndexRoute: authIndexRoute,
+}
+
+const authRouteRouteWithChildren = authRouteRoute._addFileChildren(
+  authRouteRouteChildren,
+)
+
+const rootRouteChildren: RootRouteChildren = {
+  appRouteRoute: appRouteRouteWithChildren,
+  authRouteRoute: authRouteRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
