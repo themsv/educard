@@ -46,6 +46,7 @@ type CreateOrUpdateClassProps = Readonly<{
   onSubmit: (values: ClassPayload) => void;
   isSubmitting: boolean;
   submitButtonLabel: string;
+  isEdit?: boolean;
 }>;
 
 function CreateOrUpdateClass({
@@ -53,6 +54,7 @@ function CreateOrUpdateClass({
   onSubmit,
   isSubmitting,
   submitButtonLabel,
+  isEdit = false,
 }: CreateOrUpdateClassProps) {
   const { data: teachers } = useGetAllTeachers();
   const { data: classes } = useGetMasterClasses();
@@ -135,8 +137,9 @@ function CreateOrUpdateClass({
           label="Class"
           data={classOptions}
           required
-          value={initialValues.class_id.toString()}
+          searchable
           {...form.getInputProps("class_id")}
+          readOnly={isEdit}
         />
         <Select
           label="Class Teacher"
@@ -166,7 +169,7 @@ function CreateOrUpdateClass({
                 variant="subtle"
                 disabled={form.values.sections.length <= 1}
               >
-                <IconTrash size="1rem" />
+                <IconTrash />
               </ActionIcon>
             </Group>
 
@@ -193,10 +196,9 @@ function CreateOrUpdateClass({
           </Box>
         ))}
       </Stack>
-
       <Group mt="xl">
         <Button
-          leftSection={<IconPlus size="1rem" />}
+          leftSection={<IconPlus />}
           onClick={addNewSection}
           variant="light"
         >

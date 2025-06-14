@@ -63,6 +63,7 @@ function RouteComponent() {
             isSubmitting={isPending}
             onSubmit={handleUpdate}
             submitButtonLabel="Update"
+            isEdit
           />
         ) : (
           <Loader />

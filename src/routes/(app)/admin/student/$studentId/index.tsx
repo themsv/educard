@@ -81,7 +81,7 @@ function ViewStudent() {
             </Text>
             <Text>
               {data?.address.street}, {data?.address.city},{" "}
-              {data?.address.state} – {data?.address.postal_code}
+              {data?.address.state} &mdash; {data?.address.postal_code}
             </Text>
             <Text>{data?.address.country}</Text>
           </Stack>

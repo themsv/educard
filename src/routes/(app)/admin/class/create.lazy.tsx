@@ -34,7 +34,7 @@ function CreateClass() {
         notifications.show({
           color: "green",
           title: "Success",
-          message: `${values.class_id} has been created`,
+          message: `Class ${values.class_id} has been created`,
         });
         navigate({ to: "/admin/class" });
       },

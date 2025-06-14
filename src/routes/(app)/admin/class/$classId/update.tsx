@@ -54,6 +54,7 @@ function UpdateClass() {
             isSubmitting={isPending}
             submitButtonLabel="Update Class"
             onSubmit={handleUpdate}
+            isEdit
           />
         ) : (
           <Loader />

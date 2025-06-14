@@ -79,6 +79,7 @@ type CreateOrUpdateStudentProps = Readonly<{
   onSubmit: (values: StudentPayload) => void;
   isSubmitting: boolean;
   submitButtonLabel: string;
+  isEdit?: boolean;
 }>;
 
 function CreateOrUpdateStudent({
