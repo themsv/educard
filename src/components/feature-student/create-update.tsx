@@ -296,7 +296,6 @@ function CreateOrUpdateStudent({
             />
           </SimpleGrid>
         </Box>
-
         <Center>
           <Group mt="md">
             <Button variant="outline" onClick={() => form.reset()}>
