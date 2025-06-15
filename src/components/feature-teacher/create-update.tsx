@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import {
   Button,
   SimpleGrid,
@@ -8,6 +9,8 @@ import {
   Center,
   Group,
   Loader,
+  Box,
+  LoadingOverlay,
 } from "@mantine/core";
 import { useForm, yupResolver } from "@mantine/form";
 import { DateInput } from "@mantine/dates";
@@ -16,7 +19,7 @@ import { IconAt, IconNumber91Small } from "@tabler/icons-react";
 import dayjs from "dayjs";
 
 import { addressSchema } from "utils/address-schema";
-import { indianStates } from "const/india-states";
+import { useGetLocationByPincode } from "api/useGetLocationByPincode";
 import { useGetMasterSubjects } from "api/useGetMasterSubjects";
 import { TeacherPayload } from "types/teacher";
 import { UserRolesEnum } from "types/login";
@@ -69,10 +72,24 @@ export function CreateOrUpdateTeacher({
   const { data: subjects, isPending: pendingSubjects } = useGetMasterSubjects();
   const form = useForm<TeacherPayload>({
     validate: yupResolver(schema),
-    mode: "uncontrolled",
+    mode: "controlled",
     validateInputOnBlur: true,
     initialValues,
   });
+  const { data: locationData, isLoading: pendingLocation } =
+    useGetLocationByPincode(Number(form.values.address.postal_code));
+
+  useEffect(() => {
+    if (locationData) {
+      const { City, State } = locationData;
+      form.setFieldValue("address.city", City);
+      form.setFieldValue("address.state", State);
+    } else {
+      form.setFieldValue("address.city", "");
+      form.setFieldValue("address.state", "");
+    }
+  }, [locationData]);
+
   return (
     <form onSubmit={form.onSubmit(onSubmit)}>
       <Divider label="Personal Information" />
@@ -124,54 +141,61 @@ export function CreateOrUpdateTeacher({
         />
       </SimpleGrid>
       <Divider label="Address" />
-      <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md" my="md">
-        <TextInput
-          required
-          label="Address Line 1"
-          {...form.getInputProps("address.address_line_1")}
-        />
-        <TextInput
-          label="Address Line 2"
-          {...form.getInputProps("address.address_line_2")}
-        />
-        <TextInput
-          required
-          label="Street"
-          {...form.getInputProps("address.street")}
-        />
-        <TextInput
-          required
-          label="City"
-          {...form.getInputProps("address.city")}
-        />
-        <Select
-          required
-          label="State"
-          data={indianStates}
-          searchable
-          {...form.getInputProps("address.state")}
-        />
-        <TextInput
-          required
-          readOnly
-          label="Country"
-          {...form.getInputProps("address.country")}
-        />
-        <NumberInput
-          hideControls
-          required
-          label="Postal Code"
-          {...form.getInputProps("address.postal_code")}
-        />
-        <Select
-          label="Address Type"
-          placeholder="Select address type"
-          required
-          data={Object.keys(AddressEnum)}
-          defaultValue="CURRENT"
-          {...form.getInputProps("address.address_type")}
-        />
-      </SimpleGrid>
+      <Box pos="relative">
+        <LoadingOverlay visible={pendingLocation} overlayProps={{ blur: 1 }} />
+        <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md" my="md">
+          <NumberInput
+            hideControls
+            required
+            label="Postal Code"
+            maxLength={6}
+            minLength={6}
+            {...form.getInputProps("address.postal_code")}
+          />
+          <TextInput
+            required
+            readOnly
+            label="Country"
+            {...form.getInputProps("address.country")}
+          />
+          <TextInput
+            required
+            label="State"
+            {...form.getInputProps("address.state")}
+            readOnly
+          />
+          <TextInput
+            required
+            label="City"
+            {...form.getInputProps("address.city")}
+            readOnly
+          />
+
+          <TextInput
+            required
+            label="Address Line 1"
+            {...form.getInputProps("address.address_line_1")}
+          />
+          <TextInput
+            label="Address Line 2"
+            {...form.getInputProps("address.address_line_2")}
+          />
+          <TextInput
+            required
+            label="Street"
+            {...form.getInputProps("address.street")}
+          />
+
+          <Select
+            label="Address Type"
+            placeholder="Select address type"
+            required
+            data={Object.keys(AddressEnum)}
+            defaultValue="CURRENT"
+            {...form.getInputProps("address.address_type")}
+          />
+        </SimpleGrid>
+      </Box>
       <Divider label="Employee Information" />
       <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md" my="md">
         <TextInput

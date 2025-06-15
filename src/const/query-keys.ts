@@ -55,5 +55,6 @@ export const queryKeys = {
     root: ["static-data"],
     classes: () => [...queryKeys.static.root, "classes"],
     subjects: () => [...queryKeys.static.root, "subjects"],
+    pincodes: (code: number) => [...queryKeys.static.root, "pincodes", code],
   },
 };

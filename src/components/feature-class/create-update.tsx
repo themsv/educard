@@ -20,26 +20,9 @@ import * as Yup from "yup";
 
 import { useGetAllTeachers } from "api/teacher";
 import { useGetMasterClasses } from "api/useGetMasterClasses";
+import { useGetMasterSubjects } from "api/useGetMasterSubjects";
+import { useGetAllClass } from "api/school-class";
 import { ClassPayload } from "types/class";
-
-const schema = Yup.object().shape({
-  class_id: Yup.number()
-    .required("Class is required")
-    .positive("Class must be positive"),
-  class_teacher_id: Yup.string().required(),
-  info: Yup.string(),
-  sections: Yup.array()
-    .of(
-      Yup.object().shape({
-        section_name: Yup.string()
-          .required("Section name is required")
-          .min(2, "Section name must be at least 2 characters"),
-        info: Yup.string(),
-        section_teacher_id: Yup.string().required(),
-      }),
-    )
-    .min(1, "At least one section is required"),
-});
 
 type CreateOrUpdateClassProps = Readonly<{
   initialValues: ClassPayload;
@@ -58,9 +41,37 @@ function CreateOrUpdateClass({
 }: CreateOrUpdateClassProps) {
   const { data: teachers } = useGetAllTeachers();
   const { data: classes } = useGetMasterClasses();
+  const { data: subjects } = useGetMasterSubjects();
+  const { data: existingClasses } = useGetAllClass();
 
   const form = useForm<ClassPayload>({
-    validate: yupResolver(schema),
+    validate: yupResolver(
+      Yup.object().shape({
+        class_id: Yup.string()
+          .required("Class is required")
+          .test(
+            "class-exists",
+            "Class with sections is already created",
+            function (value) {
+              if (!value || isEdit) return true;
+              return !existingClasses?.some((c) => c.class_id === +value);
+            },
+          ),
+        class_teacher_id: Yup.string().required(),
+        info: Yup.string(),
+        sections: Yup.array()
+          .of(
+            Yup.object().shape({
+              section_name: Yup.string()
+                .required("Section name is required")
+                .min(2, "Section name must be at least 2 characters"),
+              info: Yup.string(),
+              section_teacher_id: Yup.string().required(),
+            }),
+          )
+          .min(1, "At least one section is required"),
+      }),
+    ),
     mode: "uncontrolled",
     validateInputOnBlur: true,
     initialValues,
@@ -129,6 +140,15 @@ function CreateOrUpdateClass({
         label: c.class_name,
       })) ?? [],
     [classes],
+  );
+
+  const subjectOptions = useMemo(
+    () =>
+      subjects?.map((s) => ({
+        value: s.id.toString(),
+        label: s.name,
+      })) ?? [],
+    [subjects],
   );
   return (
     <form autoComplete="off" onSubmit={form.onSubmit(handleSubmit)}>

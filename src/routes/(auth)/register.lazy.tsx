@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { createLazyFileRoute, useNavigate } from "@tanstack/react-router";
 import {
   Button,
@@ -13,6 +13,7 @@ import {
   Paper,
   NumberInput,
   Select,
+  LoadingOverlay,
 } from "@mantine/core";
 import { useForm, yupResolver } from "@mantine/form";
 import { DateInput } from "@mantine/dates";
@@ -35,8 +36,8 @@ import {
   registerSchema,
   registerStepFields,
 } from "types/register";
-import { indianStates } from "const/india-states";
 import { AddressEnum } from "types/user";
+import { useGetLocationByPincode } from "api/useGetLocationByPincode";
 
 export const Route = createLazyFileRoute("/(auth)/register")({
   component: Registration,
@@ -53,6 +54,20 @@ function Registration() {
     validateInputOnBlur: true,
     initialValues: registerInitialValues,
   });
+
+  const { data: locationData, isLoading: pendingLocation } =
+    useGetLocationByPincode(Number(form.values.postal_code));
+
+  useEffect(() => {
+    if (locationData) {
+      const { City, State } = locationData;
+      form.setFieldValue("city", City);
+      form.setFieldValue("state", State);
+    } else {
+      form.setFieldValue("city", "");
+      form.setFieldValue("state", "");
+    }
+  }, [locationData]);
 
   const validateStep = (fields: string[]) => {
     let isValid = true;
@@ -190,57 +205,64 @@ function Registration() {
               </SimpleGrid>
             </Stepper.Step>
             <Stepper.Step label="Address">
-              <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md" my="md">
-                <TextInput
-                  required
-                  label="Address Line 1"
-                  {...form.getInputProps("address_line_1")}
+              <Box pos="relative">
+                <LoadingOverlay
+                  visible={pendingLocation}
+                  overlayProps={{ blur: 1 }}
                 />
-                <TextInput
-                  label="Address Line 2"
-                  {...form.getInputProps("address_line_2")}
-                />
-                <NumberInput
-                  hideControls
-                  required
-                  label="Postal Code"
-                  maxLength={6}
-                  minLength={6}
-                  {...form.getInputProps("postal_code")}
-                />
-                <TextInput
-                  required
-                  label="Street"
-                  {...form.getInputProps("street")}
-                />
-                <TextInput
-                  required
-                  label="City"
-                  {...form.getInputProps("city")}
-                />
-                <Select
-                  required
-                  label="State"
-                  data={indianStates}
-                  searchable
-                  {...form.getInputProps("state")}
-                />
-                <TextInput
-                  required
-                  readOnly
-                  label="Country"
-                  {...form.getInputProps("country")}
-                />
+                <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md" my="md">
+                  <NumberInput
+                    hideControls
+                    required
+                    label="Postal Code"
+                    maxLength={6}
+                    minLength={6}
+                    {...form.getInputProps("postal_code")}
+                  />
+                  <TextInput
+                    required
+                    readOnly
+                    label="Country"
+                    {...form.getInputProps("country")}
+                  />
+                  <TextInput
+                    required
+                    label="State"
+                    {...form.getInputProps("state")}
+                    readOnly
+                  />
+                  <TextInput
+                    required
+                    label="City"
+                    {...form.getInputProps("city")}
+                    readOnly
+                  />
 
-                <Select
-                  label="Address Type"
-                  placeholder="Select address type"
-                  required
-                  data={Object.keys(AddressEnum)}
-                  defaultValue="CURRENT"
-                  {...form.getInputProps("address.address_type")}
-                />
-              </SimpleGrid>
+                  <TextInput
+                    required
+                    label="Address Line 1"
+                    {...form.getInputProps("address_line_1")}
+                  />
+                  <TextInput
+                    label="Address Line 2"
+                    {...form.getInputProps("address_line_2")}
+                  />
+                  <TextInput
+                    required
+                    label="Street"
+                    {...form.getInputProps("street")}
+                  />
+
+                  <Select
+                    label="Address Type"
+                    placeholder="Select address type"
+                    required
+                    data={Object.keys(AddressEnum)}
+                    defaultValue="CURRENT"
+                    {...form.getInputProps("address.address_type")}
+                  />
+                </SimpleGrid>
+              </Box>
             </Stepper.Step>
             <Stepper.Step label="Uploads">
               <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md" my="md">

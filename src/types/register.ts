@@ -73,7 +73,7 @@ export const registerSchema = yup.object().shape({
 
   name: yup.string().min(3).required(),
   ext_no: yup.string().min(2).required(),
-  org_mobile_no: yup.string().required(),
+  org_mobile_no: yup.string().length(10).required(),
   org_email_id: yup.string().email().required(),
   land_line_number: yup.string().optional(),
   admin_image: yup.mixed().optional(),
