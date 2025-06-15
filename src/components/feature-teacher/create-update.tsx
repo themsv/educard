@@ -118,6 +118,8 @@ export function CreateOrUpdateTeacher({
           leftSection={<IconNumber91Small />}
           placeholder="without extension"
           {...form.getInputProps("user.mobile_no")}
+          maxLength={10}
+          minLength={10}
         />
         <DateInput
           required

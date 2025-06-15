@@ -11,7 +11,6 @@ import { useForm, yupResolver } from "@mantine/form";
 import * as yup from "yup";
 import { z } from "zod";
 import {
-  IconAt,
   IconCheck,
   IconCloudLockOpen,
   IconLock,
@@ -22,12 +21,14 @@ import useSetPassword from "api/useSetPassword";
 export const Route = createFileRoute("/(auth)/_authLayout/set-password")({
   component: SetPassword,
   validateSearch: z.object({
-    username: z.string().email(),
+    email: z.string().email(),
+    phone: z.string().length(13),
   }),
 });
 
 const schema = yup.object().shape({
-  username: yup.string().label("User Name").required().email(),
+  email: yup.string().required().email(),
+  phone: yup.string().required(),
   new_password: yup.string().label("Password").required(),
   otp: yup.string().required().length(6),
 });
@@ -37,14 +38,15 @@ type SetNewPassword = yup.InferType<typeof schema>;
 
 function SetPassword() {
   const { mutateAsync, isPending } = useSetPassword();
-  const { username } = Route.useSearch();
+  const { email, phone } = Route.useSearch();
   const navigate = useNavigate();
 
   const form = useForm<SetNewPassword>({
     mode: "uncontrolled",
     validateInputOnBlur: true,
     initialValues: {
-      username: username,
+      email,
+      phone,
       new_password: "",
       otp: "",
     },
@@ -68,21 +70,13 @@ function SetPassword() {
         radius="md"
       >
         <Text size="sm">
-          We've sent an OTP to <strong>{username}</strong>. Please check your
-          inbox. If you don't see the email, please check your spam folder.
+          We've sent an OTP to <strong>{email}</strong> &{" "}
+          <strong>{phone}</strong>. Please check your inbox. If you don't see
+          the email, please check your spam folder.
         </Text>
       </Alert>
       <form onSubmit={form.onSubmit(handleSetPassword)}>
         <Stack align="stretch" justify="center">
-          <TextInput
-            {...form.getInputProps("username")}
-            key={form.key("username")}
-            label="User Name"
-            required
-            leftSection={<IconAt size={18} />}
-            radius="md"
-            readOnly
-          />
           <TextInput
             {...form.getInputProps("otp")}
             key={form.key("otp")}

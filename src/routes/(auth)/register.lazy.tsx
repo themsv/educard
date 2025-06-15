@@ -177,6 +177,16 @@ function Registration() {
                   {...form.getInputProps("name")}
                 />
                 <NumberInput
+                  hideControls
+                  required
+                  label="School Mobile Number"
+                  placeholder="without extension"
+                  {...form.getInputProps("org_mobile_no")}
+                  leftSection={<IconPhone size={18} />}
+                  maxLength={10}
+                  minLength={10}
+                />
+                <NumberInput
                   trimLeadingZeroesOnBlur={false}
                   hideControls
                   required
@@ -185,22 +195,15 @@ function Registration() {
                 />
                 <NumberInput
                   hideControls
-                  required
-                  label="School Mobile Number"
-                  {...form.getInputProps("org_mobile_no")}
-                  leftSection={<IconPhone size={18} />}
+                  label="School Landline No"
+                  {...form.getInputProps("land_line_number")}
+                  leftSection={<IconDeviceLandlinePhone size={18} />}
                 />
                 <TextInput
                   required
                   label="School Email ID"
                   {...form.getInputProps("org_email_id")}
                   leftSection={<IconAt size={18} />}
-                />
-                <NumberInput
-                  hideControls
-                  label="School Landline No"
-                  {...form.getInputProps("land_line_number")}
-                  leftSection={<IconDeviceLandlinePhone size={18} />}
                 />
               </SimpleGrid>
             </Stepper.Step>

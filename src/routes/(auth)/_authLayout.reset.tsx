@@ -1,8 +1,13 @@
-import { Alert, Button, Stack, TextInput } from "@mantine/core";
+import { Alert, Button, NumberInput, Stack, TextInput } from "@mantine/core";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useForm } from "@mantine/form";
 
-import { IconAlertCircle, IconAt, IconRestore } from "@tabler/icons-react";
+import {
+  IconAlertCircle,
+  IconAt,
+  IconPhone,
+  IconRestore,
+} from "@tabler/icons-react";
 import useResetPassword from "api/useResetPassword";
 
 export const Route = createFileRoute("/(auth)/_authLayout/reset")({
@@ -10,7 +15,8 @@ export const Route = createFileRoute("/(auth)/_authLayout/reset")({
 });
 
 const initialValues = {
-  username: "",
+  email: "",
+  phone: "",
 };
 function ResetPassword() {
   const navigate = useNavigate();
@@ -26,7 +32,7 @@ function ResetPassword() {
       onSuccess() {
         navigate({
           to: "/set-password",
-          search: { username: values.username },
+          search: { email: values.email, phone: "+91" + values.phone },
         });
       },
     });
@@ -40,14 +46,23 @@ function ResetPassword() {
       <form onSubmit={form.onSubmit(handleReset)}>
         <Stack>
           <TextInput
-            {...form.getInputProps("username")}
-            key={form.key("username")}
-            label="User Name"
-            placeholder="Username"
+            {...form.getInputProps("email")}
+            label="Email"
             required
             leftSection={<IconAt size={18} />}
-            error={form.errors.username}
+            error={form.errors.email}
             radius="md"
+          />
+          <NumberInput
+            hideControls
+            required
+            label="Mobile Number"
+            type="tel"
+            maxLength={10}
+            minLength={10}
+            leftSection={<IconPhone />}
+            placeholder="without extension"
+            {...form.getInputProps("phone")}
           />
           <Button
             type="submit"

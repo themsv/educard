@@ -3,11 +3,15 @@ import axios from "axios";
 import { mutationKeys } from "const/query-keys";
 
 async function setPassword(payload: {
-  username: string;
+  email: string;
+  phone: string;
   otp: string;
   new_password: string;
 }) {
-  const response = await axios.post("/auth/confirm-reset/", payload);
+  const response = await axios.post("/EduSphere/validate/", {
+    ...payload,
+    otp_type: "forgot_password",
+  });
   return response.data;
 }
 
