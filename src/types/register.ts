@@ -14,6 +14,7 @@ export interface RegisterPayload extends Address {
   password: string;
   password2: string;
   name: string;
+  approxmiate_students: string;
   ext_no: string;
   org_mobile_no: string;
   org_email_id: string;
@@ -42,7 +43,8 @@ export const registerInitialValues = {
   postal_code: "",
   address_type: AddressEnum.PERMANENT,
   name: "",
-  ext_no: "91",
+  approxmiate_students: "",
+  ext_no: "080",
   org_mobile_no: "",
   org_email_id: "",
   land_line_number: "",
@@ -73,6 +75,7 @@ export const registerSchema = yup.object().shape({
 
   name: yup.string().min(3).required(),
   ext_no: yup.string().min(2).required(),
+  approxmiate_students: yup.string().required(),
   org_mobile_no: yup.string().length(10).required(),
   org_email_id: yup.string().email().required(),
   land_line_number: yup.string().optional(),
@@ -92,7 +95,14 @@ export const registerStepFields = [
     "password",
     "password2",
   ],
-  ["name", "ext_no", "org_mobile_no", "org_email_id", "land_line_number"],
+  [
+    "name",
+    "ext_no",
+    "org_mobile_no",
+    "org_email_id",
+    "land_line_number",
+    "approxmiate_students",
+  ],
   [
     "address_line_1",
     "address_line_2",

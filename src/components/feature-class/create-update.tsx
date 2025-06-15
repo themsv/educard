@@ -142,6 +142,7 @@ function CreateOrUpdateClass({
     [classes],
   );
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const subjectOptions = useMemo(
     () =>
       subjects?.map((s) => ({

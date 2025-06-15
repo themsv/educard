@@ -176,6 +176,11 @@ function Registration() {
                   label="School Name"
                   {...form.getInputProps("name")}
                 />
+                <TextInput
+                  required
+                  label="Approximate Students"
+                  {...form.getInputProps("approxmiate_students")}
+                />
                 <NumberInput
                   hideControls
                   required
